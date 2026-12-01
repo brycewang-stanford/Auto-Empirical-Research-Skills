@@ -322,6 +322,10 @@ def validate_task(task: dict, task_path: Path) -> list[str]:
                 problems.append(f"{prefix} field '{field}' must be numeric")
 
         if check == "cross_check" and isinstance(task_id, str):
+            if task_id not in CROSS_CHECK_NUMERIC_FIELDS:
+                problems.append(
+                    f"{prefix} check 'cross_check' is not implemented for task '{task_id}'"
+                )
             for field in CROSS_CHECK_NUMERIC_FIELDS.get(task_id, ()):
                 value = item.get(field)
                 if field not in item:
@@ -736,6 +740,9 @@ def grade(task: dict, candidate: dict, truth: dict) -> list[dict]:
                 rt = candidate.get("true_total")
                 if rt is not None and abs(rt - truth["true_total"]) > g["tol"]:
                     problems.append(f"true_total {rt} vs true {truth['true_total']:.4f}")
+            else:
+                # No recomputation exists for this task, so nothing was checked.
+                problems.append(f"cross_check is not implemented for task '{task['id']}'")
             passed = not problems
             detail = "reported numbers match data" if passed else "; ".join(problems[:3])
 
