@@ -13,6 +13,8 @@ jobs:
   links:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      exit: ${{ steps.check.outputs.exit }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -65,13 +67,21 @@ jobs:
           path: catalog/external-link-check.json
 
   triage-issue:
-    if: failure()
+    # The check step records the checker's exit code instead of failing,
+    # so `links` always succeeds; gate on the recorded code.
+    if: needs.links.outputs.exit != '0'
     needs: links
     runs-on: ubuntu-latest
     permissions:
       contents: read
       issues: write
     steps:
+      - name: Download triage note
+        uses: actions/download-artifact@v8
+        with:
+          name: external-link-triage
+          path: docs
+
       - name: Open link-triage issue
         uses: actions/github-script@v9
         with:
