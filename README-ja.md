@@ -351,7 +351,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 |---|---|---|
 | 🏛️ **学術的系譜** | **[Stanford REAP / SCCEI](https://sccei.fsi.stanford.edu/reap)** — Stanford Center on China's Economy and Institutions | 実証経済学の方法論で継続的な出版実績を持ち、応用因果推論に深い伝統を備えた研究センター。 |
 | 🔧 **エンジニアリング実装** | **[CoPaper.AI](https://copaper.ai)** — 実証研究 AI アシスタント | Supervisor + 4 サブエージェントのアーキテクチャの背後で **20 個の計量方法論スキル**（DID / IV / RDD / PSM / DML …）を提供。一文のトリガー、自動で発表可能な出力。 |
-| ⚙️ **オープンソースエンジン** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** — 因果推論エンジン | **900+ 関数 · `import statspai as sp` の一行 · JOSS 投稿中 · MIT。** CoPaper.AI が生成するすべての DID / IV / RD / SCM 推定は StatsPAI によって駆動され、本カタログはそのエコシステムの一部です。 |
+| ⚙️ **オープンソースエンジン** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** — 因果推論エンジン | **1,600+ 関数 · `import statspai as sp` の一行 · JOSS 掲載済み · MIT。** CoPaper.AI が生成するすべての DID / IV / RD / SCM 推定は StatsPAI によって駆動され、本カタログはそのエコシステムの一部です。 |
 
 ---
 
@@ -361,7 +361,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 
 | Skill | スタック | 最適な用途 |
 |---|---|---|
-| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | Agent-native Python **DSL** — 一つの `sp.causal(...)` でループを実行。900+ 関数、自己記述型 API、統一された `CausalResult` | DSL を信頼できる場合に、エージェントの 1 呼び出しでパイプライン全体を自動化 |
+| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | Agent-native Python **DSL** — 一つの `sp.causal(...)` でループを実行。1,600+ 関数、自己記述型 API、統一された `CausalResult` | DSL を信頼できる場合に、エージェントの 1 呼び出しでパイプライン全体を自動化 |
 | **[Full Empirical Analysis — Python](skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)** 📘 | **明示的**スタック: `pandas` · `statsmodels` · `linearmodels` · `pyfixest` · `rdrobust` · `econml` · `causalml` | 教育、レフェリーレベルの逐行監査、完全な制御を要する厳密なレプリケーション |
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | コミュニティ標準: `reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | レフェリーや共著者が Stata のレプリケーションパックを求める場合（AER/QJE/JPE/ReStud スタイル） |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | モダンな tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 単一の `.qmd` を一コマンドで PDF/HTML/Word にレンダリングする再現性レポート |
@@ -647,7 +647,7 @@ AERS があなたの研究に役立ったら、ぜひ**引用**し（[CITATION.c
   </tr>
 </table>
 
-20 個の組み込み方法論スキル · 20 分で実証論文 · <a href="https://github.com/brycewang-stanford/StatsPAI">StatsPAI</a>（900+ 関数、MIT）駆動
+20 個の組み込み方法論スキル · データから再現可能な実証ドラフトまで · <a href="https://github.com/brycewang-stanford/StatsPAI">StatsPAI</a>（1,600+ 関数、MIT）駆動
 
 <br/>
 

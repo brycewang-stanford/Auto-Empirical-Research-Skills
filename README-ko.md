@@ -351,7 +351,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 |---|---|---|
 | 🏛️ **학술 혈통** | **[Stanford REAP / SCCEI](https://sccei.fsi.stanford.edu/reap)** — Stanford Center on China's Economy and Institutions | 실증 경제학 방법론에서 꾸준한 출판 실적을 가지고, 응용 인과추론에 깊은 전통을 지닌 연구 센터. |
 | 🔧 **엔지니어링 전달** | **[CoPaper.AI](https://copaper.ai)** — 실증 연구 AI 어시스턴트 | Supervisor + 4개 서브 에이전트 아키텍처 뒤에 **20개의 계량 방법론 스킬**(DID / IV / RDD / PSM / DML, …)을 제공하며, 한 문장 트리거와 자동 발표 수준 출력을 지원. |
-| ⚙️ **오픈소스 엔진** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** — 인과추론 엔진 | **900개 이상의 함수 · 단 한 줄 `import statspai as sp` · JOSS 투고 중 · MIT.** CoPaper.AI가 산출하는 모든 DID / IV / RD / SCM 추정은 StatsPAI로 구동되며, 이 카탈로그는 그 생태계의 일부입니다. |
+| ⚙️ **오픈소스 엔진** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** — 인과추론 엔진 | **1,600개 이상의 함수 · 단 한 줄 `import statspai as sp` · JOSS 게재 · MIT.** CoPaper.AI가 산출하는 모든 DID / IV / RD / SCM 추정은 StatsPAI로 구동되며, 이 카탈로그는 그 생태계의 일부입니다. |
 
 ---
 
@@ -361,7 +361,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 
 | 스킬 | 스택 | 가장 적합한 경우 |
 |---|---|---|
-| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | 에이전트 네이티브 Python **DSL** — 단 하나의 `sp.causal(...)`로 루프 실행; 900개 이상의 함수, 자기 기술(self-describing) API, 통합 `CausalResult` | DSL을 신뢰할 때 한 번의 에이전트 호출로 전체 파이프라인을 자동화 |
+| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | 에이전트 네이티브 Python **DSL** — 단 하나의 `sp.causal(...)`로 루프 실행; 1,600개 이상의 함수, 자기 기술(self-describing) API, 통합 `CausalResult` | DSL을 신뢰할 때 한 번의 에이전트 호출로 전체 파이프라인을 자동화 |
 | **[Full Empirical Analysis — Python](skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)** 📘 | **명시적** 스택: `pandas` · `statsmodels` · `linearmodels` · `pyfixest` · `rdrobust` · `econml` · `causalml` | 교육, 심사위원 수준의 한 줄 한 줄 감사, 완전한 제어가 필요한 엄격한 재현 |
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | 커뮤니티 표준: `reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | 심사위원이나 공저자가 Stata 재현 패키지를 요구할 때 (AER/QJE/JPE/ReStud 스타일) |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | 현대적 tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 단일 `.qmd`로 한 번의 명령에 PDF/HTML/Word로 렌더링하는 재현성 보고서 |
@@ -647,7 +647,7 @@ AERS가 당신의 작업에 도움이 된다면, **인용해 주시고**([CITATI
   </tr>
 </table>
 
-20개의 내장 방법론 스킬 · 20분 실증 논문 · <a href="https://github.com/brycewang-stanford/StatsPAI">StatsPAI</a> 기반 (900개 이상의 함수, MIT)
+20개의 내장 방법론 스킬 · 데이터에서 재현 가능한 실증 초안까지 · <a href="https://github.com/brycewang-stanford/StatsPAI">StatsPAI</a> 기반 (1,600개 이상의 함수, MIT)
 
 <br/>
 

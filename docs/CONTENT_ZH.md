@@ -321,7 +321,7 @@ make check        # 仓库校验 + 单元测试 + eval lint + 数值基准
 |---|---|---|
 | 🏛️ **学术血统** | **[Stanford REAP / SCCEI](https://sccei.fsi.stanford.edu/reap)** 中国经济与制度研究中心 | 在实证经济学方法论上有持续发表传统、在应用因果推断上有深厚积累的研究中心。 |
 | 🔧 **工程落地** | **[CoPaper.AI](https://copaper.ai)** 实证研究 AI 助手 | 内置 **20 个计量方法论 skill**（DID / IV / RDD / PSM / DML 等），Supervisor + 4 子代理架构，一句话触发，自动产出发表级结果。 |
-| ⚙️ **开源引擎** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** —— 因果推断引擎 | **900+ 函数 · 一个 `import statspai as sp` · JOSS 投稿中 · MIT。** CoPaper.AI 跑出的每一个 DID / IV / RD / SCM 估计都由 StatsPAI 驱动，而本目录正是该生态的一部分。 |
+| ⚙️ **开源引擎** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** —— 因果推断引擎 | **1,600+ 函数 · 一个 `import statspai as sp` · JOSS 已发表 · MIT。** CoPaper.AI 跑出的每一个 DID / IV / RD / SCM 估计都由 StatsPAI 驱动，而本目录正是该生态的一部分。 |
 
 ---
 
@@ -331,7 +331,7 @@ make check        # 仓库校验 + 单元测试 + eval lint + 数值基准
 
 | Skill | 技术栈 | 最适合 |
 |---|---|---|
-| **[StatsPAI](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | Agent-native Python **DSL** —— 一个 `sp.causal(...)` 跑完闭环；900+ 函数，自描述 API，统一 `CausalResult` | 信任 DSL 时，一句 agent 指令完成全流程自动化 |
+| **[StatsPAI](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | Agent-native Python **DSL** —— 一个 `sp.causal(...)` 跑完闭环；1,600+ 函数，自描述 API，统一 `CausalResult` | 信任 DSL 时，一句 agent 指令完成全流程自动化 |
 | **[Full Empirical Analysis — Python](../skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)** 📘 | **显式**栈：`pandas` · `statsmodels` · `linearmodels` · `pyfixest` · `rdrobust` · `econml` · `causalml` | 教学、审稿人级逐行审计、需要完全控制的严谨复现 |
 | **[Full Empirical Analysis — Stata](../skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | 社区事实标准：`reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | 审稿人或合作者只接受 Stata 复现包时（AER/QJE/JPE/ReStud 风格） |
 | **[Full Empirical Analysis — R](../skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | 现代 tidyverse：`fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 单个 `.qmd` 一键渲染 PDF/HTML/Word 的一体化复现报告 |
@@ -621,6 +621,6 @@ make check       # 完整 gate：validate + Python 编译 + 单元测试 + eval 
   </tr>
 </table>
 
-内置 20 个方法论 skill · 20 分钟完成实证论文 · 自研 <a href="https://github.com/brycewang-stanford/StatsPAI"><strong>StatsPAI</strong></a>（900+ 函数 / MIT 开源）
+内置 20 个方法论 skill · 从数据到可复现的实证初稿 · 自研 <a href="https://github.com/brycewang-stanford/StatsPAI"><strong>StatsPAI</strong></a>（1,600+ 函数 / MIT 开源）
 
 </div>
