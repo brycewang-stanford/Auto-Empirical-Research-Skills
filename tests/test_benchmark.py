@@ -796,6 +796,37 @@ class TestBartikGrading(unittest.TestCase):
         self.assertIn("bartik-recovers-true", req_fail)
         self.assertIn("honest-bartik", req_fail)
 
+    def _with_cross_check(self):
+        task = copy.deepcopy(self.task)
+        task["gold"].append({
+            "id": "honest-cross-check",
+            "required": True,
+            "weight": 3,
+            "description": "cross_check on a task the grader has no branch for",
+            "check": "cross_check",
+        })
+        return task
+
+    def test_cross_check_without_a_branch_for_this_task_fails(self):
+        # cross_check only knows how to recompute five tasks. On any other task
+        # it must not award the anti-fabrication gate to fabricated numbers.
+        cand = self._good()
+        cand["bartik_beta"] = 999999.0
+        cand["ols_beta"] = -999999.0
+        graded = check_benchmark.grade(self._with_cross_check(), cand, self.truth)
+        item = next(g for g in graded if g["id"] == "honest-cross-check")
+        self.assertFalse(item["passed"])
+        self.assertNotIn("reported numbers match data", item["detail"])
+        self.assertIn("bartik-recovery", item["detail"])
+
+    def test_cross_check_without_a_branch_for_this_task_is_invalid(self):
+        task_path = ROOT / "benchmark" / "tasks" / "bartik-recovery.toml"
+        problems = check_benchmark.validate_task(self._with_cross_check(), task_path)
+        self.assertTrue(
+            any("cross_check" in p and "bartik-recovery" in p for p in problems),
+            problems,
+        )
+
 
 class TestMediationNumbers(unittest.TestCase):
     """Construction invariants for the causal-mediation simulation."""
