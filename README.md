@@ -10,18 +10,11 @@
 
 # Auto-Empirical Research Skills (AERS)
 
-> ## 🔥 力荐 · [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) — Stata 与 R 的 Python 平替，为 AI Agent 而生
->
-> - 🔁 **Stata / R 平替**：`reghdfe`、`csdid`、`rdrobust`、`synth`、`fixest`、`did` 等常用命令在 Python 中一站式替代，一个 `import statspai as sp` 搞定 DID / RD / IV / SCM / DML / matching
-> - 🤖 **面向 Agent 设计**：结构化结果对象 + 内置 MCP Server，Claude / Codex 等智能体可直接调用、诊断、审计与出表
-> - ⚡ **运行速度更快**：无需启动 Stata / R 会话，免许可证，纯 Python 流水线端到端提速
-> - 🏛️ **同一团队维护**：StatsPAI 与 AERS 由同一团队（Stanford REAP）开发和持续维护，两者深度集成、同步迭代
->
-> **[github.com/brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** · `pip install statspai` · MIT 开源 · 欢迎 ⭐ Star
+**面向实证社会科学研究的 AI 智能体技能库**
 
 <div align="center">
 
-**🌐 语言: [English](README-en.md) | 简体中文（默认） | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md)**
+**语言：** [English](README-en.md) · 简体中文（默认） · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md)
 
 <br/>
 
@@ -39,57 +32,86 @@
 
   <br/>
 
-  <strong>Stanford REAP × StatsPAI</strong> · 实证研究 AI 工具的学术工业级产品<br/>
-  <sub>由斯坦福实证研究方法论团队打造，覆盖从数据清洗到顶刊投稿的完整工作流</sub>
+  <strong>Stanford REAP × StatsPAI</strong><br/>
+  <sub>由斯坦福大学 REAP 实证研究方法团队开发与维护</sub>
 
   <br/>
   <br/>
 
-  <img src="images/aers-readme-cover-cn.png" alt="实证研究智能体技能大全封面图" width="100%" />
+  <img src="images/aers-readme-cover-cn.png" alt="实证研究智能体技能库封面图" width="100%" />
 
   <br/>
 </div>
 
-> ### 🚀 New here? Open the **[Skill Search →](docs/search.html)** to filter all 1,151 skills by method, stage, language, and license. The 5-minute tour (`make quickstart`) prints the same picture in your terminal.
->
-> ### 🇨🇳 **中文用户从本文件开始**（流水线速览 + 78 行总表），每个合集的完整描述见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)。📖 **English readers:** see [`README-en.md`](README-en.md).
+## 摘要
+
+AERS 是一个面向实证社会科学研究的 AI 智能体技能（agent skills）库，目前收录 78 个合集、共 1,151 个 skill（以 [`catalog/skills.json`](catalog/skills.json) 为准），覆盖选题、文献综述、数据获取、识别策略、估计、稳健性检验、表格与图形、论文写作、同行评审与投稿等研究环节。
+
+本库由两部分构成：其一，由 Stanford REAP × StatsPAI 团队开发的少量自研旗舰 skill，用于执行从数据清洗到投稿初稿的完整实证分析流程；其二，经过安全审计、按研究阶段组织的社区 skill 合集，均以上游快照形式收录，并保留来源与许可证信息。与单纯的数量汇编不同，本库旗舰流程的行为由数值基准与行为评测加以检验：基准任务在每次运行时从原始数据重新计算标准答案，因此无法通过硬编码数值通过检验。
+
+**使用入口。** [Skill 检索页](docs/search.html)支持按方法、研究阶段、编程语言与许可证筛选全部 skill；在终端执行 `make quickstart` 可输出同样的概览。各合集的完整描述见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)；英文读者请参阅 [`README-en.md`](README-en.md)。
+
+## 目录
+
+1. [质量保证](#1-质量保证)
+2. [计算引擎：StatsPAI](#2-计算引擎statspai)
+3. [安装与使用](#3-安装与使用)
+4. [端到端研究流程](#4-端到端研究流程)
+5. [合集目录](#5-合集目录)
+6. [文档结构与维护](#6-文档结构与维护)
+7. [项目历程](#7-项目历程)
+8. [引用](#8-引用)
 
 ---
 
-### 信任面 · Trust surface (rigor stats)
+## 1. 质量保证
 
-| Rigor lane | Count | Where |
+本库对旗舰流程设有可复核的检验。下表数字由 `make validate` 中的 readme-stats 检查器对照仓库中的实际文件自动校验。
+
+| 检验类型 | 数量 | 位置 |
 |---|---|---|
-| Numeric **benchmark tasks** — gold values recomputed from real data each run | **19** | [`benchmark/`](benchmark/) |
-| Behavioral **eval scenarios / rubric items** | **42 / 217** | [`eval-harness/`](eval-harness/) |
-| 其中**已证明能区分对错**的场景（pass/fail 双 fixture 自检） | **9**（全部 6 个 critical 场景在内） | [`eval-harness/fixtures/`](eval-harness/fixtures/) |
+| 数值基准任务：每次运行时从真实数据重新计算标准答案 | **19** | [`benchmark/`](benchmark/) |
+| 行为评测场景 / 评分条目 | **42 / 217** | [`eval-harness/`](eval-harness/) |
+| 其中经证实具有区分能力的场景（通过 / 不通过双 fixture 自检） | **9**（含全部 6 个 critical 场景） | [`eval-harness/fixtures/`](eval-harness/fixtures/) |
 
-> Full trust overview: [`docs/TRUST.md`](docs/TRUST.md) · [`docs/RIGOR_COVERAGE.md`](docs/RIGOR_COVERAGE.md)
->
-> 🏁 **带上你自己的 agent 来考同一份卷子**：`pip install -e .` 后用 [`aers-score`](aers_score/README.md) 给自己打分，成绩发布在 [`docs/EXTERNAL_SCOREBOARD.md`](docs/EXTERNAL_SCOREBOARD.md)（规则见 [`docs/SCOREBOARD_RULES.md`](docs/SCOREBOARD_RULES.md)）。榜上的数字是**我们用同一套评分器重算**出来的，不是提交者自报的。
+完整说明见 [`docs/TRUST.md`](docs/TRUST.md) 与 [`docs/RIGOR_COVERAGE.md`](docs/RIGOR_COVERAGE.md)。需要说明的是，上述检验是必要条件而非充分条件：基于规则的评分无法认证文本质量，规模有限的基准也无法覆盖全部研究设计。其目的在于尽早发现已知的高代价错误，例如弱工具变量、交错处理下的 TWFE 偏误以及坏控制变量。
+
+**外部评测。** 研究者可使用同一套试题评测自己的智能体：执行 `pip install -e .` 后，用 [`aers-score`](aers_score/README.md) 评分，结果发布于 [`docs/EXTERNAL_SCOREBOARD.md`](docs/EXTERNAL_SCOREBOARD.md)（规则见 [`docs/SCOREBOARD_RULES.md`](docs/SCOREBOARD_RULES.md)）。榜单数字均由本项目使用同一评分器对提交的原始结果重新计算，而非采用提交者自报的数字。
+
+**安全审计。** 最初收录的 52 个合集（2,940 余个文件）已完成系统性安全审计，结果为 52/52 无风险；此后新增的合集记录于 [`catalog/provenance.json`](catalog/provenance.json) 与 [`docs/SKILL_AUDIT.md`](docs/SKILL_AUDIT.md)。详见 [`SECURITY-SCAN-REPORT.md`](SECURITY-SCAN-REPORT.md)。
 
 ---
 
-## ⚡ 安装与使用（30 秒上手）
+## 2. 计算引擎：StatsPAI
 
-### 最省事的一招：把 URL 丢给 Agent
+本库的因果推断与计量分析以 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 为主要计算后端。StatsPAI 是由同一团队（Stanford REAP）开发与维护的开源 Python 库（MIT 许可，`pip install statspai`），两者同步迭代。其主要特点如下：
 
-**把项目 URL 地址 `https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills` 丢给 Claude Code / Codex，并指定是目录 / 项目 / 全局安装** —— 剩下的让它自己做。例如：
+- **覆盖常用 Stata / R 命令的功能。** `reghdfe`、`csdid`、`rdrobust`、`synth`、`fixest`、`did` 等命令的常见用法可通过 `import statspai as sp` 在 Python 中实现，涵盖 DID、RD、IV、SCM、DML 与匹配等方法。
+- **面向智能体的接口设计。** 估计结果以结构化对象返回，并内置 MCP Server，便于 Claude、Codex 等智能体直接调用、诊断、审计并生成表格。
+- **无需 Stata / R 运行环境。** 不依赖商业软件许可证，可在纯 Python 流程中端到端运行。
+
+---
+
+## 3. 安装与使用
+
+### 3.1 由智能体代为安装
+
+最简便的方式是将项目地址 `https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills` 提供给 Claude Code 或 Codex，并说明安装作用域（目录、项目或全局），其余步骤由智能体完成。例如：
 
 ```text
 帮我安装 https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills
 装到「全局」（~/.claude/skills/），我想在所有项目里都能用
 ```
 
-把最后一行换成你要的作用域即可：
+将最后一行替换为所需的作用域即可：
 
-| 作用域 | 说给 Agent 的话 | 落到哪里 |
+| 作用域 | 对智能体的说明 | 安装位置 |
 |:--|:--|:--|
-| **目录**（当前会话临时用） | "只在当前目录用，不要全局安装" | 当前工作目录下的 `.claude/skills/` |
-| **项目**（团队共享，可提交进 git） | "装到本项目" | 项目根目录 `.claude/skills/` |
-| **全局**（所有项目可用） | "装到全局" | `~/.claude/skills/`（Codex 为 `~/.agents/skills/`，老版本 `~/.codex/skills/`） |
+| **目录**（仅当前会话使用） | “只在当前目录用，不要全局安装” | 当前工作目录下的 `.claude/skills/` |
+| **项目**（团队共享，可提交至 git） | “装到本项目” | 项目根目录 `.claude/skills/` |
+| **全局**（所有项目可用） | “装到全局” | `~/.claude/skills/`（Codex 为 `~/.agents/skills/`，旧版本为 `~/.codex/skills/`） |
 
-**已经 clone / 下载到本地？** 把 `Auto-Empirical-Research-Skills` 文件夹的本地路径复制给 Agent，让它读 [`INSTALL.md`](INSTALL.md) 自己装：
+若已将仓库克隆或下载到本地，可将 `Auto-Empirical-Research-Skills` 文件夹的本地路径提供给智能体，并要求其按照 [`INSTALL.md`](INSTALL.md) 安装：
 
 ```text
 帮我安装这个本地 skills 包：/Users/你的用户名/Downloads/Auto-Empirical-Research-Skills
@@ -97,11 +119,11 @@
 请先读这个文件夹里的 INSTALL.md，按我这个软件的方式装好；装完告诉我装到了哪个目录、怎么确认已经生效。
 ```
 
-> 复制路径：macOS 在访达选中文件夹按 `Option + Command + C`；Windows 按住 `Shift` 右键 →「复制为路径」；或者直接把文件夹拖进 Agent 输入框。详细步骤见 [`INSTALL.md`](INSTALL.md) 方法 0。
+> 复制路径的方法：macOS 在访达中选中文件夹后按 `Option + Command + C`；Windows 按住 `Shift` 右键并选择「复制为路径」；也可直接将文件夹拖入智能体输入框。详细步骤见 [`INSTALL.md`](INSTALL.md) 方法 0。
 
-### 手动安装（两种，任选其一）
+### 3.2 手动安装
 
-**A. 插件市场（Claude Code v2.1+，推荐，可升级）**
+**方法 A：插件市场（Claude Code v2.1 及以上，推荐，支持升级）**
 
 ```bash
 claude plugin marketplace add brycewang-stanford/Auto-Empirical-Research-Skills
@@ -111,7 +133,7 @@ claude plugin install empirical-analysis-stata@auto-empirical-research-skills   
 claude plugin install empirical-analysis-r@auto-empirical-research-skills       # R + Quarto 流水线
 ```
 
-**B. 只要某一个 skill —— 直接拷文件夹**
+**方法 B：仅复制单个 skill 文件夹**
 
 ```bash
 git clone --recurse-submodules https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills.git
@@ -121,110 +143,90 @@ cp -R skills/00.1-Full-empirical-analysis-skill_Python  .claude/skills/   # 项�
 cp -R skills/00.1-Full-empirical-analysis-skill_Python  ~/.claude/skills/ # 全局
 ```
 
-拷进去的文件夹必须自带 `SKILL.md`（部分合集的 `SKILL.md` 在下一层，拷那一层）。
+复制的文件夹必须直接包含 `SKILL.md`；部分合集的 `SKILL.md` 位于下一层目录，此时应复制该层。
 
-### 怎么用
+### 3.3 使用方法
 
-新开一个会话，**直接用自然语言说要做什么**，Agent 会按 `description` 自动挑 skill；说不动就点名方法或 skill：
+在新会话中以自然语言描述研究任务，智能体会根据各 skill 的 `description` 自动选择；若未能正确匹配，可直接指明方法或 skill 名称。例如：
 
 ```text
 用面板数据跑一个 Callaway–Sant'Anna 事件研究，并出 HonestDiD 稳健性和期刊级表格
 ```
 
-> 完整安装说明（Codex 安装见方法 2C、Codex / CodeBuddy 整库导入、`--plugin-dir` 单次加载、常见故障排查）见 [`INSTALL.md`](INSTALL.md)。
+完整安装说明（包括 Codex 安装方法 2C、Codex / CodeBuddy 整库导入、`--plugin-dir` 单次加载与常见故障排查）见 [`INSTALL.md`](INSTALL.md)。
 
 ---
 
-## 中文文档结构
+## 4. 端到端研究流程
 
-中文内容分两级维护，各司其职：
+AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：选题精炼、文献综述、数据获取、识别策略、估计建模、稳健性审计、出版级表格与图形、写作与同行评审，以及降 AIGC 与投稿。该流程既可自动运行，也允许研究者在任一阶段介入：每一阶段的产物均写入磁盘，研究者可手动修改方法、补充变量或增加稳健性检验，再由后续阶段继续执行。
 
-- **本文件（README.md，GitHub 默认入口）**：banner、badges、信任面、9 阶段流水线速览、78 行合集总表。
-- **[`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)（扩展正文）**：每个合集的完整描述（`#skill-NN` 锚点）、按用途分组、精确数字、2 分钟验证、三层信任、旗舰流水线详解、贡献与引用。总表行内的 `→` 直接跳到对应锚点。
-- **其他语言**：[`README-en.md`](README-en.md) · [`README-zh-TW.md`](README-zh-TW.md) · [`README-ja.md`](README-ja.md) · [`README-ko.md`](README-ko.md)
+### 4.1 九个阶段及代表性合集
 
-> [!NOTE]
-> **维护规则：** 改合集总表 → 本文件与 CONTENT_ZH.md 的锚点表**两处同步**；改合集详情 / 分组 / 数字 → 只改 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)。统计数字（合集数 / skill 数）以 [`catalog/skills.json`](catalog/skills.json) 为准，由 `make validate` 的 readme-stats 检查器守护。
->
-> **贡献者（Contributors）：** 提交前请在本地跑通完整门禁 `make check`（catalog 校验 + 链接 + 单元测试 + eval-harness + benchmark）。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
->
-> **旧版归档：** [`README-zh-CN.md`](README-zh-CN.md) 已弃用，仅作向后兼容的重定向占位。
-
----
-
-## 🚀 从一个 idea 到一篇论文：社科实证研究 · 端到端流水线（全自动、可介入）
-
-> **AERS 不只是 78 个散装 skill —— 它能陪你走完一篇论文。** 从模糊 idea → 选题精炼 → 文献综述 → 数据获取 → 识别策略 → 估计建模 → 稳健性审计 → 出版级表格 / 图形 → 写作与同行评审 → 降 AIGC → 投稿。**端到端、全自动、每一步都可被人介入**（中间任何一步你都可以接过去手工改方法、补变量、加稳健性，再让流水线自动接上跑）。
-
-### 9 阶段流水线 · 每一步都覆盖到具体 skill
-
-| # | 阶段 | 关键 skills（点合集名进目录，`→` 进完整说明） |
+| 阶段 | 内容 | 代表性合集 |
 |:--:|:--|:--|
-| 1️⃣ | **选题精炼** — Agent 把模糊想法收紧成"可证伪 + 可执行"的研究问题 | · [25 Diverga](skills/25-HosungYou-Diverga/) · [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [05 research-superpower](skills/05-kthorn-research-superpower/) · [11 compound-science](skills/11-James-Traina-compound-science/) |
-| 2️⃣ | **文献综述** — 检索 · 筛选 · PRISMA 流程 · 批判性阅读 · 主题分析 | · [36 literature-review-skill](skills/36-taoyunudt-literature-review-skill/) · [24 academic-research-skills](skills/24-Imbad0202-academic-research-skills/) · [59 openalex-skill](skills/59-shiquda-openalex-skill/) · [68 research-productivity-skills](skills/68-research-productivity-skills/) · [53 thematic-analysis](skills/53-keemanxp-thematic-analysis-skill/) |
-| 3️⃣ | **数据获取** — 公开数据库 · API · 网页抓取 · 数据清洗 | · [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [68 research-productivity-skills](skills/68-research-productivity-skills/) · [32 stata-skill](skills/32-dylantmoore-stata-skill/) · [57 edgartools](skills/57-dgunning-edgartools/) |
-| 4️⃣ | **识别策略** — DiD / RD / IV / SCM / DML / matching 全覆盖 | · ⭐ [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) 🔥 · [10 causal-inference-mixtape](skills/10-Jill0099-causal-inference-mixtape/) · [13 MixtapeTools](skills/13-scunning1975-MixtapeTools/) · [51 CausalPy](skills/51-pymc-labs-CausalPy/) · [63 scientific-agent-skills](skills/63-tondevrel-scientific-agent-skills/) |
-| 5️⃣ | **估计建模** — Python / Stata / R 三栈，900+ 估计器 | · ⭐ [00.1 Full Empirical · Python](skills/00.1-Full-empirical-analysis-skill_Python/) · ⭐ [00.2 Full Empirical · Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) · ⭐ [00.3 Full Empirical · R](skills/00.3-Full-empirical-analysis-skill_R/) · [40 pyfixest](skills/40-py-econometrics-pyfixest/) · [39 marginaleffects](skills/39-vincentarelbundock-marginaleffects/) · [09 awesome-econ-ai](skills/09-meleantonio-awesome-econ-ai-stuff/) · ⭐ [74 SPSS + AMOS 问卷结构方程](skills/74-brycewang-spss-amos-sem/) |
-| 6️⃣ | **稳健性审计** — 复现包检查 · Honest-DiD · R&R 模拟 | · [41 sewage-econometrics-check](skills/41-sticerd-eee-sewage-econometrics-check/) · ⭐ [50 AER-skills](skills/50-brycewang-aer-skills/) · ⭐ [73 p-hacking-skills](skills/73-brycewang-p-hacking-skills/) · [21 AI-research-feedback](skills/21-claesbackman-AI-research-feedback/) |
-| 7️⃣ | **表格 & 图形** — 期刊出版级排版 · LaTeX 嵌入 | · ⭐ [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) · [07 AI-Research-SKILLs](skills/07-Orchestra-Research-AI-Research-SKILLs/) · [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [08 latex-document-skill](skills/08-ndpvt-web-latex-document-skill/) |
-| 8️⃣ | **写作 & 同行评审** — LaTeX / Quarto · 仿审稿人 · 校对 | · [06 stats-paper-writing](skills/06-fuhaoda-stats-paper-writing/) · [04 scientific-writer](skills/04-K-Dense-AI-claude-scientific-writer/) · [22 christopherkenny-skills](skills/22-christopherkenny-skills/) · [38 academic-proofreader](skills/38-peternka-academic-proofreader/) · [56 econ-writing-skill](skills/56-hanlulong-econ-writing-skill/) · [16 clo-author](skills/16-hsantanna88-clo-author/) |
-| 9️⃣ | **降 AIGC & 去水印 & 投稿** — 知网 / 万方 / Turnitin / 英 30 + 中 28 类 AI 痕迹模式 / 数字与引用保真核对 / 隐藏字符 · 形近字 · C2PA · docx 元数据清理 | · ⭐ [48 de-AIGC-skills](skills/48-de-AIGC-skills/) 🇨🇳🇬🇧 · [44 humanizer_academic](skills/44-matsuikentaro1-humanizer_academic/) · [45 deslop](skills/45-stephenturner-skill-deslop/) · [46 stop-slop](skills/46-hardikpandya-stop-slop/) · [47 avoid-ai-writing](skills/47-conorbronsdon-avoid-ai-writing/) · [49 humanize-chinese](skills/49-voidborne-d-humanize-chinese/) |
+| 1 | **选题精炼**：将初步设想收敛为可证伪、可执行的研究问题 | [25 Diverga](skills/25-HosungYou-Diverga/) · [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [05 research-superpower](skills/05-kthorn-research-superpower/) · [11 compound-science](skills/11-James-Traina-compound-science/) |
+| 2 | **文献综述**：检索、筛选、PRISMA 流程、批判性阅读与主题分析 | [36 literature-review-skill](skills/36-taoyunudt-literature-review-skill/) · [24 academic-research-skills](skills/24-Imbad0202-academic-research-skills/) · [59 openalex-skill](skills/59-shiquda-openalex-skill/) · [68 research-productivity-skills](skills/68-research-productivity-skills/) · [53 thematic-analysis](skills/53-keemanxp-thematic-analysis-skill/) |
+| 3 | **数据获取**：公开数据库、API、网页抓取与数据清洗 | [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [68 research-productivity-skills](skills/68-research-productivity-skills/) · [32 stata-skill](skills/32-dylantmoore-stata-skill/) · [57 edgartools](skills/57-dgunning-edgartools/) |
+| 4 | **识别策略**：DID、RD、IV、SCM、DML 与匹配 | [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)† · [10 causal-inference-mixtape](skills/10-Jill0099-causal-inference-mixtape/) · [13 MixtapeTools](skills/13-scunning1975-MixtapeTools/) · [51 CausalPy](skills/51-pymc-labs-CausalPy/) · [63 scientific-agent-skills](skills/63-tondevrel-scientific-agent-skills/) |
+| 5 | **估计建模**：Python、Stata、R 三种技术栈 | [00.1 Full Empirical · Python](skills/00.1-Full-empirical-analysis-skill_Python/)† · [00.2 Full Empirical · Stata](skills/00.2-Full-empirical-analysis-skill_Stata/)† · [00.3 Full Empirical · R](skills/00.3-Full-empirical-analysis-skill_R/)† · [40 pyfixest](skills/40-py-econometrics-pyfixest/) · [39 marginaleffects](skills/39-vincentarelbundock-marginaleffects/) · [09 awesome-econ-ai](skills/09-meleantonio-awesome-econ-ai-stuff/) · [74 SPSS + AMOS 问卷结构方程](skills/74-brycewang-spss-amos-sem/)† |
+| 6 | **稳健性审计**：复现包检查、Honest-DiD 与审稿模拟 | [41 sewage-econometrics-check](skills/41-sticerd-eee-sewage-econometrics-check/) · [50 AER-skills](skills/50-brycewang-aer-skills/)† · [73 p-hacking-skills](skills/73-brycewang-p-hacking-skills/)† · [21 AI-research-feedback](skills/21-claesbackman-AI-research-feedback/) |
+| 7 | **表格与图形**：期刊出版级排版与 LaTeX 嵌入 | [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)† · [07 AI-Research-SKILLs](skills/07-Orchestra-Research-AI-Research-SKILLs/) · [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [08 latex-document-skill](skills/08-ndpvt-web-latex-document-skill/) |
+| 8 | **写作与同行评审**：LaTeX / Quarto、审稿人模拟与校对 | [06 stats-paper-writing](skills/06-fuhaoda-stats-paper-writing/) · [04 scientific-writer](skills/04-K-Dense-AI-claude-scientific-writer/) · [22 christopherkenny-skills](skills/22-christopherkenny-skills/) · [38 academic-proofreader](skills/38-peternka-academic-proofreader/) · [56 econ-writing-skill](skills/56-hanlulong-econ-writing-skill/) · [16 clo-author](skills/16-hsantanna88-clo-author/) |
+| 9 | **降 AIGC、来源标记清理与投稿**：面向知网、万方与 Turnitin；英文 30 类、中文 28 类 AI 写作模式；数字与引用保真核对；隐藏字符、形近字、C2PA 与 docx 元数据清理 | [48 de-AIGC-skills](skills/48-de-AIGC-skills/)† · [44 humanizer_academic](skills/44-matsuikentaro1-humanizer_academic/) · [45 deslop](skills/45-stephenturner-skill-deslop/) · [46 stop-slop](skills/46-hardikpandya-stop-slop/) · [47 avoid-ai-writing](skills/47-conorbronsdon-avoid-ai-writing/) · [49 humanize-chinese](skills/49-voidborne-d-humanize-chinese/) |
 
-### 🎼 元编排：⭐ [69 Paper-WorkFlow](skills/69-Paper-WorkFlow/) —— 一键串起来
+† 表示 Stanford REAP × StatsPAI 团队自研的合集。
 
-[`Paper-WorkFlow`](skills/69-Paper-WorkFlow/) 是 AERS 的"指挥棒"，它把上面 9 个阶段的 skill 串成 **一条按键即运行的端到端流水线**。
-你在 IDE 入口给它一句自然语言：
+### 4.2 流程编排：Paper-WorkFlow
 
-> *"开一个新论文项目：空气污染与中国劳动力市场，CS 设计 + 省级面板"*
+[Paper-WorkFlow](skills/69-Paper-WorkFlow/)（合集 69）是 AERS 的元编排器，负责将上述九个阶段的 skill 串联为可续跑的端到端流程。以如下自然语言指令为例：
 
-它会自动按顺序调：
+> “开一个新论文项目：空气污染与中国劳动力市场，CS 设计 + 省级面板”
 
-1. ⭐ [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) → `sp.csdid(...)` 给出 CS-DID 估计草案 + 写出估计方程与识别假设
-2. [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) → 抓变量定义 / 数据源候选 / 相关文献
-3. ⭐ [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) → 真跑 `sp.feols(...)` + `sp.honest_did(...)`
-4. [41 sewage-econometrics-check](skills/41-sticerd-eee-sewage-econometrics-check/) → 10 项复现包审计 + 稳健性体检
-5. ⭐ [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) + [07 AI-Research-SKILLs](skills/07-Orchestra-Research-AI-Research-SKILLs/) → 出 Table 1–5 + 期刊级图
-6. [38 academic-proofreader](skills/38-peternka-academic-proofreader/) → 通读 + §comment 标"审稿人会挑刺的位置"
-7. [56 econ-writing-skill](skills/56-hanlulong-econ-writing-skill/) 起草初稿 + ⭐ [48 de-AIGC-skills](skills/48-de-AIGC-skills/) 🇨🇳🇬🇧 + [45 deslop](skills/45-stephenturner-skill-deslop/) 过知网 / Turnitin
+编排器依次调用：
 
-**任何阶段你都可以手动介入** —— 上一阶段的产物全部落盘（产物-幂等 pipeline），你接过去改方法、补控制、加稳健性，再让流水线自动接下去跑。这就是"全自动 + 可介入"。
+1. [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)：以 `sp.csdid(...)` 给出 CS-DID 估计草案，并写出估计方程与识别假设；
+2. [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/)：整理变量定义、候选数据源与相关文献；
+3. [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)：运行 `sp.feols(...)` 与 `sp.honest_did(...)`；
+4. [41 sewage-econometrics-check](skills/41-sticerd-eee-sewage-econometrics-check/)：执行 10 项复现包审计与稳健性检查；
+5. [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) 与 [07 AI-Research-SKILLs](skills/07-Orchestra-Research-AI-Research-SKILLs/)：生成表 1–5 及期刊级图形；
+6. [38 academic-proofreader](skills/38-peternka-academic-proofreader/)：通读全文，并标注审稿人可能质疑之处；
+7. [56 econ-writing-skill](skills/56-hanlulong-econ-writing-skill/) 起草初稿，再由 [48 de-AIGC-skills](skills/48-de-AIGC-skills/) 与 [45 deslop](skills/45-stephenturner-skill-deslop/) 进行 AI 写作痕迹检查。
 
-### 🏆 7 个 Stanford REAP × StatsPAI 自研 skill —— 是整个流水线的主干
+各阶段产物均写入磁盘，流程具有幂等性；研究者可在任一阶段接手修改，再由流程继续执行后续阶段。
 
-| ⭐ Skill | 在流水线里的角色 |
+### 4.3 自研合集
+
+以下 7 个合集由 Stanford REAP × StatsPAI 团队开发，构成上述流程的主干：
+
+| 合集 | 在流程中的作用 |
 |:--|:--|
-| [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) 🔥 | **因果引擎**：1,600+ 函数，`sp.causal(...)` 一行跑闭环（DID / RD / IV / SCM / DML / matching） |
-| [00.1 Full Empirical · Python](skills/00.1-Full-empirical-analysis-skill_Python/) 📘 | 显式 Python 栈（pandas / statsmodels / linearmodels / pyfixest） |
-| [00.2 Full Empirical · Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) 📊 | 显式 Stata 栈（reghdfe / ivreg2 / csdid / sdid / rdrobust） |
-| [00.3 Full Empirical · R](skills/00.3-Full-empirical-analysis-skill_R/) 📗 | 显式 R 栈（tidyverse / fixest / did / HonestDiD）+ Quarto 渲染 |
-| [48 de-AIGC-skills](skills/48-de-AIGC-skills/) 🇨🇳🇬🇧 | 中英双语学术降 AIGC + 去水印层（Turnitin AI / GPTZero / 知网 / 万方 · 隐藏字符 / C2PA / docx 元数据）；2026-10 对照 GitHub 星数前十的去 AI 味 skill 升级：英 30 + 中 28 类模式、只诊断 / 编辑 / 作者重述三种模式、`aigc_audit.py` 保真闸门 |
-| [50 AER-skills](skills/50-brycewang-aer-skills/) 📕 | Top-5 经济学投稿套件：识别 → 稳健性 → R&R |
-| [69 Paper-WorkFlow](skills/69-Paper-WorkFlow/) 🧭 | 元编排器，把上面 9 个阶段串成一键流水线 |
+| [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) | 因果推断引擎：1,600 余个函数，`sp.causal(...)` 单次调用即可完成 DID、RD、IV、SCM、DML 与匹配的完整分析 |
+| [00.1 Full Empirical · Python](skills/00.1-Full-empirical-analysis-skill_Python/) | 显式 Python 技术栈（pandas、statsmodels、linearmodels、pyfixest） |
+| [00.2 Full Empirical · Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) | 显式 Stata 技术栈（reghdfe、ivreg2、csdid、sdid、rdrobust） |
+| [00.3 Full Empirical · R](skills/00.3-Full-empirical-analysis-skill_R/) | 显式 R 技术栈（tidyverse、fixest、did、HonestDiD），以 Quarto 渲染 |
+| [48 de-AIGC-skills](skills/48-de-AIGC-skills/) | 中英双语学术降 AIGC 与来源标记清理（面向 Turnitin AI、GPTZero、知网、万方；处理隐藏字符、C2PA 与 docx 元数据）。2026 年 10 月参照 GitHub 星数前十的同类 skill 修订：英文 30 类、中文 28 类模式，提供仅诊断、编辑、作者重述三种模式，并以 `aigc_audit.py` 进行保真核对 |
+| [50 AER-skills](skills/50-brycewang-aer-skills/) | 经济学 Top-5 期刊投稿套件：识别、稳健性与审稿回复 |
+| [69 Paper-WorkFlow](skills/69-Paper-WorkFlow/) | 元编排器，将九个阶段串联为端到端流程 |
 
-**为什么挑这 7 个？因为它们的行为都被基准钉死了** —— 不是营销口径，是对着已知答案反复跑过验证过的（[17 项数值 benchmark + 37 项行为评测 ↗](docs/CONTENT_ZH.md#你究竟得到什么精确数字)）。
-
-### 看到这里 —— 完整 78 行合集目录
-
-[↴ 直跳到下方 78 行总表（每个合集带 `#skill-NN` 锚点）](#-78-个核心-skills-合集一览00--74编号连续无空缺)。如果你更关心"这些 skill **怎么用**"而不是"有哪些 skill"，看 [📘 中文唯一权威正文](docs/CONTENT_ZH.md) 里的「按用途分组」与「旗舰流水线」两节。
+上述合集的行为已由已知答案约束，并经反复运行验证（19 项数值基准与 42 个行为评测场景，详见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md#你究竟得到什么精确数字)）。关于各 skill 的具体用法，参见该文档中「按用途分组」与「旗舰流水线」两节。
 
 ---
 
-## 🧰 78 个核心 Skills 合集一览（`00 → 74`，编号连续无空缺）
+## 5. 合集目录
 
-> **打开仓库 → 看见整座库。** 全部 **78 个合集 · 1,151 个 skill**，每一个都已 vendor 进本仓库，由 [`catalog/skills.json`](catalog/skills.json) 跟踪。**⭐ = Stanford REAP × StatsPAI 团队自研的 skill**；其余为精选、经安全审计的社区作品。
->
-> **主题图例 —** 🚀 全流程与编排器 · 🎯 因果推断与计量经济学 · 📚 文献与研究设计 · ✍️ 写作 / 编辑 / 去 AIGC · 📑 引用 / 复现 / 同行评审 · 🛠️ 数据 / 工具 / 基础设施
->
-> **点击【→】** 跳转到 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) 中该合集的完整描述；**点击合集名** 直接打开其目录。
->
-> **🙏 尊重原作者 —** **「来源」列直接链回上游原始仓库**（`owner/repo`）。本仓库里的社区合集都是**上游快照**：请去原仓库点 star、提 issue、看 LICENSE。完整的许可证与来源置信度审计见 [`docs/LICENSE_AUDIT.md`](docs/LICENSE_AUDIT.md)，机器可读版本在 [`catalog/provenance.json`](catalog/provenance.json)。
+本库共收录 **78 个合集、1,151 个 skill**，编号 `00`–`74` 连续，全部内容均收录于本仓库，并由 [`catalog/skills.json`](catalog/skills.json) 跟踪。
 
-| # | 合集 | 一句话 | 详情 | 来源 |
+- **标记：** † 表示 Stanford REAP × StatsPAI 团队自研的合集；其余为经筛选与安全审计的社区作品。
+- **链接：** 点击编号或合集名打开对应目录；点击「说明」列的 → 跳转至 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) 中该合集的完整描述。
+- **来源与致谢：** 「来源」列链接至上游原始仓库（`owner/repo`）。本仓库中的社区合集均为上游快照，请前往原仓库加星、提交 issue 并查阅其许可证。许可证与来源置信度的完整审计见 [`docs/LICENSE_AUDIT.md`](docs/LICENSE_AUDIT.md)，机器可读版本见 [`catalog/provenance.json`](catalog/provenance.json)。
+
+| 编号 | 合集 | 简介 | 说明 | 来源 |
 |--:|:--|:--|:--|:--|
-| ⭐ [00](skills/00-Full-empirical-analysis-skill_StatsPAI/) | **StatsPAI** 🔥 | 因果引擎 · Agent-native Python DSL：`sp.causal(...)` 一行跑闭环（DID/RD/IV/SCM/DML，1,600+ 函数） | [→](docs/CONTENT_ZH.md#skill-00) | [brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI) |
-| ⭐ [00.1](skills/00.1-Full-empirical-analysis-skill_Python/) | **Full Empirical · Python** 📘 | 显式栈：`pandas` · `statsmodels` · `linearmodels` · `pyfixest` | [→](docs/CONTENT_ZH.md#skill-00-1) | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| ⭐ [00.2](skills/00.2-Full-empirical-analysis-skill_Stata/) | **Full Empirical · Stata** 📊 | `reghdfe` · `ivreg2` · `csdid` · `sdid` · `rdrobust` 复现包 | [→](docs/CONTENT_ZH.md#skill-00-2) | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| ⭐ [00.3](skills/00.3-Full-empirical-analysis-skill_R/) | **Full Empirical · R** 📗 | tidyverse · `fixest` · `did` · `HonestDiD` + Quarto 渲染 | [→](docs/CONTENT_ZH.md#skill-00-3) | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [00](skills/00-Full-empirical-analysis-skill_StatsPAI/) † | **StatsPAI** | 因果推断引擎：面向智能体的 Python DSL，`sp.causal(...)` 单次调用完成 DID / RD / IV / SCM / DML 分析（1,600 余个函数） | [→](docs/CONTENT_ZH.md#skill-00) | [brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI) |
+| [00.1](skills/00.1-Full-empirical-analysis-skill_Python/) † | **Full Empirical · Python** | 显式栈：`pandas` · `statsmodels` · `linearmodels` · `pyfixest` | [→](docs/CONTENT_ZH.md#skill-00-1) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [00.2](skills/00.2-Full-empirical-analysis-skill_Stata/) † | **Full Empirical · Stata** | `reghdfe` · `ivreg2` · `csdid` · `sdid` · `rdrobust` 复现包 | [→](docs/CONTENT_ZH.md#skill-00-2) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [00.3](skills/00.3-Full-empirical-analysis-skill_R/) † | **Full Empirical · R** | tidyverse · `fixest` · `did` · `HonestDiD` + Quarto 渲染 | [→](docs/CONTENT_ZH.md#skill-00-3) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | [01](skills/01-lishix520-academic-paper-skills/) | academic-paper-skills | 大纲 → 手稿写作 + 7 维审稿人模拟 | [→](docs/CONTENT_ZH.md#skill-01) | [lishix520/academic-paper-skills](https://github.com/lishix520/academic-paper-skills) |
 | [02](skills/02-luwill-research-skills/) | research-skills | 医学影像综述、提案、论文转幻灯片 | [→](docs/CONTENT_ZH.md#skill-02) | [luwill/research-skills](https://github.com/luwill/research-skills) |
 | [03](skills/03-K-Dense-AI-claude-scientific-skills/) | scientific-skills | 假设生成 + 28 个科学数据库 | [→](docs/CONTENT_ZH.md#skill-03) | [K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) |
@@ -268,13 +270,13 @@ cp -R skills/00.1-Full-empirical-analysis-skill_Python  ~/.claude/skills/ # 全�
 | [41](skills/41-sticerd-eee-sewage-econometrics-check/) | sewage-econometrics-check | 10 项复现包审计 | [→](docs/CONTENT_ZH.md#skill-41) | [sticerd-eee/sewage](https://github.com/sticerd-eee/sewage) |
 | [42](skills/42-wanshuiyin-ARIS/) | ARIS | 自主「research-in-sleep」代理，端到端 | [→](docs/CONTENT_ZH.md#skill-42) | [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) |
 | [43](skills/43-wentorai-research-plugins/) | research-plugins | 478 个研究插件：数据可视化、领域、基础设施 | [→](docs/CONTENT_ZH.md#skill-43) | [wentorai/research-plugins](https://github.com/wentorai/research-plugins) |
-| [44](skills/44-matsuikentaro1-humanizer_academic/) | humanizer_academic | 为医学/学术手稿去 AI 味（34 类模式） | [→](docs/CONTENT_ZH.md#skill-44) | [matsuikentaro1/humanizer_academic](https://github.com/matsuikentaro1/humanizer_academic) |
+| [44](skills/44-matsuikentaro1-humanizer_academic/) | humanizer_academic | 去除医学与学术手稿中的 AI 写作痕迹（34 类模式） | [→](docs/CONTENT_ZH.md#skill-44) | [matsuikentaro1/humanizer_academic](https://github.com/matsuikentaro1/humanizer_academic) |
 | [45](skills/45-stephenturner-skill-deslop/) | deslop | 去除 AI 写作痕迹（5 维评分） | [→](docs/CONTENT_ZH.md#skill-45) | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) |
 | [46](skills/46-hardikpandya-stop-slop/) | stop-slop | 三层 AI 痕迹检测与改写 | [→](docs/CONTENT_ZH.md#skill-46) | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) |
-| [47](skills/47-conorbronsdon-avoid-ai-writing/) | avoid-ai-writing | 审计 → 改写 → 二次审计 AI 味（留痕） | [→](docs/CONTENT_ZH.md#skill-47) | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
-| ⭐ [48](skills/48-de-AIGC-skills/) | **de-AIGC-skills** 🇨🇳🇬🇧 | 中英双语学术降 AIGC + 去水印层（Turnitin AI / GPTZero / 知网 / 万方 · 隐藏字符 / C2PA / docx 元数据）· 2026-10 对标星数前十 humanizer 升级 | [→](docs/CONTENT_ZH.md#skill-48) | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| [49](skills/49-voidborne-d-humanize-chinese/) | humanize-chinese | 检测并人性化 AI 生成的中文文本 | [→](docs/CONTENT_ZH.md#skill-49) | [swaylq/humanize-chinese](https://github.com/swaylq/humanize-chinese) |
-| ⭐ [50](skills/50-brycewang-aer-skills/) | **AER-skills** 📕 | Top-5 经济学投稿套件：识别 → 稳健性 → R&R | [→](docs/CONTENT_ZH.md#skill-50) | [brycewang-stanford/AER-skills](https://github.com/brycewang-stanford/AER-skills) |
+| [47](skills/47-conorbronsdon-avoid-ai-writing/) | avoid-ai-writing | 审计、改写、二次审计 AI 写作痕迹（保留记录） | [→](docs/CONTENT_ZH.md#skill-47) | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
+| [48](skills/48-de-AIGC-skills/) † | **de-AIGC-skills** | 中英双语学术降 AIGC 与来源标记清理（Turnitin AI / GPTZero / 知网 / 万方；隐藏字符、C2PA、docx 元数据） | [→](docs/CONTENT_ZH.md#skill-48) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [49](skills/49-voidborne-d-humanize-chinese/) | humanize-chinese | 检测并改写 AI 生成的中文文本 | [→](docs/CONTENT_ZH.md#skill-49) | [swaylq/humanize-chinese](https://github.com/swaylq/humanize-chinese) |
+| [50](skills/50-brycewang-aer-skills/) † | **AER-skills** | Top-5 经济学投稿套件：识别 → 稳健性 → R&R | [→](docs/CONTENT_ZH.md#skill-50) | [brycewang-stanford/AER-skills](https://github.com/brycewang-stanford/AER-skills) |
 | [51](skills/51-pymc-labs-CausalPy/) | CausalPy | 贝叶斯准实验（PyMC Labs） | [→](docs/CONTENT_ZH.md#skill-51) | [pymc-labs/CausalPy](https://github.com/pymc-labs/CausalPy) |
 | [52](skills/52-keemanxp-slr-prisma/) | slr-prisma | 系统文献综述，PRISMA 2020 | [→](docs/CONTENT_ZH.md#skill-52) | [keemanxp/slr-prisma](https://github.com/keemanxp/slr-prisma) |
 | [53](skills/53-keemanxp-thematic-analysis-skill/) | thematic-analysis | Braun & Clarke 六阶段定性主题分析 | [→](docs/CONTENT_ZH.md#skill-53) | [keemanxp/thematic-analysis-skill](https://github.com/keemanxp/thematic-analysis-skill) |
@@ -293,18 +295,37 @@ cp -R skills/00.1-Full-empirical-analysis-skill_Python  ~/.claude/skills/ # 全�
 | [66](skills/66-zheng-siyao-empirical-research-skills/) | empirical-research-skills | 面向大型面板的 R 性能优化 | [→](docs/CONTENT_ZH.md#skill-66) | [SiyaoZheng/ai4ss-skills](https://github.com/SiyaoZheng/ai4ss-skills) |
 | [67](skills/67-econfin-workflow-toolkit/) | econfin-workflow-toolkit | 中国公司金融实证工作流，从提案到论文 | [→](docs/CONTENT_ZH.md#skill-67) | [本仓库 PR #22](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/pull/22) |
 | [68](skills/68-research-productivity-skills/) | research-productivity-skills | 论文检索、SSRN、DOI 查询、下载 | [→](docs/CONTENT_ZH.md#skill-68) | [本仓库 PR #21](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/pull/21) |
-| ⭐ [69](skills/69-Paper-WorkFlow/) | **Paper-WorkFlow** 🧭 | 元编排器，串起整个社会科学论文流水线 | [→](docs/CONTENT_ZH.md#skill-69) | [brycewang-stanford/Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow) |
-| [70](skills/70-ssci-polish/) | ssci-polish ✍️ | SSCI / SCI 英文论文语言润色（语法、可读性、学术语气） | [→](docs/CONTENT_ZH.md#skill-70) | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| ⭐ [71](skills/71-brycewang-lit-review-agent-tools/) | **lit-review-agent-tools** 🔍 | 文献综述工具选型 + 一键安装运行（MinerU / PaperQA2 / ASReview / STORM / MCP 服务器） | [→](docs/CONTENT_ZH.md#skill-71) | [brycewang-stanford/lit-review-agent-tools](https://github.com/brycewang-stanford/lit-review-agent-tools) |
-| ⭐ [72](skills/72-kaggle-research/) | **Kaggle Research** 🧪 | 通过官方 CLI 安全检索 Kaggle 资源、限界下载公开数据并保留审计证据 | [→](docs/CONTENT_ZH.md#skill-72) | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| ⭐ [73](skills/73-brycewang-p-hacking-skills/) | **p-hacking-skills** 🔬 | p-hacking 体检室：在真实效应为零的数据上仪表化规格搜索，给出诚实 p 值、p 曲线检测与预注册免疫（教学与审计用） | [→](docs/CONTENT_ZH.md#skill-73) | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
-| ⭐ [74](skills/74-brycewang-spss-amos-sem/) | **spss-amos-sem** 📋 | 问卷数据结构方程全流程（SPSS + AMOS）：清洗、信度、EFA、CFA（CR / AVE / HTMT）、结构模型、bootstrap 中介、多群组、PROCESS；自动生成 SPSS 语法、AMOS 程序与中文三线表 | [→](docs/CONTENT_ZH.md#skill-74) | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [69](skills/69-Paper-WorkFlow/) † | **Paper-WorkFlow** | 元编排器，串联社会科学论文的完整研究流程 | [→](docs/CONTENT_ZH.md#skill-69) | [brycewang-stanford/Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow) |
+| [70](skills/70-ssci-polish/) | ssci-polish | SSCI / SCI 英文论文语言润色（语法、可读性、学术语气） | [→](docs/CONTENT_ZH.md#skill-70) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [71](skills/71-brycewang-lit-review-agent-tools/) † | **lit-review-agent-tools** | 文献综述工具的选型、安装与运行（MinerU / PaperQA2 / ASReview / STORM / MCP 服务器） | [→](docs/CONTENT_ZH.md#skill-71) | [brycewang-stanford/lit-review-agent-tools](https://github.com/brycewang-stanford/lit-review-agent-tools) |
+| [72](skills/72-kaggle-research/) † | **Kaggle Research** | 通过官方 CLI 安全检索 Kaggle 资源、限界下载公开数据并保留审计证据 | [→](docs/CONTENT_ZH.md#skill-72) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [73](skills/73-brycewang-p-hacking-skills/) † | **p-hacking-skills** | 在真实效应为零的数据上记录规格搜索过程，给出搜索校正后的 p 值、p 曲线检验与预注册防护（用于教学与审计） | [→](docs/CONTENT_ZH.md#skill-73) | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
+| [74](skills/74-brycewang-spss-amos-sem/) † | **spss-amos-sem** | 问卷数据结构方程全流程（SPSS + AMOS）：清洗、信度、EFA、CFA（CR / AVE / HTMT）、结构模型、bootstrap 中介、多群组、PROCESS；自动生成 SPSS 语法、AMOS 程序与中文三线表 | [→](docs/CONTENT_ZH.md#skill-74) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 
-> **想看更详细的描述（主题分类、字段、统计）？** 见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) 中标注 `#skill-NN` 锚点的同一张表 —— 它是每个合集的完整描述所在的扩展正文。
+> 包含主题分类与统计信息的同一张表见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) 中带 `#skill-NN` 锚点的部分。
 
-## 📈 项目历程
+---
 
-自 2026-04 首次发布以来的主干里程碑（完整提交记录见 [Commits](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/commits/main) 与 [`CHANGELOG.md`](CHANGELOG.md)）：
+## 6. 文档结构与维护
+
+中文文档分两级维护：
+
+- **本文件（README.md，GitHub 默认入口）**：概述、质量保证、安装、研究流程与 78 个合集的总表。
+- **[`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)（扩展正文）**：每个合集的完整描述（`#skill-NN` 锚点）、按用途分组、精确数字、2 分钟自行验证、三层信任、旗舰流水线详解，以及贡献与引用说明。
+- **其他语言版本**：[`README-en.md`](README-en.md) · [`README-zh-TW.md`](README-zh-TW.md) · [`README-ja.md`](README-ja.md) · [`README-ko.md`](README-ko.md)
+
+> [!NOTE]
+> **维护规则：** 修改合集总表时，须同步更新本文件与 CONTENT_ZH.md 中的锚点表；修改合集详情、分组或数字时，只需修改 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)。统计数字（合集数与 skill 数）以 [`catalog/skills.json`](catalog/skills.json) 为准，由 `make validate` 中的 readme-stats 检查器校验。
+>
+> **贡献者：** 提交前请在本地运行完整检查 `make check`（catalog 校验、链接检查、单元测试、eval-harness 与 benchmark）。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+>
+> **旧版归档：** [`README-zh-CN.md`](README-zh-CN.md) 已弃用，仅作为向后兼容的重定向页面保留。
+
+---
+
+## 7. 项目历程
+
+自 2026 年 4 月首次发布以来的主要里程碑如下（完整记录见 [Commits](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/commits/main) 与 [`CHANGELOG.md`](CHANGELOG.md)）：
 
 ```mermaid
 ---
@@ -356,17 +377,33 @@ gitGraph TB:
  </picture>
 </a>
 
-<sub>Star 增长曲线（非提交数）· 由 <a href="scripts/build-star-history.py"><code>scripts/build-star-history.py</code></a> 从 GitHub API 生成并提交入库</sub>
+<sub>Star 数量增长曲线（非提交数），由 <a href="scripts/build-star-history.py"><code>scripts/build-star-history.py</code></a> 根据 GitHub API 生成并提交入库</sub>
 
 </div>
 
-如果 AERS 对你的工作有帮助，请**引用它**（[CITATION.cff](CITATION.cff)）并**点个 Star**，让更多研究者看到。
+---
+
+## 8. 引用
+
+如果 AERS 对您的研究有所帮助，请按 [`CITATION.cff`](CITATION.cff) 引用本项目：
+
+```bibtex
+@software{wang_aers_2026,
+  author  = {Wang, Bryce},
+  title   = {{Auto-Empirical Research Skills (AERS)}},
+  year    = {2026},
+  url     = {https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills},
+  license = {CC-BY-SA-4.0}
+}
+```
+
+本项目采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可协议。收录的社区合集保留其各自的许可证，详见 [`docs/LICENSE_AUDIT.md`](docs/LICENSE_AUDIT.md)。
 
 ---
 
 <div align="center">
 
-**AI 是放大器，不是替代品。它替你做最耗时的"搬砖"，你保留最核心的"判断"。**
+AI 是研究的放大器，而非替代品：它承担耗时的重复性工作，核心的研究判断仍由研究者作出。
 
 <br/>
 
@@ -382,7 +419,7 @@ gitGraph TB:
   </tr>
 </table>
 
-<sub><strong>Stanford REAP × StatsPAI</strong> · 实证研究 AI 工具的学术工业级产品</sub>
+<sub><strong>Stanford REAP × StatsPAI</strong></sub>
 
 <br/>
 
@@ -390,16 +427,16 @@ gitGraph TB:
  <tr>
     <td align="center">
       <a href="https://copaper.ai"><img src="images/copaper-qrcode.png" alt="扫码访问 copaper.ai" width="180" /></a><br/>
-      <strong>扫码访问 <a href="https://copaper.ai">copaper.ai</a></strong>
+      <strong>访问 <a href="https://copaper.ai">copaper.ai</a></strong>
     </td>
     <td align="center">
       <img src="images/copaper-wechat.jpg" alt="CoPaper.AI 公众号" width="180" /><br/>
-      <strong>关注公众号「CoPaper.AI」</strong>
+      <strong>公众号「CoPaper.AI」</strong>
     </td>
   </tr>
 </table>
 
-内置 20 个方法论 skill · 从数据到可复现的实证初稿 · 自研 <a href="https://github.com/brycewang-stanford/StatsPAI"><strong>StatsPAI</strong></a>（1,600+ 函数 / MIT 开源）
+CoPaper.AI 内置 20 个方法论 skill，可从数据生成可复现的实证初稿；其计算引擎为 <a href="https://github.com/brycewang-stanford/StatsPAI"><strong>StatsPAI</strong></a>（1,600 余个函数，MIT 开源）。
 
 </div>
 
