@@ -17,6 +17,8 @@ jobs:
   tools-links:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      exit: ${{ steps.check.outputs.exit }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,13 +56,21 @@ jobs:
           path: docs/LINK_TRIAGE.md
 
   triage-issue:
-    if: failure()
+    # The check step records the checker's exit code instead of failing,
+    # so `tools-links` always succeeds; gate on the recorded code.
+    if: needs.tools-links.outputs.exit != '0'
     needs: tools-links
     runs-on: ubuntu-latest
     permissions:
       contents: read
       issues: write
     steps:
+      - name: Download triage note
+        uses: actions/download-artifact@v8
+        with:
+          name: tools-link-triage
+          path: docs
+
       - name: Open tools-link-triage issue
         uses: actions/github-script@v9
         with:
