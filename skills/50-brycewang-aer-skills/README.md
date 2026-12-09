@@ -314,7 +314,7 @@ make smoke-examples
 
 关键参考文档：
 
-- [Roadmap](docs/roadmap.md) — "全网第一自动实证 repo" 的操作性定义与月度冲刺计划
+- [Roadmap](docs/roadmap.md) — "参考级自动实证 repo" 这一目标的操作性定义与月度冲刺计划
 - [Quality scorecard](docs/quality-scorecard.md) — 机器生成的全门通过状态一页汇总
   （`make scorecard` 重新生成，preflight 防漂移）
 - [Academic Research Skills reference review](docs/academic-research-skills-review.md) —
@@ -448,3 +448,13 @@ Skill 架构参考自 [Boom5426/Nature-Paper-Skills](https://github.com/Boom5426
 ## 协议
 
 [MIT](LICENSE)。
+
+<!-- BEGIN statspai-ecosystem (generated from brycewang-stanford/ecosystem.json) -->
+
+## StatsPAI ecosystem
+
+- **Library.** [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) (causal inference and econometrics in Python, checked against R and Stata)
+- **Tools and evidence.** [stata-code](https://github.com/brycewang-stanford/stata-code) (lets coding agents, Jupyter and VS Code drive Stata) · [statspai-book](https://github.com/brycewang-stanford/statspai-book) (Causal Inference with AI Agents, an online book in progress) · [awesome-econometric-books-with-code](https://github.com/brycewang-stanford/awesome-econometric-books-with-code) (92 textbooks with code, 49 redone in Python and checked against Stata) · [p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) (measures specification search by coding agents)
+- **Skills and workflows.** [Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) (agent skills for empirical research) · [Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) (journal-specific skill packs) · [Free-Research-Crew](https://github.com/brycewang-stanford/Free-Research-Crew) (a crew of RA agents, you stay the PI) · [Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow) (staged workflow from idea to draft)
+
+<!-- END statspai-ecosystem -->
