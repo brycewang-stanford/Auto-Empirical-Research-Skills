@@ -5,6 +5,22 @@ This is the project's narrative changelog. `README.md` keeps only a short
 
 ## Unreleased
 
+### Router bundle for installers that register every `SKILL.md`
+
+- **`make router-dist` / [`scripts/build-router-dist.py`](scripts/build-router-dist.py).**
+  WorkBuddy, CodeBuddy and similar GitHub-link installers scan the whole repo
+  for `SKILL.md` and flat-register what they find (509 skills in one WorkBuddy
+  session, listing truncated at 200), so duplicate names override each other
+  and the routing tiers in `catalog/curation.json` are bypassed. The script
+  builds a copy into `dist/router/` in which only the root router and the 23
+  `core`-tier skills keep a `SKILL.md` (24 registered); the other 1,236 skills
+  are renamed `SKILL.routed.md` in place and stay reachable through the router
+  and `scripts/find-skill.py`. Catalog `path` fields and explicit
+  `…/SKILL.md` references are rewritten to match, the router and core skills
+  get a note on the convention, and a built-in check fails the build if any
+  other `SKILL.md` (any case) survives or a catalog path dangles. The source
+  tree is untouched. Publishing the bundle to its own repo is a follow-up.
+
 ### de-AIGC upgraded against the ten most-starred humanizer skills (skill 48)
 
 - **[`48-de-AIGC-skills`](skills/48-de-AIGC-skills/) re-read against its

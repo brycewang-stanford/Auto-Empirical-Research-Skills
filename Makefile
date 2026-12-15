@@ -1,4 +1,4 @@
-.PHONY: catalog validate paper-workflow-check check check-fast check-full quickstart audit hygiene clean external-links external-links-dry tools-links tools-links-dry evals eval-harness eval-smoke benchmark-lint benchmark benchmark-refresh test python-compat setup doctor security-scan
+.PHONY: catalog validate paper-workflow-check check check-fast check-full quickstart audit hygiene clean external-links external-links-dry tools-links tools-links-dry evals eval-harness eval-smoke benchmark-lint benchmark benchmark-refresh test python-compat setup doctor security-scan router-dist
 
 # One-command local bootstrap. Almost every gate in this repo is stdlib-only,
 # but `make validate` runs the Paper-WorkFlow demo gate, which really executes
@@ -174,6 +174,13 @@ python-compat:
 
 # Full local gate: everything a PR should pass.
 check: validate python-compat test eval-harness eval-smoke benchmark-lint benchmark
+
+# Router bundle for GitHub-link installers that register every SKILL.md they
+# find (WorkBuddy / CodeBuddy): only the root router + core-tier skills stay
+# registrable, the rest become SKILL.routed.md. Builds into dist/router/
+# (gitignored) and verifies the result; never touches the source tree.
+router-dist:
+	python3 scripts/build-router-dist.py
 
 # Re-run the vendored-collection pattern scan and refresh catalog/security-scan.json.
 # `make validate` only asserts the record is current; this is what updates it after
