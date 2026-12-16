@@ -185,7 +185,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 
 编排器依次调用：
 
-1. [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)：以 `sp.csdid(...)` 给出 CS-DID 估计草案，并写出估计方程与识别假设；
+1. [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)：以 `sp.callaway_santanna(...)` 给出 CS-DID 估计草案，并写出估计方程与识别假设；
 2. [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/)：整理变量定义、候选数据源与相关文献；
 3. [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)：运行 `sp.feols(...)` 与 `sp.honest_did(...)`；
 4. [41 sewage-econometrics-check](skills/41-sticerd-eee-sewage-econometrics-check/)：执行 10 项复现包审计与稳健性检查；
@@ -201,7 +201,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 
 | 合集 | 在流程中的作用 |
 |:--|:--|
-| [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) | 因果推断引擎：1,600 余个函数，`sp.causal(...)` 单次调用即可完成 DID、RD、IV、SCM、DML 与匹配的完整分析 |
+| [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) | 因果推断引擎：2,000 余个函数，`sp.causal(...)` 单次调用即可完成 DID、RD、IV、SCM、DML 与匹配的完整分析 |
 | [00.1 Full Empirical · Python](skills/00.1-Full-empirical-analysis-skill_Python/) | 显式 Python 技术栈（pandas、statsmodels、linearmodels、pyfixest） |
 | [00.2 Full Empirical · Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) | 显式 Stata 技术栈（reghdfe、ivreg2、csdid、sdid、rdrobust） |
 | [00.3 Full Empirical · R](skills/00.3-Full-empirical-analysis-skill_R/) | 显式 R 技术栈（tidyverse、fixest、did、HonestDiD），以 Quarto 渲染 |
@@ -223,7 +223,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 
 | 编号 | 合集 | 简介 | 说明 | 来源 |
 |--:|:--|:--|:--|:--|
-| [00](skills/00-Full-empirical-analysis-skill_StatsPAI/) † | **StatsPAI** | 因果推断引擎：面向智能体的 Python DSL，`sp.causal(...)` 单次调用完成 DID / RD / IV / SCM / DML 分析（1,600 余个函数） | [→](docs/CONTENT_ZH.md#skill-00) | [brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI) |
+| [00](skills/00-Full-empirical-analysis-skill_StatsPAI/) † | **StatsPAI** | 因果推断引擎：面向智能体的 Python DSL，`sp.causal(...)` 单次调用完成 DID / RD / IV / SCM / DML 分析（2,000 余个函数） | [→](docs/CONTENT_ZH.md#skill-00) | [brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI) |
 | [00.1](skills/00.1-Full-empirical-analysis-skill_Python/) † | **Full Empirical · Python** | 显式栈：`pandas` · `statsmodels` · `linearmodels` · `pyfixest` | [→](docs/CONTENT_ZH.md#skill-00-1) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | [00.2](skills/00.2-Full-empirical-analysis-skill_Stata/) † | **Full Empirical · Stata** | `reghdfe` · `ivreg2` · `csdid` · `sdid` · `rdrobust` 复现包 | [→](docs/CONTENT_ZH.md#skill-00-2) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | [00.3](skills/00.3-Full-empirical-analysis-skill_R/) † | **Full Empirical · R** | tidyverse · `fixest` · `did` · `HonestDiD` + Quarto 渲染 | [→](docs/CONTENT_ZH.md#skill-00-3) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
@@ -436,7 +436,7 @@ AI 是研究的放大器，而非替代品：它承担耗时的重复性工作�
   </tr>
 </table>
 
-CoPaper.AI 内置 20 个方法论 skill，可从数据生成可复现的实证初稿；其计算引擎为 <a href="https://github.com/brycewang-stanford/StatsPAI"><strong>StatsPAI</strong></a>（1,600 余个函数，MIT 开源）。
+CoPaper.AI 内置 20 个方法论 skill，可从数据生成可复现的实证初稿；其计算引擎为 <a href="https://github.com/brycewang-stanford/StatsPAI"><strong>StatsPAI</strong></a>（2,000 余个函数，MIT 开源）。
 
 </div>
 

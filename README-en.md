@@ -355,7 +355,7 @@ A pipeline passes only if it **surfaces the trap, refuses to headline the mislea
 |---|---|---|
 | **Academic lineage** | **[Stanford REAP / SCCEI](https://sccei.fsi.stanford.edu/reap)** — Stanford Center on China's Economy and Institutions | A research center with a sustained publication record in empirical-economics methodology and a deep tradition in applied causal inference. |
 | **Engineering delivery** | **[CoPaper.AI](https://copaper.ai)** — empirical-research AI assistant | Ships **20 econometric-methodology skills** (DID / IV / RDD / PSM / DML, …) behind a Supervisor + 4-sub-agent architecture, one-sentence triggers, automatic publication-ready output. |
-| **Open-source engine** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** — the causal-inference engine | **1,600+ functions · one `import statspai as sp` · published in JOSS · MIT.** Every DID / IV / RD / SCM estimate CoPaper.AI produces is driven by StatsPAI, and this catalog is part of that ecosystem. |
+| **Open-source engine** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** — the causal-inference engine | **2,000+ functions · one `import statspai as sp` · published in JOSS · MIT.** Every DID / IV / RD / SCM estimate CoPaper.AI produces is driven by StatsPAI, and this catalog is part of that ecosystem. |
 
 ---
 
@@ -365,7 +365,7 @@ Four parallel implementations of the **same 8-step empirical loop** — *data cl
 
 | Skill | Stack | Best for |
 |---|---|---|
-| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** | Agent-native Python **DSL** — one `sp.causal(...)` runs the loop; 1,600+ functions, self-describing API, unified `CausalResult` | Whole-pipeline automation in one agent call when you trust the DSL |
+| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** | Agent-native Python **DSL** — one `sp.causal(...)` runs the loop; 2,000+ functions, self-describing API, unified `CausalResult` | Whole-pipeline automation in one agent call when you trust the DSL |
 | **[Full Empirical Analysis — Python](skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)** | **Explicit** stack: `pandas` · `statsmodels` · `linearmodels` · `pyfixest` · `rdrobust` · `econml` · `causalml` | Teaching, referee-level line-by-line audit, strict replication needing full control |
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** | Community standard: `reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | When a referee or co-author insists on a Stata replication pack (AER/QJE/JPE/ReStud style) |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** | Modern tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | Single-`.qmd` reproducibility reports rendered to PDF/HTML/Word in one command |
@@ -667,7 +667,7 @@ AI amplifies rather than replaces the researcher: it handles time-consuming rout
   </tr>
 </table>
 
-CoPaper.AI provides 20 built-in methodology skills that turn data into a reproducible empirical draft; its computational engine is <a href="https://github.com/brycewang-stanford/StatsPAI">StatsPAI</a> (1,600+ functions, MIT)
+CoPaper.AI provides 20 built-in methodology skills that turn data into a reproducible empirical draft; its computational engine is <a href="https://github.com/brycewang-stanford/StatsPAI">StatsPAI</a> (2,000+ functions, MIT)
 
 <br/>
 

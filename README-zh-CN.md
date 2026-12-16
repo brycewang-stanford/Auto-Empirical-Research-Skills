@@ -114,7 +114,7 @@
   </tr>
 </table>
 
-内置 20 个方法论 skill · 从数据到可复现的实证初稿 · 自研 <a href="https://github.com/brycewang-stanford/StatsPAI"><strong>StatsPAI</strong></a>（1,600+ 函数 / MIT 开源）
+内置 20 个方法论 skill · 从数据到可复现的实证初稿 · 自研 <a href="https://github.com/brycewang-stanford/StatsPAI"><strong>StatsPAI</strong></a>（2,000+ 函数 / MIT 开源）
 
 </div>
 <sub>最后更新：2026-07-19 · 由 [README.md](README.md) 取代 · 继承自 [docs/CONTENT_ZH.md](docs/CONTENT_ZH.md)</sub>
