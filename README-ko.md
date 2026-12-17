@@ -124,7 +124,7 @@
 | **45** | [deslop](skills/45-stephenturner-skill-deslop/) | AI 글쓰기 패턴 제거 (5차원 채점) | ✍️ | 1 | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) |
 | **46** | [stop-slop](skills/46-hardikpandya-stop-slop/) | 3계층 AI 흔적 탐지 & 재작성 | ✍️ | 1 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) |
 | **47** | [avoid-ai-writing](skills/47-conorbronsdon-avoid-ai-writing/) | 감사 → 재작성 → 재감사 AI 흔적 (감사 추적) | ✍️ | 1 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
-| ⭐ **48** | **[de-AIGC-skills](skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 중·영 이중언어 학술 탈AIGC + 워터마크 제거 레이어 (Turnitin AI / GPTZero / CNKI / Wanfang · 비가시 유니코드 / C2PA / docx 메타데이터) | ✍️ | 1 | [⭐ 이 저장소](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| ⭐ **48** | **[de-AIGC-skills](skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 중·영 이중언어 학술 글의 AI 문체 수정 + 파일 출처 검사 (비가시 유니코드 / C2PA / docx 메타데이터) | ✍️ | 1 | [⭐ 이 저장소](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | **49** | [humanize-chinese](skills/49-voidborne-d-humanize-chinese/) | AI 생성 중국어 텍스트 탐지 & 인간화 | ✍️ | 1 | [swaylq/humanize-chinese](https://github.com/swaylq/humanize-chinese) |
 | ⭐ **50** | **[AER-skills](skills/50-brycewang-aer-skills/)** 📕 | Top-5 경제학 투고 스택: 식별 → 강건성 → R&R | 🚀 | 9 | [brycewang-stanford/AER-skills](https://github.com/brycewang-stanford/AER-skills) |
 | **51** | [CausalPy](skills/51-pymc-labs-CausalPy/) | 베이지안 준실험 (PyMC Labs) | 🎯 | 3 | [pymc-labs/CausalPy](https://github.com/pymc-labs/CausalPy) |
@@ -179,7 +179,7 @@ AERS는 두 가지를 동시에 제공합니다: (1) 완전한 실증 파이프�
 - [전체 지형 둘러보기](#전체-지형-둘러보기)
   - [연구 단계별](#연구-단계별)
   - [종합 스킬 스위트](#종합-스킬-스위트)
-  - [Anti-AIGC 탐지 & 학술 글 탈AI화](#anti-aigc-탐지--학술-글-탈ai화)
+  - [학술 글의 AI 문체 수정](#학술-글의-ai-문체-수정)
   - [도구 카탈로그 (tools/)](#도구-카탈로그-tools--자동화-실증--인과추론-도구)
   - [멀티 에이전트 시스템 · MCP 서버 · 플랫폼 · 학습 자료](#멀티-에이전트-시스템--mcp-서버--플랫폼--학습-자료)
 - [보안](#보안)
@@ -264,7 +264,7 @@ AERS는 두 가지를 동시에 제공합니다: (1) 완전한 실증 파이프�
 | [`45` · deslop](skills/45-stephenturner-skill-deslop/) | AI 글쓰기 패턴 제거 (5차원 채점) | 1 |
 | [`46` · stop-slop](skills/46-hardikpandya-stop-slop/) | 3계층 AI 흔적 탐지 & 재작성 | 1 |
 | [`47` · avoid-ai-writing](skills/47-conorbronsdon-avoid-ai-writing/) | 감사 → 재작성 → 재감사 AI 흔적 (감사 추적) | 1 |
-| ⭐ **[`48` · de-AIGC-skills](skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 중·영 이중언어 학술 탈AIGC + 워터마크 제거 레이어 (Turnitin AI / GPTZero / CNKI / Wanfang · 비가시 유니코드 / C2PA / docx 메타데이터) | 1 |
+| ⭐ **[`48` · de-AIGC-skills](skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 중·영 이중언어 학술 글의 AI 문체 수정 + 파일 출처 검사 (비가시 유니코드 / C2PA / docx 메타데이터) | 1 |
 | [`70` · ssci-polish](skills/70-ssci-polish/) | SSCI/SCI 영어 논문 언어 폴리싱 | 1 |
 | [`49` · humanize-chinese](skills/49-voidborne-d-humanize-chinese/) | AI 생성 중국어 텍스트 탐지 & 인간화 | 1 |
 | [`56` · econ-writing-skill](skills/56-hanlulong-econ-writing-skill/) | 50개 이상 최고 가이드를 종합한 경제학 글쓰기 | 1 |
@@ -366,7 +366,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | 커뮤니티 표준: `reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | 심사위원이나 공저자가 Stata 재현 패키지를 요구할 때 (AER/QJE/JPE/ReStud 스타일) |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | 현대적 tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 단일 `.qmd`로 한 번의 명령에 PDF/HTML/Word로 렌더링하는 재현성 보고서 |
 | **[AER-Skills](skills/50-brycewang-aer-skills/)** 📕 | 9개 스킬: 주제 라우팅 → 식별 감사 → 강건성 → 서론 → 표 → 재현 → 투고 → R&R → 오케스트레이터 | Top-5 경제학(AER / AER:Insights / AEJ) 투고: *식별 우선* — 설계가 취약하면 어떤 산문도 구해주지 못함 |
-| **[de-aigc-skills](skills/48-de-AIGC-skills/SKILL.md)** 🇨🇳🇬🇧 | 이중언어 패턴 라이브러리(영어 30 + 중국어 28, 2026-10 개정), 결정론적 감사·충실성 스크립트, 6단계 접수→감사→주장-증거→재작성→채점→재검토 루프, 2026 출처(provenance) 레이어 추가 (CJK 안전 비가시 문자·docx / 그림 메타데이터 정리, 통계적 워터마크는 unknown으로 정직하게 보고) | Turnitin AI / GPTZero / CNKI / Wanfang / VIP 투고를 위한 AI 글쓰기 신호 낮추기와 투고 패키지 정리 |
+| **[de-aigc-skills](skills/48-de-AIGC-skills/SKILL.md)** 🇨🇳🇬🇧 | 이중언어 패턴 라이브러리(영어 30 + 중국어 28, 2026-10 개정), 결정론적 감사·충실성 스크립트, 6단계 접수→감사→주장-증거→재작성→채점→재검토 루프, 2026 출처(provenance) 레이어 추가 (CJK 안전 비가시 문자·docx / 그림 메타데이터 정리, 통계적 워터마크는 unknown으로 정직하게 보고) | 숫자와 인용을 잃지 않고 실증 논문의 AI 문체를 수정하고, 파일의 숨은 문자와 메타데이터를 검사. 글을 고치기 위한 것이지 AI 사용을 숨기기 위한 것이 아님 (학교·학술지 규정에 따라 공개) |
 | **[Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow)** 🧭 | **메타 오케스트레이터** — Stage 0–9를 연결: 주제 → 설계 → 데이터 → 추정 → 표/그림 → 초안 → 다듬기 → 탈AIGC → 모의 심사 → 투고 — 기존 스킬과 병렬 서브 에이전트를 디스패치하며 재개 가능한 `workflow_state.json`을 사용 | 완전한 실증 사회과학 논문을 엔드투엔드로 자동 실행 |
 
 > **왜 DSL *과* 명시적 포트를 함께 두는가?** 원샷 DSL을 신뢰할 때는 StatsPAI를 사용하세요; 교육, 감사, 또는 모든 진단을 손수 교체해야 할 때는 00.1/00.2/00.3을 사용하세요. AER-skills는 그렇게 만든 올바른 분석을 합격선까지 끌어올립니다 — 이들은 *서로 다른* 문제를 풀며 조합 가능합니다.
@@ -393,7 +393,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 | Top-5 식별 전략을 먼저 감사 | [`aer-identification`](skills/50-brycewang-aer-skills/skills/aer-identification/SKILL.md) |
 | AER / AEJ 투고 준비 | [`aer-workflow`](skills/50-brycewang-aer-skills/skills/aer-workflow/SKILL.md) |
 | AEA 기준에 맞는 재현 패키지 구축 | [`aer-replication`](skills/50-brycewang-aer-skills/skills/aer-replication/SKILL.md) |
-| 실증 논문 초안(영어·중국어)의 AI 글쓰기 신호 낮추기 + 투고 패키지의 출처 마크 정리 | [`de-aigc-skills`](skills/48-de-AIGC-skills/SKILL.md) |
+| 실증 논문 초안(영어·중국어)의 AI 문체 수정 + 투고 파일의 숨은 문자와 메타데이터 검사 | [`de-aigc-skills`](skills/48-de-AIGC-skills/SKILL.md) |
 
 **더 많은 진입로:**
 
@@ -509,13 +509,13 @@ Replication → Submission → Peer Review Response → Defense
 
 </details>
 
-### Anti-AIGC 탐지 & 학술 글 탈AI화
+### 학술 글의 AI 문체 수정
 
-> 2026년 가장 날카로운 고통 중 하나: AIGC 탐지(Turnitin, GPTZero, CNKI)를 통과하지 못한 논문은 즉시 거절될 수 있습니다. 아래 스킬들은 가장 완성도 높은 오픈소스 해법입니다 — 모두 MIT, 모두 로컬에 보관(`skills/44-48`).
+> 아래 스킬들은 숫자와 인용을 바꾸지 않고 AI 문체(상투어, 겹친 단서, 번역투)를 수정합니다. 글을 고치기 위한 것이지 AI 사용을 숨기기 위한 것이 아닙니다. 학교·학술지 규정에 따라 AI 사용을 공개하세요. 모두 로컬에 보관(`skills/44-48`).
 
 | 스위트 | 핵심 특징 | 가장 적합한 경우 | 로컬 |
 |-------|-------------|----------|-------|
-| **de-AIGC-skills** 🇨🇳🇬🇧 | CoPaper.AI의 **오리지널** 중·영 이중언어 학술 탈AIGC; 영어 30 + 중국어 28 패턴, 주장-증거 감사를 포함한 6단계 루프(진단 전용 / 편집 / 저자 재작성 3가지 모드), 섹션별 전략과 편집 상한, 5차원 채점. 경제·경영·사회과학 실증 논문용. **2026-09: 출처 레이어** — CJK 안전 비가시 유니코드 + docx / PNG / JPG / SVG / PDF 메타데이터 위생, 통계적 워터마크용 저자 재작성 절차, '워터마크 없음'을 절대 주장하지 않음. **2026-10: 스타 상위 10개 humanizer skill 기준으로 개정** — 새 스크립트 `aigc_audit.py`(결정론적 규칙 스캔 + 숫자·인용·동사 강도 충실성 게이트 + 초안 잔존율), 유사 문자 / 공백 / zip / 내장 그림 출처 검사 | Turnitin AI / GPTZero / CNKI / Wanfang / VIP · 비가시 유니코드 / C2PA / docx 메타데이터 | [`48`](skills/48-de-AIGC-skills/) |
+| **de-AIGC-skills** 🇨🇳🇬🇧 | CoPaper.AI의 **오리지널** 중·영 이중언어 학술 글 AI 문체 수정; 영어 30 + 중국어 28 패턴, 주장-증거 감사를 포함한 6단계 루프(진단 전용 / 편집 / 저자 재작성 3가지 모드), 섹션별 전략과 편집 상한, 5차원 채점. 경제·경영·사회과학 실증 논문용. **2026-09: 출처 레이어** — CJK 안전 비가시 유니코드 + docx / PNG / JPG / SVG / PDF 메타데이터 위생, 통계적 워터마크용 저자 재작성 절차, '워터마크 없음'을 절대 주장하지 않음. **2026-10: 스타 상위 10개 humanizer skill 기준으로 개정** — 새 스크립트 `aigc_audit.py`(결정론적 규칙 스캔 + 숫자·인용·동사 강도 충실성 게이트 + 초안 잔존율), 유사 문자 / 공백 / zip / 내장 그림 출처 검사 | 경제·경영·사회과학 실증 논문 · 비가시 유니코드 / C2PA / docx 메타데이터 | [`48`](skills/48-de-AIGC-skills/) |
 | [matsuikentaro1/humanizer_academic](https://github.com/matsuikentaro1/humanizer_academic) | 학술 특화; 34개 AI 글쓰기 패턴; 정당한 학술적 연결어는 보존 | 의학, 생명과학, 자연과학 논문 | [`44`](skills/44-matsuikentaro1-humanizer_academic/) |
 | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) | 정당한 학문 관행과 AI 흔적을 구별; 5차원 채점 | 과학 논문, 기술 블로그 | [`45`](skills/45-stephenturner-skill-deslop/) |
 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | 3단계 탐지 + 5차원 채점; 금지 문구, 구조적 클리셰, 문장 규칙 | 일반 산문, 블로그, 보고서 | [`46`](skills/46-hardikpandya-stop-slop/) |

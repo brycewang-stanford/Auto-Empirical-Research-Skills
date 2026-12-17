@@ -91,7 +91,7 @@
 | <a id="skill-45"></a>**45** | [deslop](../skills/45-stephenturner-skill-deslop/) | 去除 AI 写作痕迹（5 维评分） | ✍️ | 1 | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) |
 | <a id="skill-46"></a>**46** | [stop-slop](../skills/46-hardikpandya-stop-slop/) | 三层 AI 痕迹检测与改写 | ✍️ | 1 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) |
 | <a id="skill-47"></a>**47** | [avoid-ai-writing](../skills/47-conorbronsdon-avoid-ai-writing/) | 审计 → 改写 → 二次审计 AI 味（留痕） | ✍️ | 1 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
-| <a id="skill-48"></a>⭐ **48** | **[de-AIGC-skills](../skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 中英双语学术降 AIGC + 去水印层（Turnitin AI / GPTZero / 知网 / 万方 · 隐藏字符 / C2PA / docx 元数据） | ✍️ | 1 | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| <a id="skill-48"></a>⭐ **48** | **[de-AIGC-skills](../skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 中英双语学术写作去 AI 腔修订 + 文件溯源检查（隐藏字符 / C2PA / docx 元数据） | ✍️ | 1 | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | <a id="skill-49"></a>**49** | [humanize-chinese](../skills/49-voidborne-d-humanize-chinese/) | 检测并人性化 AI 生成的中文文本 | ✍️ | 1 | [swaylq/humanize-chinese](https://github.com/swaylq/humanize-chinese) |
 | <a id="skill-50"></a>⭐ **50** | **[AER-skills](../skills/50-brycewang-aer-skills/)** 📕 | Top-5 经济学投稿套件：识别 → 稳健性 → R&R | 🚀 | 9 | [brycewang-stanford/AER-skills](https://github.com/brycewang-stanford/AER-skills) |
 | <a id="skill-51"></a>**51** | [CausalPy](../skills/51-pymc-labs-CausalPy/) | 贝叶斯准实验（PyMC Labs） | 🎯 | 3 | [pymc-labs/CausalPy](https://github.com/pymc-labs/CausalPy) |
@@ -149,7 +149,7 @@ AERS 同时是两样东西：(1) 一小撮**自研旗舰 skill**，能跑通完�
   - [工具目录（tools/）](#工具目录tools自动化实证与因果推断工具)
   - [按研究流程](#按研究流程)
   - [综合型 skill 套件](#综合型-skill-套件)
-  - [降 AIGC 检测率 & 学术去 AI 味](#降-aigc-检测率--学术去-ai-味)
+  - [学术写作去 AI 腔](#学术写作去-ai-腔)
   - [多代理系统 · MCP 服务器 · 平台 · 学习资源](#多代理系统--mcp-服务器--平台--学习资源)
 - [安全扫描](#安全扫描)
 - [更新日志](#更新日志)
@@ -234,7 +234,7 @@ AERS 同时是两样东西：(1) 一小撮**自研旗舰 skill**，能跑通完�
 | [`45` · deslop](../skills/45-stephenturner-skill-deslop/) | 去除 AI 写作痕迹（5 维评分） | 1 |
 | [`46` · stop-slop](../skills/46-hardikpandya-stop-slop/) | 三层 AI 痕迹检测与改写 | 1 |
 | [`47` · avoid-ai-writing](../skills/47-conorbronsdon-avoid-ai-writing/) | 审计 → 改写 → 二次审计 AI 味（留痕） | 1 |
-| ⭐ **[`48` · de-AIGC-skills](../skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 中英双语学术降 AIGC + 去水印层（Turnitin AI / GPTZero / 知网 / 万方 · 隐藏字符 / C2PA / docx 元数据） | 1 |
+| ⭐ **[`48` · de-AIGC-skills](../skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 中英双语学术写作去 AI 腔修订 + 文件溯源检查（隐藏字符 / C2PA / docx 元数据） | 1 |
 | [`70` · ssci-polish](../skills/70-ssci-polish/) | SSCI/SCI 英文论文语言润色 | 1 |
 | [`49` · humanize-chinese](../skills/49-voidborne-d-humanize-chinese/) | 检测并人性化 AI 生成的中文文本 | 1 |
 | [`56` · econ-writing-skill](../skills/56-hanlulong-econ-writing-skill/) | 综合 50+ 顶级指南的经济学写作 | 1 |
@@ -336,7 +336,7 @@ make check        # 仓库校验 + 单元测试 + eval lint + 数值基准
 | **[Full Empirical Analysis — Stata](../skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | 社区事实标准：`reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | 审稿人或合作者只接受 Stata 复现包时（AER/QJE/JPE/ReStud 风格） |
 | **[Full Empirical Analysis — R](../skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | 现代 tidyverse：`fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 单个 `.qmd` 一键渲染 PDF/HTML/Word 的一体化复现报告 |
 | **[AER-Skills](../skills/50-brycewang-aer-skills/)** 📕 | 9 个 skill：选题路由 → 识别审计 → 稳健性 → 引言 → 表图 → 复现 → 投稿 → R&R → 总调度 | Top-5 经济学（AER / AER:Insights / AEJ）投稿：**识别优先** —— 设计若脆，再多 prose 也救不回来 |
-| **[de-aigc-skills](../skills/48-de-AIGC-skills/SKILL.md)** 🇨🇳🇬🇧 | 中英双模式库（英 30 + 中 28，2026-10 修订）、确定性审计与保真脚本，六步「接件→审计→主张-证据→改写→自评→复查」闭环，另加 2026 溯源层（CJK 安全的隐藏字符与 docx / 图片元数据清理；统计水印如实标注 unknown） | 降低 Turnitin AI / GPTZero 与知网 / 万方 / 维普的 AI 写作信号，并清理投稿包 |
+| **[de-aigc-skills](../skills/48-de-AIGC-skills/SKILL.md)** 🇨🇳🇬🇧 | 中英双模式库（英 30 + 中 28，2026-10 修订）、确定性审计与保真脚本，六步「接件→审计→主张-证据→改写→自评→复查」闭环，另加 2026 溯源层（CJK 安全的隐藏字符与 docx / 图片元数据清理；统计水印如实标注 unknown） | 在不丢数字与引用的前提下修订实证论文的 AI 腔，并检查文件中的隐藏字符与元数据。用于改进写作，不用于隐瞒 AI 的使用，请按学校和期刊规定披露。 |
 | **[Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow)** 🧭 | **元编排器**，串起 Stage 0–9 —— 选题 → 设计 → 数据 → 估计 → 表格图形 → 初稿 → 润色 → 去 AIGC → 模拟审稿 → 投稿 —— 通过调度已有 skill 与并行子代理，并用可续跑的 `workflow_state.json` 记录进度 | 端到端自动跑完一篇完整的实证社会科学论文 |
 
 > **为什么既要 DSL 又要显式三件套？** 信任一键 DSL 时用 StatsPAI；做教学、审计、或要逐个替换诊断时用 00.1/00.2/00.3。AER-skills 再把一份正确的分析推到录用门槛 —— 它们解决的是*不同*问题，可以组合。
@@ -481,15 +481,15 @@ make check       # 完整 gate：validate + Python 编译 + 单元测试 + eval 
 
 </details>
 
-### 降 AIGC 检测率 & 学术去 AI 味
+### 学术写作去 AI 腔
 
-> 2026 年学术写作最尖锐的痛点之一：论文 AIGC 率超标（Turnitin、GPTZero、知网）可被一票否决。下面这几个 skill 是目前最完整的开源方案 —— 全部 MIT，全部本地收录（`skills/44-49`）。
+> 下面这几个 skill 修订论文里的 AI 腔（套话、堆砌的限定词、翻译腔），不改动任何数字与引用。用于改进写作，不用于隐瞒 AI 的使用，请按学校和期刊规定披露。全部本地收录（`skills/44-49`）。
 >
-> **关于"去水印"（2026-08 起）：** Claude 新模型的文本水印是词选偏置的统计水印，**没有隐藏字符**，也没有公开检测器；只有作者自己重写才能去掉。48 的溯源层因此分三层如实处理：隐藏字符与 docx / 图片 / PDF 元数据可以确定性清理，统计水印只能走"作者重述"流程，报告一律标注 `B: unknown`，绝不宣称"无水印 / 过检"。
+> **关于文件溯源（2026-08 起）：** 48 的溯源层检查隐藏字符与 docx / 图片 / PDF 元数据。Claude 新模型的文本水印是词选偏置的统计水印，**没有隐藏字符**，也没有公开检测器，所以报告一律标注 `B: unknown`，绝不宣称"无水印 / 过检"。
 
 | 套件 | 核心特色 | 最适合 | 本地 |
 |------|---------|--------|------|
-| **de-AIGC-skills** 🇨🇳🇬🇧 | CoPaper.AI **原创**中英双语学术降 AIGC；英 30 + 中 28 类模式、含主张-证据审计的六步闭环（只诊断 / 编辑 / 作者重述三种模式）、分章节策略与改动上限、五维评分，面向经管社科实证论文；**2026-09 新增溯源层（去水印）** —— CJK 安全的隐藏 Unicode + docx / PNG / JPG / SVG / PDF 元数据清理（stdlib 脚本 `scripts/provenance_scrub.py`）、针对统计水印的作者重述流程；**2026-10 对照 GitHub 星数前十的去 AI 味 skill 升级** —— 新脚本 `scripts/aigc_audit.py`（确定性规则扫描 + 数字 / 引用 / 动词强度保真闸门 + 草稿保留率）、形近字符 / 行尾空白 / zip / docx 内嵌图片溯源检查、按实测数据修正节奏与"不得编造"规则，来源与取舍见 `references/lineage.md` | Turnitin AI / GPTZero / 知网 / 万方 / 维普 · 隐藏字符 / C2PA / docx 元数据 | [`48`](../skills/48-de-AIGC-skills/) |
+| **de-AIGC-skills** 🇨🇳🇬🇧 | CoPaper.AI **原创**中英双语学术写作去 AI 腔修订；英 30 + 中 28 类模式、含主张-证据审计的六步闭环（只诊断 / 编辑 / 作者重述三种模式）、分章节策略与改动上限、五维评分，面向经管社科实证论文；**2026-09 新增溯源层** —— CJK 安全的隐藏 Unicode + docx / PNG / JPG / SVG / PDF 元数据清理（stdlib 脚本 `scripts/provenance_scrub.py`）、针对统计水印的作者重述流程；**2026-10 对照 GitHub 星数前十的去 AI 味 skill 升级** —— 新脚本 `scripts/aigc_audit.py`（确定性规则扫描 + 数字 / 引用 / 动词强度保真闸门 + 草稿保留率）、形近字符 / 行尾空白 / zip / docx 内嵌图片溯源检查、按实测数据修正节奏与"不得编造"规则，来源与取舍见 `references/lineage.md` | 经管社科实证论文 · 隐藏字符 / C2PA / docx 元数据 | [`48`](../skills/48-de-AIGC-skills/) |
 | [voidborne-d/humanize-chinese](../skills/49-voidborne-d-humanize-chinese/) 🇨🇳 | 同时提供 SKILL.md 与独立 Python CLI；17 类检测 + 7 风格改写器，LR ensemble 程序化打分。**License: MIT（非商用修改版）** | 中文学位论文 / 长篇 / 批量 pipeline | [`49`](../skills/49-voidborne-d-humanize-chinese/) |
 | [matsuikentaro1/humanizer_academic](https://github.com/matsuikentaro1/humanizer_academic) | 学术专用；34 类 AI 写作模式；保留合法学术过渡词 | 医学、生命科学、自然科学论文 | [`44`](../skills/44-matsuikentaro1-humanizer_academic/) |
 | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) | 智能区分合法学科惯例 vs AI 痕迹；5 维评分 | 科学论文、技术博客 | [`45`](../skills/45-stephenturner-skill-deslop/) |

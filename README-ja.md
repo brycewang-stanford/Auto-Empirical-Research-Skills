@@ -124,7 +124,7 @@
 | **45** | [deslop](skills/45-stephenturner-skill-deslop/) | AI 文章パターンの除去（5 次元採点） | ✍️ | 1 | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) |
 | **46** | [stop-slop](skills/46-hardikpandya-stop-slop/) | 3 層の AI 痕跡検出 & 書き換え | ✍️ | 1 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) |
 | **47** | [avoid-ai-writing](skills/47-conorbronsdon-avoid-ai-writing/) | 監査 → 書き換え → 再監査の AI 痕跡対策（証跡付き） | ✍️ | 1 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
-| ⭐ **48** | **[de-AIGC-skills](skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 中英バイリンガル学術脱 AIGC + 透かし除去レイヤー（Turnitin AI / GPTZero / CNKI / Wanfang · 不可視 Unicode / C2PA / docx メタデータ） | ✍️ | 1 | [⭐ 本リポジトリ](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| ⭐ **48** | **[de-AIGC-skills](skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 中英バイリンガルの学術文 AI 調修正 + ファイル来歴チェック（不可視 Unicode / C2PA / docx メタデータ） | ✍️ | 1 | [⭐ 本リポジトリ](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | **49** | [humanize-chinese](skills/49-voidborne-d-humanize-chinese/) | AI 生成の中国語テキストを検出・人間化 | ✍️ | 1 | [swaylq/humanize-chinese](https://github.com/swaylq/humanize-chinese) |
 | ⭐ **50** | **[AER-skills](skills/50-brycewang-aer-skills/)** 📕 | トップ 5 経済学投稿スタック: 識別 → 頑健性 → R&R | 🚀 | 9 | [brycewang-stanford/AER-skills](https://github.com/brycewang-stanford/AER-skills) |
 | **51** | [CausalPy](skills/51-pymc-labs-CausalPy/) | ベイズ準実験（PyMC Labs） | 🎯 | 3 | [pymc-labs/CausalPy](https://github.com/pymc-labs/CausalPy) |
@@ -179,7 +179,7 @@ AERS は同時に二つの性格を持ちます。(1) 完全な実証パイプ�
 - [全体像を眺める](#全体像を眺める)
   - [研究段階別](#研究段階別)
   - [総合型スキルスイート](#総合型スキルスイート)
-  - [アンチ AIGC 検出 & 学術文章の脱 AI 化](#アンチ-aigc-検出--学術文章の脱-ai-化)
+  - [学術文章の脱 AI 調](#学術文章の脱-ai-調)
   - [ツールカタログ（tools/）](#ツールカタログtools-自動化された実証因果推論ツール)
   - [マルチエージェントシステム · MCP サーバー · プラットフォーム · 学習](#マルチエージェントシステム--mcp-サーバー--プラットフォーム--学習)
 - [セキュリティ](#セキュリティ)
@@ -264,7 +264,7 @@ AERS は同時に二つの性格を持ちます。(1) 完全な実証パイプ�
 | [`45` · deslop](skills/45-stephenturner-skill-deslop/) | AI 文章パターンの除去（5 次元採点） | 1 |
 | [`46` · stop-slop](skills/46-hardikpandya-stop-slop/) | 3 層の AI 痕跡検出 & 書き換え | 1 |
 | [`47` · avoid-ai-writing](skills/47-conorbronsdon-avoid-ai-writing/) | 監査 → 書き換え → 再監査の AI 痕跡対策（証跡付き） | 1 |
-| ⭐ **[`48` · de-AIGC-skills](skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 中英バイリンガル学術脱 AIGC + 透かし除去レイヤー（Turnitin AI / GPTZero / CNKI / Wanfang · 不可視 Unicode / C2PA / docx メタデータ） | 1 |
+| ⭐ **[`48` · de-AIGC-skills](skills/48-de-AIGC-skills/)** 🇨🇳🇬🇧 | 中英バイリンガルの学術文 AI 調修正 + ファイル来歴チェック（不可視 Unicode / C2PA / docx メタデータ） | 1 |
 | [`70` · ssci-polish](skills/70-ssci-polish/) | SSCI/SCI 向け英語論文の言語ポリッシュ | 1 |
 | [`49` · humanize-chinese](skills/49-voidborne-d-humanize-chinese/) | AI 生成の中国語テキストを検出・人間化 | 1 |
 | [`56` · econ-writing-skill](skills/56-hanlulong-econ-writing-skill/) | 50+ のトップガイドを統合した経済学執筆 | 1 |
@@ -366,7 +366,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | コミュニティ標準: `reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | レフェリーや共著者が Stata のレプリケーションパックを求める場合（AER/QJE/JPE/ReStud スタイル） |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | モダンな tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 単一の `.qmd` を一コマンドで PDF/HTML/Word にレンダリングする再現性レポート |
 | **[AER-Skills](skills/50-brycewang-aer-skills/)** 📕 | 9 スキル: トピックルーティング → 識別監査 → 頑健性 → イントロ → 表 → レプリケーション → 投稿 → R&R → オーケストレーター | トップ 5 経済学（AER / AER:Insights / AEJ）への投稿: *識別ファースト* — 設計が脆弱なら、どんな文章でも救えない |
-| **[de-aigc-skills](skills/48-de-AIGC-skills/SKILL.md)** 🇨🇳🇬🇧 | 中英 2 つのパターンライブラリ（英 30 + 中 28、2026-10 改訂）、決定論的な監査・忠実性スクリプト、6 ステップの「受入→監査→主張と証拠→書き換え→採点→再確認」ループ、さらに 2026 年の来歴レイヤー（CJK に安全な不可視文字・docx / 図メタデータのクリーニング、統計的透かしは unknown と正直に報告） | Turnitin AI / GPTZero / CNKI / Wanfang / VIP 投稿向けの AI 文章シグナルの低減と投稿パッケージの衛生化 |
+| **[de-aigc-skills](skills/48-de-AIGC-skills/SKILL.md)** 🇨🇳🇬🇧 | 中英 2 つのパターンライブラリ（英 30 + 中 28、2026-10 改訂）、決定論的な監査・忠実性スクリプト、6 ステップの「受入→監査→主張と証拠→書き換え→採点→再確認」ループ、さらに 2026 年の来歴レイヤー（CJK に安全な不可視文字・docx / 図メタデータのクリーニング、統計的透かしは unknown と正直に報告） | 数値と引用を失わずに実証論文の AI 調の文章を修正し、ファイルの隠し文字とメタデータを確認する。文章改善のためのもので、AI 利用を隠すためではない（学校・学術誌の規定に従い開示） |
 | **[Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow)** 🧭 | **メタオーケストレーター**: ステージ 0–9 — トピック → 設計 → データ → 推定 → 表/図 → ドラフト → 推敲 → 脱 AIGC → 模擬査読 → 投稿 — を、既存スキルと並列サブエージェントへディスパッチし、再開可能な `workflow_state.json` で連結 | 実証社会科学論文をエンドツーエンドで自動実行 |
 
 > **なぜ DSL *と*明示的な移植版の両方が必要なのか?** ワンショットの DSL を信頼するときは StatsPAI を。教育・監査・各診断を手作業で差し替えなければならないときは 00.1/00.2/00.3 を選んでください。AER-skills はそのうえで、正しい分析を採択ラインまで押し上げます —— これらは*異なる*問題を解決し、互いに組み合わさります。
@@ -393,7 +393,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 | トップ 5 の識別戦略をまず監査 | [`aer-identification`](skills/50-brycewang-aer-skills/skills/aer-identification/SKILL.md) |
 | AER / AEJ 投稿を準備 | [`aer-workflow`](skills/50-brycewang-aer-skills/skills/aer-workflow/SKILL.md) |
 | AEA 対応のレプリケーションパッケージを作成 | [`aer-replication`](skills/50-brycewang-aer-skills/skills/aer-replication/SKILL.md) |
-| 実証論文ドラフト（英語・中国語）の AI 文章シグナルを下げ、投稿パッケージの来歴マークを掃除する | [`de-aigc-skills`](skills/48-de-AIGC-skills/SKILL.md) |
+| 実証論文ドラフト（英語・中国語）の AI 調の文章を修正し、投稿ファイルの隠し文字とメタデータを確認する | [`de-aigc-skills`](skills/48-de-AIGC-skills/SKILL.md) |
 
 **さらなる入口:**
 
@@ -509,13 +509,13 @@ Replication → Submission → Peer Review Response → Defense
 
 </details>
 
-### アンチ AIGC 検出 & 学術文章の脱 AI 化
+### 学術文章の脱 AI 調
 
-> 2026 年で最も鋭い痛点の一つ: AIGC 検出（Turnitin、GPTZero、CNKI）を通過できない論文は即座にリジェクトされ得ます。以下のスキルは最も完成度の高いオープンソースソリューションです —— すべて MIT、すべてローカルにアーカイブ（`skills/44-48`）。
+> 以下のスキルは、数値や引用を変えずに AI 調の文章（決まり文句、重ねた留保、翻訳調）を修正します。文章改善のためのもので、AI 利用を隠すためではありません。学校・学術誌の規定に従って AI の利用を開示してください。すべてローカルにアーカイブ（`skills/44-48`）。
 
 | スイート | 主な特徴 | 最適な用途 | ローカル |
 |-------|-------------|----------|-------|
-| **de-AIGC-skills** 🇨🇳🇬🇧 | CoPaper.AI による**オリジナル**の中英バイリンガル学術脱 AIGC; 英 30 + 中 28 パターン、主張-証拠監査を含む 6 ステップループ（診断のみ / 編集 / 著者リライトの 3 モード）、セクション別戦略と編集上限、5 次元採点。経済・経営・社会科学の実証論文向け。**2026-09: 来歴レイヤー** — CJK に安全な不可視 Unicode + docx / PNG / JPG / SVG / PDF メタデータ衛生、統計的透かし向けの著者リライト手順、「透かしなし」とは決して主張しない。**2026-10: スター上位 10 の humanizer skill を参照して改訂** — 新スクリプト `aigc_audit.py`（決定論的ルール走査 + 数値・引用・動詞強度の忠実性ゲート + 草稿残存率）、形の似た文字 / 空白 / zip / 埋め込み図の来歴チェック | Turnitin AI / GPTZero / CNKI / Wanfang / VIP · 不可視 Unicode / C2PA / docx メタデータ | [`48`](skills/48-de-AIGC-skills/) |
+| **de-AIGC-skills** 🇨🇳🇬🇧 | CoPaper.AI による**オリジナル**の中英バイリンガル学術文 AI 調修正; 英 30 + 中 28 パターン、主張-証拠監査を含む 6 ステップループ（診断のみ / 編集 / 著者リライトの 3 モード）、セクション別戦略と編集上限、5 次元採点。経済・経営・社会科学の実証論文向け。**2026-09: 来歴レイヤー** — CJK に安全な不可視 Unicode + docx / PNG / JPG / SVG / PDF メタデータ衛生、統計的透かし向けの著者リライト手順、「透かしなし」とは決して主張しない。**2026-10: スター上位 10 の humanizer skill を参照して改訂** — 新スクリプト `aigc_audit.py`（決定論的ルール走査 + 数値・引用・動詞強度の忠実性ゲート + 草稿残存率）、形の似た文字 / 空白 / zip / 埋め込み図の来歴チェック | 経済・経営・社会科学の実証論文 · 不可視 Unicode / C2PA / docx メタデータ | [`48`](skills/48-de-AIGC-skills/) |
 | [matsuikentaro1/humanizer_academic](https://github.com/matsuikentaro1/humanizer_academic) | 学術特化; 34 の AI 文章パターン; 正当な学術的接続表現を保持 | 医学、生命科学、自然科学の論文 | [`44`](skills/44-matsuikentaro1-humanizer_academic/) |
 | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) | 正当な分野の慣習と AI 痕跡を区別; 5 次元採点 | 科学論文、技術ブログ | [`45`](skills/45-stephenturner-skill-deslop/) |
 | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | 3 層検出 + 5 次元採点; 禁止フレーズ、構造的クリシェ、文ルール | 一般的な散文、ブログ、レポート | [`46`](skills/46-hardikpandya-stop-slop/) |

@@ -173,7 +173,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 | 6 | **稳健性审计**：复现包检查、Honest-DiD 与审稿模拟 | [41 sewage-econometrics-check](skills/41-sticerd-eee-sewage-econometrics-check/) · [50 AER-skills](skills/50-brycewang-aer-skills/)† · [73 p-hacking-skills](skills/73-brycewang-p-hacking-skills/)† · [21 AI-research-feedback](skills/21-claesbackman-AI-research-feedback/) |
 | 7 | **表格与图形**：期刊出版级排版与 LaTeX 嵌入 | [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)† · [07 AI-Research-SKILLs](skills/07-Orchestra-Research-AI-Research-SKILLs/) · [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [08 latex-document-skill](skills/08-ndpvt-web-latex-document-skill/) |
 | 8 | **写作与同行评审**：LaTeX / Quarto、审稿人模拟与校对 | [06 stats-paper-writing](skills/06-fuhaoda-stats-paper-writing/) · [04 scientific-writer](skills/04-K-Dense-AI-claude-scientific-writer/) · [22 christopherkenny-skills](skills/22-christopherkenny-skills/) · [38 academic-proofreader](skills/38-peternka-academic-proofreader/) · [56 econ-writing-skill](skills/56-hanlulong-econ-writing-skill/) · [16 clo-author](skills/16-hsantanna88-clo-author/) |
-| 9 | **降 AIGC、来源标记清理与投稿**：面向知网、万方与 Turnitin；英文 30 类、中文 28 类 AI 写作模式；数字与引用保真核对；隐藏字符、形近字、C2PA 与 docx 元数据清理 | [48 de-AIGC-skills](skills/48-de-AIGC-skills/)† · [44 humanizer_academic](skills/44-matsuikentaro1-humanizer_academic/) · [45 deslop](skills/45-stephenturner-skill-deslop/) · [46 stop-slop](skills/46-hardikpandya-stop-slop/) · [47 avoid-ai-writing](skills/47-conorbronsdon-avoid-ai-writing/) · [49 humanize-chinese](skills/49-voidborne-d-humanize-chinese/) |
+| 9 | **去 AI 腔修订、文件溯源检查与投稿**：英文 30 类、中文 28 类 AI 写作模式；数字与引用保真核对；隐藏字符、形近字、C2PA 与 docx 元数据检查 | [48 de-AIGC-skills](skills/48-de-AIGC-skills/)† · [44 humanizer_academic](skills/44-matsuikentaro1-humanizer_academic/) · [45 deslop](skills/45-stephenturner-skill-deslop/) · [46 stop-slop](skills/46-hardikpandya-stop-slop/) · [47 avoid-ai-writing](skills/47-conorbronsdon-avoid-ai-writing/) · [49 humanize-chinese](skills/49-voidborne-d-humanize-chinese/) |
 
 † 表示 Stanford REAP × StatsPAI 团队自研的合集。
 
@@ -205,7 +205,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 | [00.1 Full Empirical · Python](skills/00.1-Full-empirical-analysis-skill_Python/) | 显式 Python 技术栈（pandas、statsmodels、linearmodels、pyfixest） |
 | [00.2 Full Empirical · Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) | 显式 Stata 技术栈（reghdfe、ivreg2、csdid、sdid、rdrobust） |
 | [00.3 Full Empirical · R](skills/00.3-Full-empirical-analysis-skill_R/) | 显式 R 技术栈（tidyverse、fixest、did、HonestDiD），以 Quarto 渲染 |
-| [48 de-AIGC-skills](skills/48-de-AIGC-skills/) | 中英双语学术降 AIGC 与来源标记清理（面向 Turnitin AI、GPTZero、知网、万方；处理隐藏字符、C2PA 与 docx 元数据）。2026 年 10 月参照 GitHub 星数前十的同类 skill 修订：英文 30 类、中文 28 类模式，提供仅诊断、编辑、作者重述三种模式，并以 `aigc_audit.py` 进行保真核对 |
+| [48 de-AIGC-skills](skills/48-de-AIGC-skills/) | 中英双语学术写作去 AI 腔修订与文件溯源检查（隐藏字符、C2PA 与 docx 元数据），数字与引用一个不丢。用于改进写作，不用于隐瞒 AI 的使用，请按学校和期刊规定披露。2026 年 10 月参照 GitHub 星数前十的同类 skill 修订：英文 30 类、中文 28 类模式，提供仅诊断、编辑、作者重述三种模式，并以 `aigc_audit.py` 进行保真核对 |
 | [50 AER-skills](skills/50-brycewang-aer-skills/) | 经济学 Top-5 期刊投稿套件：识别、稳健性与审稿回复 |
 | [69 Paper-WorkFlow](skills/69-Paper-WorkFlow/) | 元编排器，将九个阶段串联为端到端流程 |
 
@@ -274,7 +274,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 | [45](skills/45-stephenturner-skill-deslop/) | deslop | 去除 AI 写作痕迹（5 维评分） | [→](docs/CONTENT_ZH.md#skill-45) | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) |
 | [46](skills/46-hardikpandya-stop-slop/) | stop-slop | 三层 AI 痕迹检测与改写 | [→](docs/CONTENT_ZH.md#skill-46) | [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) |
 | [47](skills/47-conorbronsdon-avoid-ai-writing/) | avoid-ai-writing | 审计、改写、二次审计 AI 写作痕迹（保留记录） | [→](docs/CONTENT_ZH.md#skill-47) | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) |
-| [48](skills/48-de-AIGC-skills/) † | **de-AIGC-skills** | 中英双语学术降 AIGC 与来源标记清理（Turnitin AI / GPTZero / 知网 / 万方；隐藏字符、C2PA、docx 元数据） | [→](docs/CONTENT_ZH.md#skill-48) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [48](skills/48-de-AIGC-skills/) † | **de-AIGC-skills** | 中英双语学术写作去 AI 腔修订与文件溯源检查（隐藏字符、C2PA、docx 元数据） | [→](docs/CONTENT_ZH.md#skill-48) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | [49](skills/49-voidborne-d-humanize-chinese/) | humanize-chinese | 检测并改写 AI 生成的中文文本 | [→](docs/CONTENT_ZH.md#skill-49) | [swaylq/humanize-chinese](https://github.com/swaylq/humanize-chinese) |
 | [50](skills/50-brycewang-aer-skills/) † | **AER-skills** | Top-5 经济学投稿套件：识别 → 稳健性 → R&R | [→](docs/CONTENT_ZH.md#skill-50) | [brycewang-stanford/AER-skills](https://github.com/brycewang-stanford/AER-skills) |
 | [51](skills/51-pymc-labs-CausalPy/) | CausalPy | 贝叶斯准实验（PyMC Labs） | [→](docs/CONTENT_ZH.md#skill-51) | [pymc-labs/CausalPy](https://github.com/pymc-labs/CausalPy) |
@@ -357,7 +357,7 @@ gitGraph TB:
    commit id: "2026-08 结构估计 = 方法族 18"
    commit id: "2026-08 NSW 基准从引用变推导"
    commit id: "2026-09 数据 → Word 全稿路线"
-   commit id: "2026-09 de-AIGC 去水印层"
+   commit id: "2026-09 de-AIGC 溯源检查层"
    commit id: "2026-09 分层检索 + 路由评测"
    commit id: "2026-09 StatsPAI 置顶"
    branch phacking

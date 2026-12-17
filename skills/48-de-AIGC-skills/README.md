@@ -1,17 +1,21 @@
-# De-AIGC Skills · 中英双语学术降 AIGC + 去水印
+# De-AIGC Skills · 中英双语学术写作去 AI 腔与文件溯源检查
 
 > **作者 Author**: CoPaper.AI · Stanford REAP
 > **许可证 License**: CC-BY-SA-4.0 (repository default)
 > **适用工具 Works with**: Claude Code / Cursor / Codex / Gemini CLI / any agent that speaks the Agent Skills standard
 
-A bilingual (English + Chinese) skill that removes AI-generated writing
-signatures from **empirical papers in economics, management, and the social
-sciences** — 面向经管社科实证论文的中英双语降 AIGC Skill — and, since 2026-08,
-handles the three things people call an "AI watermark" without pretending
-they are one thing（去水印层）.
+A bilingual (English + Chinese) skill that revises AI-tone writing in
+**empirical papers in economics, management, and the social sciences**
+(面向经管社科实证论文的中英双语去 AI 腔修订), keeping every number and
+citation intact, and since 2026-08 checks the files for hidden characters
+and metadata（溯源检查层）.
 
-- **English side**: Turnitin AI, GPTZero, Originality.ai, Copyleaks
-- **中文侧**: 知网 AMLC、万方、维普通达、Turnitin 中文版
+> **Use 用途**: better writing and a clean submission file, not hiding AI use.
+> Disclose AI assistance as your school or journal requires.
+> 用于改进写作和投稿前检查，不用于隐瞒 AI 的使用，请按学校和期刊规定披露。
+
+- **English side**: 30 English AI-tone patterns
+- **中文侧**: 28 类中文 AI 腔模式
 - **Provenance layer 溯源层**: invisible-character carriers and look-alikes,
   `.docx` / figure / PDF / zip metadata (incl. C2PA), and an honest protocol for
   Claude's statistical text watermark
