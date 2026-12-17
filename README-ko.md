@@ -367,7 +367,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | 현대적 tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 단일 `.qmd`로 한 번의 명령에 PDF/HTML/Word로 렌더링하는 재현성 보고서 |
 | **[AER-Skills](skills/50-brycewang-aer-skills/)** 📕 | 9개 스킬: 주제 라우팅 → 식별 감사 → 강건성 → 서론 → 표 → 재현 → 투고 → R&R → 오케스트레이터 | Top-5 경제학(AER / AER:Insights / AEJ) 투고: *식별 우선* — 설계가 취약하면 어떤 산문도 구해주지 못함 |
 | **[de-aigc-skills](skills/48-de-AIGC-skills/SKILL.md)** 🇨🇳🇬🇧 | 이중언어 패턴 라이브러리(영어 30 + 중국어 28, 2026-10 개정), 결정론적 감사·충실성 스크립트, 6단계 접수→감사→주장-증거→재작성→채점→재검토 루프, 2026 출처(provenance) 레이어 추가 (CJK 안전 비가시 문자·docx / 그림 메타데이터 정리, 통계적 워터마크는 unknown으로 정직하게 보고) | Turnitin AI / GPTZero / CNKI / Wanfang / VIP 투고를 위한 AI 글쓰기 신호 낮추기와 투고 패키지 정리 |
-| **[Paper-WorkFlow](skills/69-Paper-WorkFlow/README.md)** 🧭 | **메타 오케스트레이터** — Stage 0–9를 연결: 주제 → 설계 → 데이터 → 추정 → 표/그림 → 초안 → 다듬기 → 탈AIGC → 모의 심사 → 투고 — 기존 스킬과 병렬 서브 에이전트를 디스패치하며 재개 가능한 `workflow_state.json`을 사용 | 완전한 실증 사회과학 논문을 엔드투엔드로 자동 실행 |
+| **[Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow)** 🧭 | **메타 오케스트레이터** — Stage 0–9를 연결: 주제 → 설계 → 데이터 → 추정 → 표/그림 → 초안 → 다듬기 → 탈AIGC → 모의 심사 → 투고 — 기존 스킬과 병렬 서브 에이전트를 디스패치하며 재개 가능한 `workflow_state.json`을 사용 | 완전한 실증 사회과학 논문을 엔드투엔드로 자동 실행 |
 
 > **왜 DSL *과* 명시적 포트를 함께 두는가?** 원샷 DSL을 신뢰할 때는 StatsPAI를 사용하세요; 교육, 감사, 또는 모든 진단을 손수 교체해야 할 때는 00.1/00.2/00.3을 사용하세요. AER-skills는 그렇게 만든 올바른 분석을 합격선까지 끌어올립니다 — 이들은 *서로 다른* 문제를 풀며 조합 가능합니다.
 
