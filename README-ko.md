@@ -361,7 +361,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 
 | 스킬 | 스택 | 가장 적합한 경우 |
 |---|---|---|
-| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | 에이전트 네이티브 Python **DSL** — 단 하나의 `sp.causal(...)`로 루프 실행; 2,000개 이상의 함수, 자기 기술(self-describing) API, 통합 `CausalResult` | DSL을 신뢰할 때 한 번의 에이전트 호출로 전체 파이프라인을 자동화 |
+| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | 에이전트 네이티브 Python **DSL** — 단 하나의 `sp.causal(...)`로 루프 실행; 2,000개 이상의 함수, 자기 기술(self-describing) API, 통합 `CausalResult` | 에이전트가 전체 파이프라인을 실행하고, 연구 프로토콜(`statspai protocol`)이 모든 추정을 기록해 무엇을 했는지 확인할 수 있음 |
 | **[Full Empirical Analysis — Python](skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)** 📘 | **명시적** 스택: `pandas` · `statsmodels` · `linearmodels` · `pyfixest` · `rdrobust` · `econml` · `causalml` | 교육, 심사위원 수준의 한 줄 한 줄 감사, 완전한 제어가 필요한 엄격한 재현 |
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | 커뮤니티 표준: `reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | 심사위원이나 공저자가 Stata 재현 패키지를 요구할 때 (AER/QJE/JPE/ReStud 스타일) |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | 현대적 tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 단일 `.qmd`로 한 번의 명령에 PDF/HTML/Word로 렌더링하는 재현성 보고서 |

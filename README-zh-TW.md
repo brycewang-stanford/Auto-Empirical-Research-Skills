@@ -363,7 +363,7 @@ make check        # 仓库校验 + 单元测试 + eval lint + 数值基准
 
 | Skill | 技術棧 | 最適合 |
 |---|---|---|
-| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | Agent-native Python **DSL** —— 一個 `sp.causal(...)` 跑完閉環；2,000+ 函式，自描述 API，統一 `CausalResult` | 信任 DSL 時，一句 agent 指令完成全流程自動化 |
+| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | Agent-native Python **DSL** —— 一個 `sp.causal(...)` 跑完閉環；2,000+ 函式，自描述 API，統一 `CausalResult` | 讓 agent 跑完全流程，研究協議（`statspai protocol`）記下每個估計，事後能查它做了什麼 |
 | **[Full Empirical Analysis — Python](skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)** 📘 | **顯式**棧：`pandas` · `statsmodels` · `linearmodels` · `pyfixest` · `rdrobust` · `econml` · `causalml` | 教學、審稿人級逐行稽核、需要完全控制的嚴謹重現 |
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | 社群事實標準：`reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | 審稿人或合作者只接受 Stata 重現包時（AER/QJE/JPE/ReStud 風格） |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | 現代 tidyverse：`fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 單個 `.qmd` 一鍵算繪 PDF/HTML/Word 的一體化重現報告 |

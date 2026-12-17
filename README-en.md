@@ -365,7 +365,7 @@ Four parallel implementations of the **same 8-step empirical loop** — *data cl
 
 | Skill | Stack | Best for |
 |---|---|---|
-| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** | Agent-native Python **DSL** — one `sp.causal(...)` runs the loop; 2,000+ functions, self-describing API, unified `CausalResult` | Whole-pipeline automation in one agent call when you trust the DSL |
+| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** | Agent-native Python **DSL** — one `sp.causal(...)` runs the loop; 2,000+ functions, self-describing API, unified `CausalResult` | An agent runs the whole pipeline; a study protocol (`statspai protocol`) records every estimate so you can check what it did |
 | **[Full Empirical Analysis — Python](skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)** | **Explicit** stack: `pandas` · `statsmodels` · `linearmodels` · `pyfixest` · `rdrobust` · `econml` · `causalml` | Teaching, referee-level line-by-line audit, strict replication needing full control |
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** | Community standard: `reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | When a referee or co-author insists on a Stata replication pack (AER/QJE/JPE/ReStud style) |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** | Modern tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | Single-`.qmd` reproducibility reports rendered to PDF/HTML/Word in one command |

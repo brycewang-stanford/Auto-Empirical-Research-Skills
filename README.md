@@ -201,7 +201,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 
 | 合集 | 在流程中的作用 |
 |:--|:--|
-| [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) | 因果推断引擎：2,000 余个函数，`sp.causal(...)` 单次调用即可完成 DID、RD、IV、SCM、DML 与匹配的完整分析 |
+| [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) | Agent 原生的因果推断引擎：2,000 余个函数，`sp.causal(...)` 跑 DID、RD、IV、SCM、DML 与匹配；研究协议（`statspai protocol`）记下每个估计，事后能查它做了什么 |
 | [00.1 Full Empirical · Python](skills/00.1-Full-empirical-analysis-skill_Python/) | 显式 Python 技术栈（pandas、statsmodels、linearmodels、pyfixest） |
 | [00.2 Full Empirical · Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) | 显式 Stata 技术栈（reghdfe、ivreg2、csdid、sdid、rdrobust） |
 | [00.3 Full Empirical · R](skills/00.3-Full-empirical-analysis-skill_R/) | 显式 R 技术栈（tidyverse、fixest、did、HonestDiD），以 Quarto 渲染 |

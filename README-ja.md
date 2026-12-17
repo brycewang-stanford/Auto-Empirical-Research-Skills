@@ -361,7 +361,7 @@ make check        # repo validation + unit tests + eval lint + numeric benchmark
 
 | Skill | スタック | 最適な用途 |
 |---|---|---|
-| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | Agent-native Python **DSL** — 一つの `sp.causal(...)` でループを実行。2,000+ 関数、自己記述型 API、統一された `CausalResult` | DSL を信頼できる場合に、エージェントの 1 呼び出しでパイプライン全体を自動化 |
+| **[StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)** 🔥 | Agent-native Python **DSL** — 一つの `sp.causal(...)` でループを実行。2,000+ 関数、自己記述型 API、統一された `CausalResult` | エージェントがパイプライン全体を実行し、研究プロトコル（`statspai protocol`）がすべての推定を記録するので、何をしたかを確認できる |
 | **[Full Empirical Analysis — Python](skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)** 📘 | **明示的**スタック: `pandas` · `statsmodels` · `linearmodels` · `pyfixest` · `rdrobust` · `econml` · `causalml` | 教育、レフェリーレベルの逐行監査、完全な制御を要する厳密なレプリケーション |
 | **[Full Empirical Analysis — Stata](skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)** 📊 | コミュニティ標準: `reghdfe` · `ivreg2` · `csdid` · `did_imputation` · `sdid` · `rdrobust` · `synth` · `psmatch2` · `boottest` · `esttab` | レフェリーや共著者が Stata のレプリケーションパックを求める場合（AER/QJE/JPE/ReStud スタイル） |
 | **[Full Empirical Analysis — R](skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)** 📗 | モダンな tidyverse: `fixest` · `did` · `synthdid` · `HonestDiD` · `rdrobust` · `grf` · `DoubleML` · `marginaleffects` · **Quarto** | 単一の `.qmd` を一コマンドで PDF/HTML/Word にレンダリングする再現性レポート |
