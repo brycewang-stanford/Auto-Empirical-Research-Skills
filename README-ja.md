@@ -18,7 +18,7 @@
   <table>
     <tr>
       <td align="center">
-        <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></a>
+        <a href="https://github.com/brycewang-stanford/StatsPAI"><picture><source media="(prefers-color-scheme: dark)" srcset="images/statspai-logo-dark.png" /><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></picture></a>
       </td>
       <td width="72"></td>
       <td align="center">
@@ -621,7 +621,7 @@ AERS があなたの研究に役立ったら、ぜひ**引用**し（[CITATION.c
 <table>
   <tr>
     <td align="center">
-      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></a>
+      <a href="https://github.com/brycewang-stanford/StatsPAI"><picture><source media="(prefers-color-scheme: dark)" srcset="images/statspai-logo-dark.png" /><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></picture></a>
     </td>
     <td width="40"></td>
     <td align="center">
