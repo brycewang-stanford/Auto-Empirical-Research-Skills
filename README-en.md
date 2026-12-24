@@ -41,6 +41,8 @@
 
 > **Getting started.** The [Skill Search](docs/search.html) page filters all 1,151 skills by method, research stage, language and license; `make quickstart` prints the same overview in a terminal. The default repository README is the Chinese-language [`README.md`](README.md)（中文用户请从该文件开始）.
 
+> **Companion book.** An agent that works fast is not always right. The free online book [*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/) shows how to [brief an agent and check what it ran](https://brycewang-stanford.github.io/statspai-book/chapters/33-directing-agents.html), and [tests three models on 40 tasks with known answers](https://brycewang-stanford.github.io/statspai-book/chapters/34-crews-evaluation.html#sec-crew-agents). In English and Chinese, with code in Python, Stata and R.
+
 ---
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)

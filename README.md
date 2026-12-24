@@ -51,6 +51,8 @@ AERS 是一个面向实证社会科学研究的 AI 智能体技能（agent skill
 
 **使用入口。** [Skill 检索页](docs/search.html)支持按方法、研究阶段、编程语言与许可证筛选全部 skill；在终端执行 `make quickstart` 可输出同样的概览。各合集的完整描述见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)；英文读者请参阅 [`README-en.md`](README-en.md)。
 
+**配套教材。** 智能体跑得快，不等于做得对。免费在线教材[《用 AI 智能体做因果推断》](https://brycewang-stanford.github.io/statspai-book/zh/)讲怎样[给智能体写任务简报、检查它实际跑了什么](https://brycewang-stanford.github.io/statspai-book/zh/33-directing-agents.html)，并用 40 道已知答案的题[测试了三个模型](https://brycewang-stanford.github.io/statspai-book/zh/34-crews-evaluation.html#sec-zh-crew-agents)。中英双语，方法配有 Python、Stata 和 R 代码。
+
 ## 目录
 
 1. [质量保证](#1-质量保证)
