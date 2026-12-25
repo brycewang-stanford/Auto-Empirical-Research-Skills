@@ -30,19 +30,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 CATALOG = ROOT / "catalog" / "skills.json"
 
-# Vendored snapshot directories whose layout intentionally omits a root-level
-# SKILL.md (the actual skill content lives in non-standard filenames like
-# `ai-augmented-economist.SKILL.md`, or in sub-folders without a top-level
-# SKILL.md). The catalog never listed these; build-catalog.py is correct to
-# skip them. We tolerate them here so the gate doesn't fail on a *known*
-# pre-existing drift; if a *new* orphan appears, the gate will still flag it.
-# Each entry is the directory name (e.g. "19-CuellarC05-...").
-KNOWN_ORPHANS: frozenset[str] = frozenset({
-    "19-CuellarC05-vera-economic-intelligence",
-    "21-claesbackman-AI-research-feedback",
-    "30-zirui-song-claude-skills",
-    "37-IlanStrauss-ai-skills",
-})
+# Skill folders the catalog is allowed to omit (directory names). Keep this
+# empty unless a folder genuinely cannot be cataloged: every entry here is a
+# folder whose removal from catalog/skills.json the gate can no longer see.
+# The four former entries (19-CuellarC05, 21-claesbackman, 30-zirui-song,
+# 37-IlanStrauss) were normalized to <name>/SKILL.md on 2026-07-22 and are
+# cataloged now (see build-provenance.py), so they were retired.
+KNOWN_ORPHANS: frozenset[str] = frozenset()
 
 
 def main() -> int:
