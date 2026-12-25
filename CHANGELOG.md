@@ -5,6 +5,48 @@ This is the project's narrative changelog. `README.md` keeps only a short
 
 ## Unreleased
 
+### New collection: identification-strategy (skill 75)
+
+- **[`skills/75-brycewang-identification-strategy/`](skills/75-brycewang-identification-strategy/) — first-party, 1 skill.**
+  Chooses the causal identification strategy before estimation. The method
+  skills already in the catalog assume the design is settled; this one starts
+  from how treatment was assigned and can answer "not identified".
+  `screen_designs.py` screens 15 designs against a facts file in which unknown
+  is a separate state from false, and says what to ask next. `profile_data.py`
+  checks the claimed design against a CSV (adoption cohorts, always-treated
+  units, treated clusters, jumps and heaping at a cutoff) without reading
+  outcome values. `check_variables.py` checks the columns: it applies the
+  back-door and instrument criteria to a graph the user writes down, names the
+  open path or bad control, and lists columns nobody decided on. All three are
+  stdlib-only. The result is a design card,
+  validated by script, that names the next skill. References cover each design
+  family, threats and what their checks miss, policy dating and pilot batches,
+  Chinese proposal wording, and 58 sources checked against Crossref / DataCite.
+- Trialled on three trap requests (a cutoff design with no losers' scores, a
+  "clean 2x2" that is staggered with six usable treated cities, a nationwide
+  policy with no comparison group) against the same model without the skill.
+  On criteria fixed beforehand, graded unblinded by the author model, the
+  answers scored 15/15 with the skill and 14/15 without, so this is not
+  evidence that the skill improves answers from a strong model. The trial's
+  use was in exposing defects, since fixed: no route to an exposure design for
+  nationwide policies, and badly ordered follow-up questions.
+- Tested against published studies (CausalReasoningBenchmark, split by paper,
+  official scorer, small model) and on eight blind-graded trap requests; full
+  record in `EVALUATION.md` in the collection. It names the effect better
+  (estimand label right on 62 of 67 unseen questions against 49) and does
+  slightly better on the traps (31-32 of 32 against 29-30), but the whole
+  specification gain is not significant (41 against 34) and column choice was
+  worse (42 against 49 when the estimand label is ignored).
+- Boundary with `aer-identification` written down: this skill asks whether any
+  design identifies the effect, that one whether a chosen design meets a
+  top-journal referee. In `Paper-WorkFlow` the design card is taken at Stage
+  2.5; the gate that enforces it ships with that repository, separately.
+- Router: a design-not-settled branch in the root `SKILL.md`, a method-table
+  row, `core` tier, Chinese aliases in `scripts/find-skill.py` (识别策略 /
+  反事实 / 对照组 / 内生性 / 试点 …), and six routing cases (63 cases, tiered
+  hit@3 100%). New `critical` eval scenario
+  `identification-no-untreated-group` with a pass/fail fixture pair.
+
 ### Router bundle for installers that register every `SKILL.md`
 
 - **`make router-dist` / [`scripts/build-router-dist.py`](scripts/build-router-dist.py).**

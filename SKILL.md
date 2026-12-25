@@ -8,13 +8,14 @@ license: CC-BY-SA-4.0
 
 Use this root skill when the full AERS repository has been installed as a single skill folder. Treat it as a router and catalog, not as a request to load every vendored `SKILL.md`.
 
-The catalog holds **1,151 skills across 78 vendored collections**. Never read them all — route to one, then load only that skill's `SKILL.md`.
+The catalog holds **1,152 skills across 79 vendored collections**. Never read them all — route to one, then load only that skill's `SKILL.md`.
 
 ## Workflow
 
 1. Classify the user's empirical-research task by **stage**, then load the single best-matching skill:
    - Full pipeline or orchestration: start with `skills/69-Paper-WorkFlow/` or the `skills/00*` flagship analysis skills — `skills/00-Full-empirical-analysis-skill_StatsPAI/` (StatsPAI), `skills/00.1-Full-empirical-analysis-skill_Python/` (Python), `skills/00.2-Full-empirical-analysis-skill_Stata/` (Stata), `skills/00.3-Full-empirical-analysis-skill_R/` (R). Note the StatsPAI flagship has no dot in its prefix, so a `skills/00.*` glob misses it.
-   - Causal inference and econometrics: pick by method from the table below, or search `catalog/skills.json` / `docs/TAXONOMY.md`.
+   - Causal question whose design is still open or in doubt (which method fits, is this comparison group valid, what is the counterfactual, what to control for): load `skills/75-brycewang-identification-strategy/identification-strategy/` first. It returns a design card whose `verdict` and `design` decide the next skill (`references/handoff.md` there has the mapping); on `not-identified`, do not load an estimation skill. If the design is already chosen and the question is whether it meets a top-journal referee, use `skills/50-brycewang-aer-skills/skills/aer-identification/` instead.
+   - Causal inference and econometrics with the design settled: pick by method from the table below, or search `catalog/skills.json` / `docs/TAXONOMY.md`.
    - AER or top economics journal work: start with `skills/50-brycewang-aer-skills/`.
    - Replication, citation, or peer review: use `docs/SKILL_CATALOG.md` and `docs/GOLDEN_WORKFLOWS.md` to choose a focused skill.
    - Academic de-AIGC (English or Chinese) or academic rewriting: start with `skills/48-de-AIGC-skills/` or nearby writing skills in the catalog.
@@ -51,6 +52,7 @@ This table is a shortcut to the most common starting points, **not a complete in
 | **Data → full Word `.docx` manuscript** (one run: analysis + writing + assembled deliverable) | `skills/69-Paper-WorkFlow/` — pick `manuscript.format = markdown` at its Stage 0 when the deliverable is Word; Stage 9 assembles `09_submission/main.docx` (body + tables + figures + references) and gates it |
 | Markdown / LaTeX → `.docx` conversion only (no analysis) | `skills/67-econfin-workflow-toolkit/md-to-docx/`, `skills/08-ndpvt-web-latex-document-skill/` |
 | Agent-native causal analysis (one call runs DiD / RD / IV / SCM / DML with automatic robustness gates) | `skills/00-Full-empirical-analysis-skill_StatsPAI/` |
+| **Choosing or vetting the identification strategy** — which design fits, counterfactual, comparison group, DAG / controls, policy timing and pilot batches (识别策略 / 反事实 / 对照组 / 内生性 / 开题) | `skills/75-brycewang-identification-strategy/` |
 | DiD / staggered DiD / event study | `skills/50-brycewang-aer-skills/`, `skills/10-Jill0099-causal-inference-mixtape/`, `skills/13-scunning1975-MixtapeTools/` |
 | Instrumental variables (IV) | `skills/50-brycewang-aer-skills/`, `skills/40-py-econometrics-pyfixest/` |
 | Regression discontinuity (RDD) | `skills/50-brycewang-aer-skills/`, `skills/10-Jill0099-causal-inference-mixtape/` |
@@ -113,7 +115,7 @@ The orchestrator is **not** the right entry point for a single-task ask (e.g. "f
 - Whole-repo imports are supported by this root `SKILL.md` as a lightweight compatibility entry point.
 - Individual skill installs are still preferred when a runtime expects one folder per skill. Copy the folder that directly contains the target `SKILL.md`.
 - Do not copy the repository root into a runtime and expect every child skill to become individually registered unless that runtime explicitly supports recursive skill discovery.
-- **Do not flat-install the whole catalog** (e.g. symlinking every child folder into `~/.claude/skills`). Every registered skill's description is loaded at session start — about 68k tokens for all 1,151 here — and runtimes truncate long skill listings, so matching gets *worse*, not better. Use a plugin, this router, or a handful of copied skills.
+- **Do not flat-install the whole catalog** (e.g. symlinking every child folder into `~/.claude/skills`). Every registered skill's description is loaded at session start — about 68k tokens for all 1,152 here — and runtimes truncate long skill listings, so matching gets *worse*, not better. Use a plugin, this router, or a handful of copied skills.
 - **Name collisions:** the catalog contains 48 bare `name`s shared across collections (e.g. `data-analysis`, `lit-review`, `proofread`); `catalog/curation.json` names one preferred copy of each, which `scripts/find-skill.py` returns. When a runtime registers skills by flat name, install one collection at a time, or disambiguate with the globally-unique `qualified_name` field in `catalog/skills.json` (`<collection>::<name>`, e.g. `12-pedrohcgs-claude-code-my-workflow::data-analysis`), or the full `skills/<collection>/.../SKILL.md` path.
 
 ## Key Files

@@ -1,6 +1,6 @@
 # AERS — README-zh-CN (DEPRECATED · 2026-07-19)
 
-> **本文件已弃用。** 自 2026-07-19 起，中文 README 内容（含 **78 行核心 Skills 总表**、**"从 idea 到论文"完整流水线叙事**、Stanford REAP × StatsPAI 自研 skill 主干）已并入 GitHub 默认入口 [**`README.md`**](README.md)。
+> **本文件已弃用。** 自 2026-07-19 起，中文 README 内容（含 **79 行核心 Skills 总表**、**"从 idea 到论文"完整流水线叙事**、Stanford REAP × StatsPAI 自研 skill 主干）已并入 GitHub 默认入口 [**`README.md`**](README.md)。
 >
 > 本文件仅保留为**向后兼容的占位** —— GitHub 会自动重定向访问 `#README-zh-CN` 的旧链接，但读者会看到这个弃用提示。
 
@@ -13,7 +13,7 @@
 | 繁體中文 | [`README-zh-TW.md`](README-zh-TW.md) |
 | 日本語 | [`README-ja.md`](README-ja.md) |
 | 한국어 | [`README-ko.md`](README-ko.md) |
-| 🌟 **中文默认 README**（含 78 行总表 + 端到端流水线） | [**`README.md`**](README.md) |
+| 🌟 **中文默认 README**（含 79 行总表 + 端到端流水线） | [**`README.md`**](README.md) |
 | 📘 中文详细正文（按用途分组 / 旗舰流水线 / 信任面 / 浏览全景 / 引用） | [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) |
 | 🇬🇧 English | [`README-en.md`](README-en.md) |
 | 🇹🇼 繁體中文 | [`README-zh-TW.md`](README-zh-TW.md) |
@@ -56,7 +56,7 @@
 </div>
 
 > ### 🇨🇳 **请阅读 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) 获取完整中文 README。**
-> ### 🚀 Open the **[Skill Search →](docs/search.html)** to filter all 1,151 skills. The 5-minute tour (`make quickstart`) prints the same picture in your terminal.
+> ### 🚀 Open the **[Skill Search →](docs/search.html)** to filter all 1,152 skills. The 5-minute tour (`make quickstart`) prints the same picture in your terminal.
 
 ---
 
@@ -72,8 +72,8 @@
 | 严谨性通道 Rigor lane | 数量 Count | 位置 Where |
 |---|---|---|
 | 数值 **benchmark 任务** —— 每次运行从真实数据重算金标准 | **19** | [`benchmark/`](benchmark/) |
-| 行为 **eval 场景 / 评分项** | **42 / 217** | [`eval-harness/`](eval-harness/) |
-| 其中**已证明能区分对错**的场景 | **9** | [`eval-harness/fixtures/`](eval-harness/fixtures/) |
+| 行为 **eval 场景 / 评分项** | **43 / 223** | [`eval-harness/`](eval-harness/) |
+| 其中**已证明能区分对错**的场景 | **10** | [`eval-harness/fixtures/`](eval-harness/fixtures/) |
 
 > 完整信任面：[`docs/TRUST.md`](docs/TRUST.md) · [`docs/RIGOR_COVERAGE.md`](docs/RIGOR_COVERAGE.md)
 

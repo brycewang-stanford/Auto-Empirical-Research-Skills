@@ -13,12 +13,12 @@ A skill can be **well-formed** (high hygiene) yet **untested for the traps an ap
 
 ## Summary
 
-- Skills scored: **1151**
+- Skills scored: **1152**
 - Mean hygiene score: **99.4/100**
-- Skills with at least one eval scenario: **22** (1.9% of catalog)
-- Total eval-harness scenarios that target a specific skill: **42**
-- Descriptions: 1151 from frontmatter, 0 body-derived, 0 none
-- Tagged with at least one taxonomy facet: 583
+- Skills with at least one eval scenario: **23** (2.0% of catalog)
+- Total eval-harness scenarios that target a specific skill: **43**
+- Descriptions: 1152 from frontmatter, 0 body-derived, 0 none
+- Tagged with at least one taxonomy facet: 584
 
 ## Per-collection: hygiene × eval coverage
 
@@ -102,6 +102,7 @@ A skill can be **well-formed** (high hygiene) yet **untested for the traps an ap
 | `72-kaggle-research` | 1 | 100.0 | 100 | 0 | 0 |
 | `73-brycewang-p-hacking-skills` | 11 | 100.0 | 100 | 0 | 0 |
 | `74-brycewang-spss-amos-sem` | 1 | 100.0 | 100 | 0 | 0 |
+| `75-brycewang-identification-strategy` | 1 | 100.0 | 100 | 1 | 1 |
 
 ## 25 lowest-hygiene skills (improvement targets)
 

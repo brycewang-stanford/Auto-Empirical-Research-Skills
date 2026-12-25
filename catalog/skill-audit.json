@@ -11742,16 +11742,26 @@
       "line_count": 155,
       "name": "spss-amos-sem",
       "path": "skills/74-brycewang-spss-amos-sem/spss-amos-sem/SKILL.md"
+    },
+    {
+      "collection": "75-brycewang-identification-strategy",
+      "exact_case": true,
+      "has_description": true,
+      "has_frontmatter": true,
+      "has_name": true,
+      "line_count": 193,
+      "name": "identification-strategy",
+      "path": "skills/75-brycewang-identification-strategy/identification-strategy/SKILL.md"
     }
   ],
   "schema_version": "1.0",
   "summary": {
     "duplicate_skill_names": 48,
-    "exact_case_skill_files": 1151,
+    "exact_case_skill_files": 1152,
     "missing_description": 0,
     "missing_frontmatter": 0,
     "non_exact_case_skill_files": 0,
     "over_500_lines": 94,
-    "skill_like_files": 1151
+    "skill_like_files": 1152
   }
 }

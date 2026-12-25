@@ -100,6 +100,8 @@ SCENARIO_METHOD = {
     "statspai-survival-assumptions": "survival",
     "causalpy-placebo-inference": "synthetic-control",
     "statspai-bad-controls": "*",
+    # Choosing a design, not running one: the trap is that no design is available.
+    "identification-no-untreated-group": "*",
     "statspai-clustered-inference": "*",
     "aer-robustness-multiple-testing": "*",
     # Ecosystem-level inference traps: which variance estimator a tool reaches

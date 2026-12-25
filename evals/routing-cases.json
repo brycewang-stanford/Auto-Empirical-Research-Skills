@@ -120,6 +120,18 @@
      "accept": ["skills/74-brycewang-spss-amos-sem/", "skills/43-wentorai-research-plugins/skills/analysis/statistics/sem-guide/"]},
     {"id": "process-macro", "query": "moderated mediation with the PROCESS macro",
      "accept": ["skills/61-phdemotions-research-methods/skills/process-model/", "skills/74-brycewang-spss-amos-sem/"]},
+    {"id": "ident-choose", "query": "which causal identification strategy fits my data",
+     "accept": ["skills/75-brycewang-identification-strategy/", "skills/51-pymc-labs-CausalPy/skills/choosing-causalpy-methods/", "skills/50-brycewang-aer-skills/skills/aer-identification/", "skills/16-hsantanna88-clo-author/dot-claude/skills/strategize/"]},
+    {"id": "ident-choose-zh", "query": "开题报告怎么选因果识别策略",
+     "accept": ["skills/75-brycewang-identification-strategy/", "skills/50-brycewang-aer-skills/skills/aer-identification/"]},
+    {"id": "ident-counterfactual-zh", "query": "政策评估的反事实是什么，对照组选得对不对",
+     "accept": ["skills/75-brycewang-identification-strategy/"]},
+    {"id": "ident-controls", "query": "which variables should I control for, DAG and bad controls",
+     "accept": ["skills/75-brycewang-identification-strategy/", "skills/23-Learning-Bayesian-Statistics-baygent-skills/causal-inference/", "skills/11-James-Traina-compound-science/skills/causal-inference/"]},
+    {"id": "ident-pilot-zh", "query": "分批试点政策怎么确定处理组和实施时间",
+     "accept": ["skills/75-brycewang-identification-strategy/"]},
+    {"id": "ident-comparison", "query": "is my comparison group a credible counterfactual for the treated cities",
+     "accept": ["skills/75-brycewang-identification-strategy/"]},
     {"id": "ood-chemistry", "query": "look up a compound in PubChem",
      "accept": ["skills/43-wentorai-research-plugins/skills/domains/chemistry/"]}
   ]
