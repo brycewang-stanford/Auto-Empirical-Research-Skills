@@ -21,7 +21,7 @@
   <table>
     <tr>
       <td align="center">
-        <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></a>
+        <a href="https://github.com/brycewang-stanford/StatsPAI"><picture><source media="(prefers-color-scheme: dark)" srcset="images/statspai-logo-dark.png" /><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></picture></a>
       </td>
       <td width="72"></td>
       <td align="center">
@@ -45,7 +45,7 @@
 
 ## 摘要
 
-AERS 是一个面向实证社会科学研究的 AI 智能体技能（agent skills）库，目前收录 78 个合集、共 1,151 个 skill（以 [`catalog/skills.json`](catalog/skills.json) 为准），覆盖选题、文献综述、数据获取、识别策略、估计、稳健性检验、表格与图形、论文写作、同行评审与投稿等研究环节。
+AERS 是一个面向实证社会科学研究的 AI 智能体技能（agent skills）库，目前收录 79 个合集、共 1,152 个 skill（以 [`catalog/skills.json`](catalog/skills.json) 为准），覆盖选题、文献综述、数据获取、识别策略、估计、稳健性检验、表格与图形、论文写作、同行评审与投稿等研究环节。
 
 本库由两部分构成：其一，由 Stanford REAP × StatsPAI 团队开发的少量自研旗舰 skill，用于执行从数据清洗到投稿初稿的完整实证分析流程；其二，经过安全审计、按研究阶段组织的社区 skill 合集，均以上游快照形式收录，并保留来源与许可证信息。与单纯的数量汇编不同，本库旗舰流程的行为由数值基准与行为评测加以检验：基准任务在每次运行时从原始数据重新计算标准答案，因此无法通过硬编码数值通过检验。
 
@@ -73,8 +73,8 @@ AERS 是一个面向实证社会科学研究的 AI 智能体技能（agent skill
 | 检验类型 | 数量 | 位置 |
 |---|---|---|
 | 数值基准任务：每次运行时从真实数据重新计算标准答案 | **19** | [`benchmark/`](benchmark/) |
-| 行为评测场景 / 评分条目 | **42 / 217** | [`eval-harness/`](eval-harness/) |
-| 其中经证实具有区分能力的场景（通过 / 不通过双 fixture 自检） | **9**（含全部 6 个 critical 场景） | [`eval-harness/fixtures/`](eval-harness/fixtures/) |
+| 行为评测场景 / 评分条目 | **43 / 223** | [`eval-harness/`](eval-harness/) |
+| 其中经证实具有区分能力的场景（通过 / 不通过双 fixture 自检） | **10**（含全部 7 个 critical 场景） | [`eval-harness/fixtures/`](eval-harness/fixtures/) |
 
 完整说明见 [`docs/TRUST.md`](docs/TRUST.md) 与 [`docs/RIGOR_COVERAGE.md`](docs/RIGOR_COVERAGE.md)。需要说明的是，上述检验是必要条件而非充分条件：基于规则的评分无法认证文本质量，规模有限的基准也无法覆盖全部研究设计。其目的在于尽早发现已知的高代价错误，例如弱工具变量、交错处理下的 TWFE 偏误以及坏控制变量。
 
@@ -170,7 +170,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 | 1 | **选题精炼**：将初步设想收敛为可证伪、可执行的研究问题 | [25 Diverga](skills/25-HosungYou-Diverga/) · [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [05 research-superpower](skills/05-kthorn-research-superpower/) · [11 compound-science](skills/11-James-Traina-compound-science/) |
 | 2 | **文献综述**：检索、筛选、PRISMA 流程、批判性阅读与主题分析 | [36 literature-review-skill](skills/36-taoyunudt-literature-review-skill/) · [24 academic-research-skills](skills/24-Imbad0202-academic-research-skills/) · [59 openalex-skill](skills/59-shiquda-openalex-skill/) · [68 research-productivity-skills](skills/68-research-productivity-skills/) · [53 thematic-analysis](skills/53-keemanxp-thematic-analysis-skill/) |
 | 3 | **数据获取**：公开数据库、API、网页抓取与数据清洗 | [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [68 research-productivity-skills](skills/68-research-productivity-skills/) · [32 stata-skill](skills/32-dylantmoore-stata-skill/) · [57 edgartools](skills/57-dgunning-edgartools/) |
-| 4 | **识别策略**：DID、RD、IV、SCM、DML 与匹配 | [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)† · [10 causal-inference-mixtape](skills/10-Jill0099-causal-inference-mixtape/) · [13 MixtapeTools](skills/13-scunning1975-MixtapeTools/) · [51 CausalPy](skills/51-pymc-labs-CausalPy/) · [63 scientific-agent-skills](skills/63-tondevrel-scientific-agent-skills/) |
+| 4 | **识别策略**：DID、RD、IV、SCM、DML 与匹配 | [75 identification-strategy](skills/75-brycewang-identification-strategy/)†（先选设计） · [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)† · [10 causal-inference-mixtape](skills/10-Jill0099-causal-inference-mixtape/) · [13 MixtapeTools](skills/13-scunning1975-MixtapeTools/) · [51 CausalPy](skills/51-pymc-labs-CausalPy/) · [63 scientific-agent-skills](skills/63-tondevrel-scientific-agent-skills/) |
 | 5 | **估计建模**：Python、Stata、R 三种技术栈 | [00.1 Full Empirical · Python](skills/00.1-Full-empirical-analysis-skill_Python/)† · [00.2 Full Empirical · Stata](skills/00.2-Full-empirical-analysis-skill_Stata/)† · [00.3 Full Empirical · R](skills/00.3-Full-empirical-analysis-skill_R/)† · [40 pyfixest](skills/40-py-econometrics-pyfixest/) · [39 marginaleffects](skills/39-vincentarelbundock-marginaleffects/) · [09 awesome-econ-ai](skills/09-meleantonio-awesome-econ-ai-stuff/) · [74 SPSS + AMOS 问卷结构方程](skills/74-brycewang-spss-amos-sem/)† |
 | 6 | **稳健性审计**：复现包检查、Honest-DiD 与审稿模拟 | [41 sewage-econometrics-check](skills/41-sticerd-eee-sewage-econometrics-check/) · [50 AER-skills](skills/50-brycewang-aer-skills/)† · [73 p-hacking-skills](skills/73-brycewang-p-hacking-skills/)† · [21 AI-research-feedback](skills/21-claesbackman-AI-research-feedback/) |
 | 7 | **表格与图形**：期刊出版级排版与 LaTeX 嵌入 | [00 StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)† · [07 AI-Research-SKILLs](skills/07-Orchestra-Research-AI-Research-SKILLs/) · [33 claude-scholar](skills/33-Galaxy-Dawn-claude-scholar/) · [08 latex-document-skill](skills/08-ndpvt-web-latex-document-skill/) |
@@ -217,7 +217,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 
 ## 5. 合集目录
 
-本库共收录 **78 个合集、1,151 个 skill**，编号 `00`–`74` 连续，全部内容均收录于本仓库，并由 [`catalog/skills.json`](catalog/skills.json) 跟踪。
+本库共收录 **79 个合集、1,152 个 skill**，编号 `00`–`75` 连续，全部内容均收录于本仓库，并由 [`catalog/skills.json`](catalog/skills.json) 跟踪。
 
 - **标记：** † 表示 Stanford REAP × StatsPAI 团队自研的合集；其余为经筛选与安全审计的社区作品。
 - **链接：** 点击编号或合集名打开对应目录；点击「说明」列的 → 跳转至 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) 中该合集的完整描述。
@@ -303,6 +303,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 | [72](skills/72-kaggle-research/) † | **Kaggle Research** | 通过官方 CLI 安全检索 Kaggle 资源、限界下载公开数据并保留审计证据 | [→](docs/CONTENT_ZH.md#skill-72) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | [73](skills/73-brycewang-p-hacking-skills/) † | **p-hacking-skills** | 在真实效应为零的数据上记录规格搜索过程，给出搜索校正后的 p 值、p 曲线检验与预注册防护（用于教学与审计） | [→](docs/CONTENT_ZH.md#skill-73) | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
 | [74](skills/74-brycewang-spss-amos-sem/) † | **spss-amos-sem** | 问卷数据结构方程全流程（SPSS + AMOS）：清洗、信度、EFA、CFA（CR / AVE / HTMT）、结构模型、bootstrap 中介、多群组、PROCESS；自动生成 SPSS 语法、AMOS 程序与中文三线表 | [→](docs/CONTENT_ZH.md#skill-74) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [75](skills/75-brycewang-identification-strategy/) † | **identification-strategy** | 估计之前先选定因果识别策略：从处理的分配方式出发筛选 15 种研究设计，用数据核对声称的设计，返回设计卡；没有设计成立时明确回答「不可识别」 | [→](docs/CONTENT_ZH.md#skill-75) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 
 > 包含主题分类与统计信息的同一张表见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) 中带 `#skill-NN` 锚点的部分。
 
@@ -312,7 +313,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 
 中文文档分两级维护：
 
-- **本文件（README.md，GitHub 默认入口）**：概述、质量保证、安装、研究流程与 78 个合集的总表。
+- **本文件（README.md，GitHub 默认入口）**：概述、质量保证、安装、研究流程与 79 个合集的总表。
 - **[`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)（扩展正文）**：每个合集的完整描述（`#skill-NN` 锚点）、按用途分组、精确数字、2 分钟自行验证、三层信任、旗舰流水线详解，以及贡献与引用说明。
 - **其他语言版本**：[`README-en.md`](README-en.md) · [`README-zh-TW.md`](README-zh-TW.md) · [`README-ja.md`](README-ja.md) · [`README-ko.md`](README-ko.md)
 
@@ -412,7 +413,7 @@ AI 是研究的放大器，而非替代品：它承担耗时的重复性工作�
 <table>
   <tr>
     <td align="center">
-      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></a>
+      <a href="https://github.com/brycewang-stanford/StatsPAI"><picture><source media="(prefers-color-scheme: dark)" srcset="images/statspai-logo-dark.png" /><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></picture></a>
     </td>
     <td width="40"></td>
     <td align="center">

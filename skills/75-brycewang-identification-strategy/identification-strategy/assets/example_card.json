@@ -1,0 +1,74 @@
+{
+  "_comment": "Hypothetical study, for illustration only. Pairs with example_facts.json.",
+  "question": "Effect of being named a green-manufacturing pilot city (vs. not being named) on firms' energy intensity in the first four years",
+  "estimand": "ATT for firms in pilot cities, by years since the city was named, through year 4",
+  "design": "did",
+  "verdict": "proceed-with-limits",
+  "comparison": "Firms in cities not yet named and never named, in the same industry. Applicants rejected in an earlier batch are shown separately, because they also wanted the status",
+  "identifying_assumption": "Had their city not been named, log energy intensity of firms in pilot cities would have changed by the same amount as that of same-industry firms in cities not (yet) named",
+  "why_plausible": "The call text selects on planning documents and administrative capacity, not on recent energy trends (clause to be quoted, with document number)",
+  "untestable": "Whether pilot and comparison cities would have kept moving together after the naming date; whether officials used unpublished information on expected improvement",
+  "variables": {
+    "treatment": "pilot",
+    "outcome": "log_energy_intensity",
+    "unit": "firm",
+    "time": "year",
+    "controls": {
+      "city_energy_use_2008": "before",
+      "city_industry_share_2008": "before"
+    },
+    "excluded": {
+      "exports": "the status may change it (mediator)",
+      "subsidy_received": "part of the treatment",
+      "firm_exit": "outcome of treatment; reported separately"
+    },
+    "graph": [
+      "city_energy_use_2008 -> pilot",
+      "city_energy_use_2008 -> log_energy_intensity",
+      "city_industry_share_2008 -> pilot",
+      "city_industry_share_2008 -> log_energy_intensity",
+      "city_capacity -> pilot",
+      "city_capacity -> log_energy_intensity",
+      "pilot -> exports",
+      "exports -> log_energy_intensity",
+      "pilot -> subsidy_received",
+      "subsidy_received -> log_energy_intensity",
+      "pilot -> log_energy_intensity"
+    ],
+    "unmeasured": [
+      "city_capacity"
+    ],
+    "absorbed": [
+      "city_capacity"
+    ]
+  },
+  "diagnostics": [
+    {
+      "check": "Event study by year since naming, with an estimator that never uses already-treated cities as comparisons, reference year = year before the call for applications",
+      "supports_if": "Earlier coefficients are small relative to the claimed effect",
+      "if_fails": "Restrict to applicant cities (winners vs. rejected). If the gap remains, report not-identified"
+    },
+    {
+      "check": "Rambachan-Roth sensitivity bounds",
+      "supports_if": "The sign survives violations as large as the largest pre-period one",
+      "if_fails": "Report the breakdown value and state the effect as suggestive"
+    },
+    {
+      "check": "Drop comparison cities that border a pilot city",
+      "supports_if": "The estimate barely moves",
+      "if_fails": "Estimate exposure by distance ring and report displacement separately"
+    },
+    {
+      "check": "Search policy records for other programmes naming the same cities within two years",
+      "supports_if": "Overlap is small, or excluding overlapping cities changes nothing",
+      "if_fails": "Claim the effect of the policy bundle, not of this pilot"
+    }
+  ],
+  "inference": "Cluster by city, the level at which status was assigned (46 treated cities); randomization inference within batch as a check",
+  "claim_limit": "Being named lowered energy intensity among firms in pilot cities over four years. Says nothing about a nationwide rollout",
+  "next_step": "skills/67-econfin-workflow-toolkit/did-analysis/",
+  "open_questions": [
+    "Exact wording of the selection clause"
+  ],
+  "estimates_already_seen": false
+}

@@ -17,7 +17,7 @@
   <table>
     <tr>
       <td align="center">
-        <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></a>
+        <a href="https://github.com/brycewang-stanford/StatsPAI"><picture><source media="(prefers-color-scheme: dark)" srcset="images/statspai-logo-dark.png" /><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></picture></a>
       </td>
       <td width="72"></td>
       <td align="center">
@@ -39,7 +39,7 @@
   <br/>
 </div>
 
-> **Getting started.** The [Skill Search](docs/search.html) page filters all 1,151 skills by method, research stage, language and license; `make quickstart` prints the same overview in a terminal. The default repository README is the Chinese-language [`README.md`](README.md)（中文用户请从该文件开始）.
+> **Getting started.** The [Skill Search](docs/search.html) page filters all 1,152 skills by method, research stage, language and license; `make quickstart` prints the same overview in a terminal. The default repository README is the Chinese-language [`README.md`](README.md)（中文用户请从该文件开始）.
 
 > **Companion book.** An agent that works fast is not always right. The free online book [*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/) shows how to [brief an agent and check what it ran](https://brycewang-stanford.github.io/statspai-book/chapters/33-directing-agents.html), and [tests three models on 40 tasks with known answers](https://brycewang-stanford.github.io/statspai-book/chapters/34-crews-evaluation.html#sec-crew-agents). In English and Chinese, with code in Python, Stata and R.
 
@@ -59,18 +59,18 @@
 
 ## Using the repository as a single router skill
 
-This repository can be imported from its root as one skill in Codex, CodeBuddy, Claude Code, or similar IDEs. The root [`SKILL.md`](SKILL.md) registers `auto-empirical-research-skills`; it routes each empirical-research task to the right vendored child skill instead of loading all 78 collections and 1,151 skills into context at once.
+This repository can be imported from its root as one skill in Codex, CodeBuddy, Claude Code, or similar IDEs. The root [`SKILL.md`](SKILL.md) registers `auto-empirical-research-skills`; it routes each empirical-research task to the right vendored child skill instead of loading all 79 collections and 1,152 skills into context at once.
 
 - **Whole-repo import**: select the repository root and let [`agents/openai.yaml`](agents/openai.yaml) plus the root [`SKILL.md`](SKILL.md) register one catalog router. The agent should inspect [`catalog/skills.json`](catalog/skills.json) or [`docs/SKILL_CATALOG.md`](docs/SKILL_CATALOG.md), then read only the selected child skill.
-- **Single-skill import**: if an IDE expects one folder per skill, copy the child folder that directly contains the target `SKILL.md`, such as `skills/50-brycewang-aer-skills/skills/aer-workflow/`. Do not expect a recursive import of the repo root to register 1,151 separate skills unless the IDE explicitly supports that.
+- **Single-skill import**: if an IDE expects one folder per skill, copy the child folder that directly contains the target `SKILL.md`, such as `skills/50-brycewang-aer-skills/skills/aer-workflow/`. Do not expect a recursive import of the repo root to register 1,152 separate skills unless the IDE explicitly supports that.
 - **Easiest install**: copy the local path of your clone to your agent (Claude Code / Codex / WorkBuddy) and ask it to install the skills by following [`INSTALL.md`](INSTALL.md) method 0. Codex reads user skills from `~/.agents/skills/` (older versions: `~/.codex/skills/`) — see [`INSTALL.md`](INSTALL.md) section 2C.
 - **Install details**: see [`docs/INSTALL.md`](docs/INSTALL.md). Simplified Chinese is now the default README at [`README.md`](README.md); this English version lives at [`README-en.md`](README-en.md).
 
 ---
 
-## All 78 skill collections at a glance
+## All 79 skill collections at a glance
 
-> The library comprises **78 collections and 1,151 skills**, numbered `00`–`74`. Every collection is vendored into this repository (not merely linked) and tracked in [`catalog/skills.json`](catalog/skills.json); click a collection name to open its folder. **† marks first-party collections** built by the Stanford REAP × StatsPAI team; all others are curated, security-audited community work.
+> The library comprises **79 collections and 1,152 skills**, numbered `00`–`75`. Every collection is vendored into this repository (not merely linked) and tracked in [`catalog/skills.json`](catalog/skills.json); click a collection name to open its folder. **† marks first-party collections** built by the Stanford REAP × StatsPAI team; all others are curated, security-audited community work.
 >
 > **Theme key.** *Pipeline*: full-pipeline flagships and orchestrators · *Causal*: causal inference and econometrics · *Literature*: literature and research design · *Writing*: writing, editing and de-AIGC · *Replication*: citation, replication and peer review · *Tooling*: data, tooling and infrastructure.
 >
@@ -156,10 +156,11 @@ This repository can be imported from its root as one skill in Codex, CodeBuddy, 
 | **72** † | **[Kaggle Research](skills/72-kaggle-research/)** | Safe, audited Kaggle discovery and bounded public-data downloads through the official CLI | Tooling | 1 | [this repo](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | **73** † | **[p-hacking-skills](skills/73-brycewang-p-hacking-skills/)** | Instrumented specification search on known-null data — forking-path maps, search-adjusted *honest* p-values, p-curve detection, pre-registration immunization (teaching & audit) | Replication | 11 | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
 | **74** † | **[spss-amos-sem](skills/74-brycewang-spss-amos-sem/)** | Questionnaire SEM in the SPSS + AMOS thesis workflow — cleaning, reliability, EFA, CFA (CR / AVE / HTMT), structural model, bootstrap mediation, multi-group, PROCESS; writes SPSS syntax, AMOS programs and Chinese three-line tables | Replication | 1 | [this repo](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| **75** † | **[identification-strategy](skills/75-brycewang-identification-strategy/)** | Choose the causal identification strategy before estimating: screens 15 research designs against how treatment was assigned, checks the claimed design against the data, returns a design card or says the effect is not identified | Causal | 1 | [this repo](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 
-> **First-party collections.** [StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) (the causal engine) · the explicit [Python](skills/00.1-Full-empirical-analysis-skill_Python/) / [Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) / [R](skills/00.3-Full-empirical-analysis-skill_R/) full-pipeline ports · [AER-skills](skills/50-brycewang-aer-skills/) (top-5 submission stack) · [de-AIGC-skills](skills/48-de-AIGC-skills/) · [Paper-WorkFlow](skills/69-Paper-WorkFlow/) (meta-orchestrator). Together they form the core of AERS; a full comparison is given in [The flagship pipeline skills](#the-flagship-pipeline-skills). The same 78 collections are also [grouped by research purpose](#the-78-grouped-by-what-they-do).
+> **First-party collections.** [StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) (the causal engine) · the explicit [Python](skills/00.1-Full-empirical-analysis-skill_Python/) / [Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) / [R](skills/00.3-Full-empirical-analysis-skill_R/) full-pipeline ports · [AER-skills](skills/50-brycewang-aer-skills/) (top-5 submission stack) · [de-AIGC-skills](skills/48-de-AIGC-skills/) · [Paper-WorkFlow](skills/69-Paper-WorkFlow/) (meta-orchestrator). Together they form the core of AERS; a full comparison is given in [The flagship pipeline skills](#the-flagship-pipeline-skills). The same 79 collections are also [grouped by research purpose](#the-79-grouped-by-what-they-do).
 
-**Scope.** AERS is a distribution of agent skills specialized for empirical research: 1,151 skills vendored and cataloged in this repository, accompanied by a numeric benchmark, an evaluation harness, a security audit and continuous integration, together with a curated map of more than 23,000 skills across 119 repositories in the wider ecosystem.
+**Scope.** AERS is a distribution of agent skills specialized for empirical research: 1,152 skills vendored and cataloged in this repository, accompanied by a numeric benchmark, an evaluation harness, a security audit and continuous integration, together with a curated map of more than 23,000 skills across 119 repositories in the wider ecosystem.
 
 AERS is two things at once: (1) a small set of **first-party flagship skills** that run the full empirical pipeline — data cleaning → identification → estimation → robustness → tables/figures → submission-ready draft — and (2) a **curated, security-aware catalog** of the empirical-research skill ecosystem, organized by research-workflow stage. The distinguishing feature is not the number of skills but the fact that the flagship behavior is **verified against known answers** rather than asserted.
 
@@ -173,8 +174,8 @@ AERS is two things at once: (1) a small set of **first-party flagship skills** t
 
 ## Contents
 
-- [**All 78 skill collections at a glance** (the full `00 → 74` index)](#all-78-skill-collections-at-a-glance)
-  - [The 78, grouped by what they do](#the-78-grouped-by-what-they-do)
+- [**All 79 skill collections at a glance** (the full `00 → 75` index)](#all-79-skill-collections-at-a-glance)
+  - [The 79, grouped by what they do](#the-79-grouped-by-what-they-do)
 - [The repository in numbers](#the-repository-in-numbers)
 - [Reproducing the checks](#reproducing-the-checks)
 - [Institutional background](#institutional-background)
@@ -193,9 +194,9 @@ AERS is two things at once: (1) a small set of **first-party flagship skills** t
 
 ---
 
-## The 78, grouped by what they do
+## The 79, grouped by what they do
 
-> Same **78 collections · 1,151 skills** as the [sequential index at the top ↑](#all-78-skill-collections-at-a-glance) — re-sorted here **by research purpose**. **† = first-party** (Stanford REAP × StatsPAI); everything else is curated, security-audited community work.
+> Same **79 collections · 1,152 skills** as the [sequential index at the top ↑](#all-79-skill-collections-at-a-glance) — re-sorted here **by research purpose**. **† = first-party** (Stanford REAP × StatsPAI); everything else is curated, security-audited community work.
 
 **Full-pipeline flagships and orchestrators**
 
@@ -237,6 +238,7 @@ AERS is two things at once: (1) a small set of **first-party flagship skills** t
 | [`63` · scientific-agent-skills](skills/63-tondevrel-scientific-agent-skills/) | DoWhy identify–estimate–refute framework | 2 |
 | [`64` · mcp-stata](skills/64-tmonk-mcp-stata/) | 20 Stata causal-inference & replication skills | 20 |
 | **[`74` · spss-amos-sem](skills/74-brycewang-spss-amos-sem/)** † | Questionnaire SEM with SPSS + AMOS: reliability, validity, CFA, mediation, PROCESS | 1 |
+| **[`75` · identification-strategy](skills/75-brycewang-identification-strategy/)** † | Which design fits: assignment, counterfactual, assumptions, data check, design card | 1 |
 
 **Literature, reading and research design**
 
@@ -313,12 +315,12 @@ The counts below are defined precisely. "Vendored" means the files live in this 
 
 | What it is | Count | Source of truth |
 |---|---:|---|
-| Skills **vendored into this repo** and cataloged | **1,151** | [`catalog/skills.json`](catalog/skills.json) |
-| Vendored **collections** | **78** | [`catalog/skills.json`](catalog/skills.json) · [all 78 at a glance](#all-78-skill-collections-at-a-glance) |
+| Skills **vendored into this repo** and cataloged | **1,152** | [`catalog/skills.json`](catalog/skills.json) |
+| Vendored **collections** | **79** | [`catalog/skills.json`](catalog/skills.json) · [all 79 at a glance](#all-79-skill-collections-at-a-glance) |
 | **First-party flagship** full-pipeline skills (StatsPAI DSL + explicit Python/Stata/R) | **4** | [`skills/00*`](skills/) |
 | Numeric **benchmark tasks** with gold values recomputed from data each run | **19** | [`benchmark/`](benchmark/) |
-| Behavioral **eval scenarios / rubric items** | **42 / 217** | [`eval-harness/`](eval-harness/) |
-| …of which **proven to discriminate** (pass/fail fixture self-test) | **9** (every `critical` scenario) | [`eval-harness/fixtures/`](eval-harness/fixtures/) |
+| Behavioral **eval scenarios / rubric items** | **43 / 223** | [`eval-harness/`](eval-harness/) |
+| …of which **proven to discriminate** (pass/fail fixture self-test) | **10** (every `critical` scenario) | [`eval-harness/fixtures/`](eval-harness/fixtures/) |
 | Security audit of the **original baseline** (collections / files) | **52 / 2,940+**, 52/52 CLEAN | [`SECURITY-SCAN-REPORT.md`](SECURITY-SCAN-REPORT.md) |
 | Curated **map of the wider ecosystem** | **23,000+ skills / 119 repos** | this README · [`docs/SKILL_CATALOG.md`](docs/SKILL_CATALOG.md) |
 | **Tools catalog** (`tools/`): causal/econometrics libraries, autonomous research agents, MCP servers, causal discovery, benchmark datasets | **334 tools / 6 categories** | [`tools/tools.json`](tools/tools.json) · [`tools/CATALOG.md`](tools/CATALOG.md) |
@@ -421,9 +423,9 @@ Public skill counts are easy to inflate, and recent studies find that large skil
 | Layer | What it catches | Where |
 |---|---|---|
 | **Numeric benchmark** | Reported numbers that don't match truth recomputed from real data — the naive-DID sign trap, weak-IV without first-stage F, TWFE bias under staggered timing, RDD trend confound, post-treatment bad controls, omitted unit heterogeneity (panel FE), dynamic effects / pre-trends (event study), omitted-control bias under cross-fitting (DML), censoring (survival), prior sensitivity (Bayesian), pre-period donor fit (synthetic control), opposite-signed subgroup effects a pooled mean hides (CATE), tail-only gains a mean-only report misses (QTE), local-shock confounding in a shift-share (Bartik) IV, mediator-as-control sign flips (mediation), and reference-dependent gap splits (Oaxaca-Blinder), excess mass at a kink hidden by the unmodified baseline (bunching), and a demand system fit without instrumenting endogenous price, with the coefficient quoted as an elasticity (structural), and treated units compared to their partially-exposed untreated neighbours (interference) | [`benchmark/`](benchmark/) · 19 tasks |
-| **Eval harness** | Prose-level failures: weak-IV false reassurance, staggered-DID TWFE misuse, fabricated citations, unsafe `curl \| bash` setup, multiple-testing abuse, AER compliance gaps | [`eval-harness/`](eval-harness/) · 42 scenarios / 217 rubric items |
+| **Eval harness** | Prose-level failures: weak-IV false reassurance, staggered-DID TWFE misuse, fabricated citations, unsafe `curl \| bash` setup, multiple-testing abuse, AER compliance gaps | [`eval-harness/`](eval-harness/) · 43 scenarios / 223 rubric items |
 | **Security audit** | Pipe-to-shell, reverse shells, credential exfiltration, prompt injection across 13 risk categories — 6-phase, 40+ hook scripts reviewed by hand | [`SECURITY-SCAN-REPORT.md`](SECURITY-SCAN-REPORT.md) |
-| **Provenance & license** | Unvendored sources, license risk, hygiene drift across all 1,151 cataloged skills | [`docs/LICENSE_AUDIT.md`](docs/LICENSE_AUDIT.md) · [`docs/SKILL_HYGIENE.md`](docs/SKILL_HYGIENE.md) |
+| **Provenance & license** | Unvendored sources, license risk, hygiene drift across all 1,152 cataloged skills | [`docs/LICENSE_AUDIT.md`](docs/LICENSE_AUDIT.md) · [`docs/SKILL_HYGIENE.md`](docs/SKILL_HYGIENE.md) |
 | **CI & compatibility** | Catalog freshness, broken local links, GitHub Actions policy, Python 3.9 **and** 3.12 syntax floor | [`.github/workflows/`](.github/workflows/) · 7 workflows |
 
 ```bash
@@ -438,7 +440,7 @@ The trust surface is **necessary, not sufficient** — regex rubrics don't certi
 
 ## Browse the landscape
 
-> The full [78-collection directory](#all-78-skill-collections-at-a-glance) appears at the top of this README; this section surveys the wider ecosystem by theme.
+> The full [79-collection directory](#all-79-skill-collections-at-a-glance) appears at the top of this README; this section surveys the wider ecosystem by theme.
 
 ### By research stage
 
@@ -643,7 +645,7 @@ AI amplifies rather than replaces the researcher: it handles time-consuming rout
 <table>
   <tr>
     <td align="center">
-      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></a>
+      <a href="https://github.com/brycewang-stanford/StatsPAI"><picture><source media="(prefers-color-scheme: dark)" srcset="images/statspai-logo-dark.png" /><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></picture></a>
     </td>
     <td width="40"></td>
     <td align="center">

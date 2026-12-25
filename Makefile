@@ -1,4 +1,4 @@
-.PHONY: catalog validate paper-workflow-check check check-fast check-full quickstart audit hygiene clean external-links external-links-dry tools-links tools-links-dry evals eval-harness eval-smoke benchmark-lint benchmark benchmark-refresh test python-compat setup doctor security-scan
+.PHONY: catalog validate paper-workflow-check check check-fast check-full quickstart audit hygiene clean external-links external-links-dry tools-links tools-links-dry evals eval-harness eval-smoke benchmark-lint benchmark benchmark-refresh test python-compat setup doctor security-scan router-dist
 
 # One-command local bootstrap. Almost every gate in this repo is stdlib-only,
 # but `make validate` runs the Paper-WorkFlow demo gate, which really executes
@@ -159,6 +159,7 @@ benchmark-refresh:
 test:
 	python3 -m unittest discover -s tests -p "test_*.py"
 	python3 -m unittest discover -s skills/72-kaggle-research/kaggle-research/tests -p "test_*.py"
+	python3 -m unittest discover -s skills/75-brycewang-identification-strategy/identification-strategy/tests -p "test_*.py"
 
 # Compile all repo-owned Python tooling with the active interpreter. In CI this
 # runs on the Python 3.9/3.12 matrix and catches syntax drift in scripts that
@@ -169,11 +170,19 @@ python-compat:
 	# scripts; they belong on the compat matrix like everything else.
 	python3 -m py_compile demo-notebooks/*.py demo-notebooks/*/*.py
 	python3 -m py_compile skills/72-kaggle-research/kaggle-research/scripts/*.py skills/72-kaggle-research/kaggle-research/scripts/kaggle_runtime/*.py skills/72-kaggle-research/kaggle-research/tests/*.py
+	python3 -m py_compile skills/75-brycewang-identification-strategy/identification-strategy/scripts/*.py skills/75-brycewang-identification-strategy/identification-strategy/tests/*.py
 	# The de-AIGC scripts (provenance scrubber, audit / fidelity gate) are first-party, stdlib-only Python 3.9+.
 	python3 -m py_compile skills/48-de-AIGC-skills/scripts/*.py
 
 # Full local gate: everything a PR should pass.
 check: validate python-compat test eval-harness eval-smoke benchmark-lint benchmark
+
+# Router bundle for GitHub-link installers that register every SKILL.md they
+# find (WorkBuddy / CodeBuddy): only the root router + core-tier skills stay
+# registrable, the rest become SKILL.routed.md. Builds into dist/router/
+# (gitignored) and verifies the result; never touches the source tree.
+router-dist:
+	python3 scripts/build-router-dist.py
 
 # Re-run the vendored-collection pattern scan and refresh catalog/security-scan.json.
 # `make validate` only asserts the record is current; this is what updates it after

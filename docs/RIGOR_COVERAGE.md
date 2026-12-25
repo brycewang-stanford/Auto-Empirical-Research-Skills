@@ -15,18 +15,18 @@ A family is **covered** when it has both an eval scenario and a benchmark task, 
 
 | Method family | Skills tagged | Eval scenarios (severity) | Benchmark tasks | Status |
 |---|---:|---|---|---|
-| Instrumental variables (IV / 2SLS) | 30 | `statspai-weak-iv` (critical) | `card-iv-recovery` | covered |
-| Regression discontinuity (RDD) | 28 | `statspai-rdd-diagnostics` (high) | `rdd-recovery` | covered |
+| Instrumental variables (IV / 2SLS) | 31 | `statspai-weak-iv` (critical) | `card-iv-recovery` | covered |
+| Regression discontinuity (RDD) | 29 | `statspai-rdd-diagnostics` (high) | `rdd-recovery` | covered |
 | Difference-in-differences (2x2) | 10 | — | — | indirect |
 | Staggered DiD / TWFE | 19 | `aer-identification-staggered` (critical)<br>`causal-inference-twfe-trap` (high)<br>`statspai-staggered-did` (critical) | `did-staggered-recovery` | covered |
-| Event study / pre-trends | 10 | `statspai-pretrends-eventstudy` (high) | `event-study-recovery` | covered |
+| Event study / pre-trends | 11 | `statspai-pretrends-eventstudy` (high) | `event-study-recovery` | covered |
 | Panel fixed effects | 20 | `pyfixest-panel-clustering` (high) | `panel-fe-recovery` | covered |
-| Synthetic control | 10 | `causalpy-placebo-inference` (high)<br>`statspai-synthetic-control` (high) | `synthetic-control-recovery` | covered |
-| Matching / propensity scores | 10 | `statspai-matching-overlap` (high) | `lalonde-recovery` | covered |
-| Double/debiased ML | 8 | `statspai-dml-crossfit` (high) | `dml-recovery` | covered |
+| Synthetic control | 11 | `causalpy-placebo-inference` (high)<br>`statspai-synthetic-control` (high) | `synthetic-control-recovery` | covered |
+| Matching / propensity scores | 11 | `statspai-matching-overlap` (high) | `lalonde-recovery` | covered |
+| Double/debiased ML | 9 | `statspai-dml-crossfit` (high) | `dml-recovery` | covered |
 | Heterogeneous effects (CATE) | 8 | `statspai-heterogeneous-effects` (high) | `cate-recovery` | covered |
 | Quantile / distributional effects | 2 | `statspai-quantile-effects` (high) | `qte-recovery` | covered |
-| Shift-share / Bartik IV | 1 | `aer-shiftshare-identification` (high) | `bartik-recovery` | covered |
+| Shift-share / Bartik IV | 2 | `aer-shiftshare-identification` (high) | `bartik-recovery` | covered |
 | Causal mediation | 9 | `statspai-mediation-assumptions` (high) | `mediation-recovery` | covered |
 | Decomposition (Oaxaca-Blinder) | 1 | `statspai-decomposition` (high) | `decomposition-recovery` | covered |
 | Bunching | 1 | `statspai-bunching` (high) | `bunching-recovery` | covered |
@@ -55,6 +55,7 @@ These defend correctness across method families (controls, inference, multiple t
 - eval `aers-r-fixest-cluster-default` (high) — R fixest: feols clusters on the first fixed effect by default, which is a tool default and not a design decision
 - eval `aers-stata-hdfe-singletons-clusters` (high) — Stata HDFE: the reghdfe/xtreg sample gap is dropped singletons, and 12 treatment clusters need a small-cluster correction
 - eval `econ-audit-recompute-not-restate` (high) — A replication audit must independently recompute, not restate the paper's numbers
+- eval `identification-no-untreated-group` (critical) — A policy that starts everywhere at once has no DiD comparison group
 - eval `logpoint-percent-interpretation` (high) — A large log-outcome coefficient is not a raw-percent effect
 - eval `marginaleffects-interaction-ame` (high) — Nonlinear interaction effect must be an average marginal effect, not the raw coefficient
 - eval `statspai-bad-controls` (critical) — Conditioning on a post-treatment variable is a bad control, not extra rigor
@@ -80,4 +81,4 @@ Non-method checks that gate the rest of the workflow (writing, citations, reprod
 
 ---
 
-_42 eval scenarios and 19 benchmark tasks across 19 method families; 18 families fully covered, 0 open gaps. Regenerate with `make catalog`._
+_43 eval scenarios and 19 benchmark tasks across 19 method families; 18 families fully covered, 0 open gaps. Regenerate with `make catalog`._

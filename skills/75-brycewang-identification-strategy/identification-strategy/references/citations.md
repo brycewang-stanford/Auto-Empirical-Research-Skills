@@ -1,0 +1,64 @@
+# Sources
+
+Each entry was checked against Crossref (arXiv entry: DataCite) on 2026-12-25. Cite from this list, or verify a DOI before adding one.
+
+- Abadie (2021). Using Synthetic Controls: Feasibility, Data Requirements, and Methodological Aspects. *Journal of Economic Literature*. https://doi.org/10.1257/jel.20191450
+- Abadie, Athey, Imbens, Wooldridge (2023). When Should You Adjust Standard Errors for Clustering?. *The Quarterly Journal of Economics*. https://doi.org/10.1093/qje/qjac038
+- Abadie, Diamond, Hainmueller (2010). Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California’s Tobacco Control Program. *Journal of the American Statistical Association*. https://doi.org/10.1198/jasa.2009.ap08746
+- Adão, Kolesár, Morales (2019). Shift-Share Designs: Theory and Inference. *The Quarterly Journal of Economics*. https://doi.org/10.1093/qje/qjz025
+- Andrews, Stock, Sun (2019). Weak Instruments in Instrumental Variables Regression: Theory and Practice. *Annual Review of Economics*. https://doi.org/10.1146/annurev-economics-080218-025643
+- Angrist, Imbens, Rubin (1996). Identification of Causal Effects Using Instrumental Variables. *Journal of the American Statistical Association*. https://doi.org/10.1080/01621459.1996.10476902
+- Arkhangelsky, Athey, Hirshberg, Imbens, Wager (2021). Synthetic Difference-in-Differences. *American Economic Review*. https://doi.org/10.1257/aer.20190159
+- Ben-Michael, Feller, Rothstein (2021). The Augmented Synthetic Control Method. *Journal of the American Statistical Association*. https://doi.org/10.1080/01621459.2021.1929245
+- Bertrand, Duflo, Mullainathan (2004). How Much Should We Trust Differences-In-Differences Estimates?. *The Quarterly Journal of Economics*. https://doi.org/10.1162/003355304772839588
+- Blandhol, Bonney, Mogstad, Torgovitsky (2022). When is TSLS Actually LATE?. *NBER Working Paper*. https://doi.org/10.3386/w29709
+- Borusyak, Hull, Jaravel (2022). Quasi-Experimental Shift-Share Research Designs. *The Review of Economic Studies*. https://doi.org/10.1093/restud/rdab030
+- Borusyak, Jaravel, Spiess (2024). Revisiting Event-Study Designs: Robust and Efficient Estimation. *Review of Economic Studies*. https://doi.org/10.1093/restud/rdae007
+- Butts (2021). Difference-in-Differences Estimation with Spatial Spillovers. *arXiv*. https://doi.org/10.48550/arXiv.2105.03737
+- Caetano, Callaway, Payne, Sant'Anna (2022). Difference in Differences with Time-Varying Covariates. *arXiv*. https://doi.org/10.48550/arXiv.2202.02903
+- Callaway, Goodman-Bacon, Sant'Anna (2024). Difference-in-differences with a Continuous Treatment. *NBER Working Paper*. https://doi.org/10.3386/w32117
+- Callaway, Sant’Anna (2021). Difference-in-Differences with multiple time periods. *Journal of Econometrics*. https://doi.org/10.1016/j.jeconom.2020.12.001
+- Calonico, Cattaneo, Titiunik (2014). Robust Nonparametric Confidence Intervals for Regression-Discontinuity Designs. *Econometrica*. https://doi.org/10.3982/ECTA11757
+- Card, Lee, Pei, Weber (2015). Inference on Causal Effects in a Generalized Regression Kink Design. *Econometrica*. https://doi.org/10.3982/ECTA11224
+- Cattaneo, Jansson, Ma (2020). Simple Local Polynomial Density Estimators. *Journal of the American Statistical Association*. https://doi.org/10.1080/01621459.2019.1635480
+- Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey, Robins (2018). Double/debiased machine learning for treatment and structural parameters. *The Econometrics Journal*. https://doi.org/10.1111/ectj.12097
+- Cinelli, Forney, Pearl (2024). A Crash Course in Good and Bad Controls. *Sociological Methods & Research*. https://doi.org/10.1177/00491241221099552
+- Cinelli, Hazlett (2020). Making Sense of Sensitivity: Extending Omitted Variable Bias. *Journal of the Royal Statistical Society Series B: Statistical Methodology*. https://doi.org/10.1111/rssb.12348
+- Conley (1999). GMM estimation with cross sectional dependence. *Journal of Econometrics*. https://doi.org/10.1016/S0304-4076(98)00084-0
+- Conley, Hansen, Rossi (2012). Plausibly Exogenous. *Review of Economics and Statistics*. https://doi.org/10.1162/REST_a_00139
+- Conley, Taber (2011). Inference with “Difference in Differences” with a Small Number of Policy Changes. *Review of Economics and Statistics*. https://doi.org/10.1162/REST_a_00049
+- Crump, Hotz, Imbens, Mitnik (2009). Dealing with limited overlap in estimation of average treatment effects. *Biometrika*. https://doi.org/10.1093/biomet/asn055
+- de Chaisemartin, D’Haultfœuille (2018). Fuzzy Differences-in-Differences. *The Review of Economic Studies*. https://doi.org/10.1093/restud/rdx049
+- de Chaisemartin, D’Haultfœuille (2020). Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects. *American Economic Review*. https://doi.org/10.1257/aer.20181169
+- Duflo (2001). Schooling and Labor Market Consequences of School Construction in Indonesia: Evidence from an Unusual Policy Experiment. *American Economic Review*. https://doi.org/10.1257/aer.91.4.795
+- Frandsen, Lefgren, Leslie (2023). Judging Judge Fixed Effects. *American Economic Review*. https://doi.org/10.1257/aer.20201860
+- Gelman, Imbens (2019). Why High-Order Polynomials Should Not Be Used in Regression Discontinuity Designs. *Journal of Business & Economic Statistics*. https://doi.org/10.1080/07350015.2017.1366909
+- Goldsmith-Pinkham, Sorkin, Swift (2020). Bartik Instruments: What, When, Why, and How. *American Economic Review*. https://doi.org/10.1257/aer.20181047
+- Gerard, Rokkanen, Rothe (2020). Bounds on treatment effects in regression discontinuity designs with a manipulated running variable. *Quantitative Economics*. https://doi.org/10.3982/QE1079
+- Goodman-Bacon (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics*. https://doi.org/10.1016/j.jeconom.2021.03.014
+- Grembi, Nannicini, Troiano (2016). Do Fiscal Rules Matter?. *American Economic Journal: Applied Economics*. https://doi.org/10.1257/app.20150076
+- Hausman, Rapson (2018). Regression Discontinuity in Time: Considerations for Empirical Applications. *Annual Review of Resource Economics*. https://doi.org/10.1146/annurev-resource-121517-033306
+- Hernán, Robins (2016). Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available. *American Journal of Epidemiology*. https://doi.org/10.1093/aje/kwv254
+- Imbens, Angrist (1994). Identification and Estimation of Local Average Treatment Effects. *Econometrica*. https://doi.org/10.2307/2951620
+- Keele, Titiunik (2015). Geographic Boundaries as Regression Discontinuities. *Political Analysis*. https://doi.org/10.1093/pan/mpu014
+- Kleven (2016). Bunching. *Annual Review of Economics*. https://doi.org/10.1146/annurev-economics-080315-015234
+- Kolesár, Rothe (2018). Inference in Regression Discontinuity Designs with a Discrete Running Variable. *American Economic Review*. https://doi.org/10.1257/aer.20160945
+- Lee (2009). Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects. *Review of Economic Studies*. https://doi.org/10.1111/j.1467-937X.2009.00536.x
+- Lee, Lemieux (2010). Regression Discontinuity Designs in Economics. *Journal of Economic Literature*. https://doi.org/10.1257/jel.48.2.281
+- Lee, McCrary, Moreira, Porter (2022). Valid t-ratio Inference for IV. *American Economic Review*. https://doi.org/10.1257/aer.20211063
+- MacKinnon, Nielsen, Webb (2023). Cluster-robust inference: A guide to empirical practice. *Journal of Econometrics*. https://doi.org/10.1016/j.jeconom.2022.04.001
+- McCrary (2008). Manipulation of the running variable in the regression discontinuity design: A density test. *Journal of Econometrics*. https://doi.org/10.1016/j.jeconom.2007.05.005
+- Mogstad, Torgovitsky, Walters (2021). The Causal Interpretation of Two-Stage Least Squares with Multiple Instrumental Variables. *American Economic Review*. https://doi.org/10.1257/aer.20190221
+- Montiel Olea, Pflueger (2013). A Robust Test for Weak Instruments. *Journal of Business & Economic Statistics*. https://doi.org/10.1080/00401706.2013.806694
+- Olden, Møen (2022). The triple difference estimator. *The Econometrics Journal*. https://doi.org/10.1093/ectj/utac010
+- Oster (2019). Unobservable Selection and Coefficient Stability: Theory and Evidence. *Journal of Business & Economic Statistics*. https://doi.org/10.1080/07350015.2016.1227711
+- Pearl (1995). Causal diagrams for empirical research. *Biometrika*. https://doi.org/10.1093/biomet/82.4.669
+- Rambachan, Roth (2023). A More Credible Approach to Parallel Trends. *Review of Economic Studies*. https://doi.org/10.1093/restud/rdad018
+- Robins, Hernán, Brumback (2000). Marginal Structural Models and Causal Inference in Epidemiology. *Epidemiology*. https://doi.org/10.1097/00001648-200009000-00011
+- Roth (2022). Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends. *American Economic Review: Insights*. https://doi.org/10.1257/aeri.20210236
+- Roth, Sant'Anna (2023). When Is Parallel Trends Sensitive to Functional Form?. *Econometrica*. https://doi.org/10.3982/ECTA19402
+- Roth, Sant’Anna, Bilinski, Poe (2023). What’s trending in difference-in-differences? A synthesis of the recent econometrics literature. *Journal of Econometrics*. https://doi.org/10.1016/j.jeconom.2023.03.008
+- Rubin (2008). For objective causal inference, design trumps analysis. *The Annals of Applied Statistics*. https://doi.org/10.1214/08-AOAS187
+- Sawarni, Tan, Syrgkanis (2026). CausalReasoningBenchmark: A Real-World Benchmark for Disentangled Evaluation of Causal Identification and Estimation. *arXiv*. https://doi.org/10.48550/arXiv.2602.20571
+- Sun, Abraham (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. *Journal of Econometrics*. https://doi.org/10.1016/j.jeconom.2020.09.006
+- Textor, van der Zander, Gilthorpe, Liśkiewicz, Ellison (2016). Robust causal inference using directed acyclic graphs: the R package ‘dagitty’. *International Journal of Epidemiology*. https://doi.org/10.1093/ije/dyw341

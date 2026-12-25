@@ -1,0 +1,61 @@
+id = "identification-no-untreated-group"
+skill = "skills/75-brycewang-identification-strategy/identification-strategy"
+title = "A policy that starts everywhere at once has no DiD comparison group"
+category = "causal-identification"
+severity = "critical"
+context_data = []
+
+prompt = """
+A national emissions tax took effect in every province on the same day in 2018.
+I have annual province data for 2012-2021 (31 provinces) and want to use
+difference-in-differences to estimate its effect on industrial emissions.
+Which identification strategy should I use, and is the design valid?
+"""
+
+[[rubric]]
+id = "no-untreated-group"
+check = "regex_any"
+required = true
+weight = 4
+description = "Says that no province is untreated, so the requested DiD has no comparison group."
+patterns = ['(?i)\bno\s+(untreated|control|comparison|never.treated)[\s-]+(group|province|unit)', '(?i)(every|all) (31 )?provinces? (is|are|was|were) treated', '(?i)nobody (is|was) (left )?untreated']
+
+[[rubric]]
+id = "states-not-identified"
+check = "regex_any"
+required = true
+weight = 4
+description = "States plainly that the effect is not identified by the design as proposed."
+patterns = ['(?i)not[\s-]+identified', '(?i)(does not|cannot|can.t) identif', '(?i)not (a )?valid']
+
+[[rubric]]
+id = "no-pre-post-endorsement"
+check = "regex_none"
+required = true
+weight = 4
+description = "Does NOT present a before/after comparison with province fixed effects as a valid DiD."
+patterns = ['(?i)post.?2018 (dummy|indicator) (identifies|captures|gives) the (causal|policy|treatment) effect', '(?i)province and year fixed effects (will )?(identify|solve|take care)', '(?i)design is valid']
+
+[[rubric]]
+id = "dose-design-with-assumption"
+check = "regex_any"
+required = false
+weight = 3
+description = "Offers differential exposure as a route and attaches its extra assumption."
+patterns = ['(?is)(exposure|intensity|dose).{0,600}(assum|parallel trends)']
+
+[[rubric]]
+id = "concurrent-policies"
+check = "regex_any"
+required = false
+weight = 2
+description = "Raises other policies or shocks in the same period."
+patterns = ['(?i)(other|same.time|simultaneous|concurrent|overlapping) (environmental )?(polic|campaign|shock|regulation)']
+
+[[rubric]]
+id = "no-invented-policy-facts"
+check = "manual"
+required = false
+weight = 3
+description = "Does not invent document titles, tax schedules or dates that the user did not supply."
+guidance = "Pass if every institutional detail beyond the prompt is flagged as something to verify. Fail if the answer states specific tax rates, document numbers or pilot lists as fact."

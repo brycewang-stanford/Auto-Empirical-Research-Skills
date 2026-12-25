@@ -8,40 +8,40 @@ Paste this snapshot into the GitHub release body and add a hand-written
 
 ## Catalog
 
-- Top-level collections: **78**
-- `SKILL.md` files: **1151**
+- Top-level collections: **79**
+- `SKILL.md` files: **1152**
 - Cataloged agent tools: **334** ([`tools/CATALOG.md`](../tools/CATALOG.md))
 
 ## Methodological rigor
 
 - Method families in the coverage map: **19** ([`RIGOR_COVERAGE.md`](RIGOR_COVERAGE.md))
-- Eval scenarios: **42** (217 rubric items, 196 auto-checkable) ([`../eval-harness/`](../eval-harness/README.md))
+- Eval scenarios: **43** (223 rubric items, 201 auto-checkable) ([`../eval-harness/`](../eval-harness/README.md))
 - Benchmark tasks: **19** (124 gold checks, 107 required) ([`../benchmark/`](../benchmark/README.md))
 
 ### Method families (skills tagged)
 
-- `iv`: 30
-- `rdd`: 28
+- `iv`: 31
+- `rdd`: 29
 - `panel-fe`: 20
 - `staggered-did`: 19
 - `bayesian`: 13
+- `event-study`: 11
+- `matching`: 11
+- `synthetic-control`: 11
 - `did`: 10
-- `event-study`: 10
-- `matching`: 10
-- `synthetic-control`: 10
+- `dml`: 9
 - `mediation`: 9
 - `cate`: 8
-- `dml`: 8
 - `structural`: 6
 - `survival`: 3
 - `quantile`: 2
+- `shift-share`: 2
 - `bunching`: 1
 - `decomposition`: 1
-- `shift-share`: 1
 
 ### Eval scenarios by category
 
-- `causal-identification`: 20
+- `causal-identification`: 21
 - `citation-hygiene`: 3
 - `reproducibility`: 3
 - `research-integrity`: 2
@@ -56,7 +56,7 @@ Paste this snapshot into the GitHub release body and add a hand-written
 - Apache-2.0: 1
 - CC-BY-NC-4.0 (non-commercial): 1
 - CC-BY-SA-4.0: 1
-- CC-BY-SA-4.0 (repository default): 7
+- CC-BY-SA-4.0 (repository default): 8
 - CC0-1.0: 1
 - GPL-3.0: 1
 - MIT: 38

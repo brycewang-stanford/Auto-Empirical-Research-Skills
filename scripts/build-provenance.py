@@ -178,6 +178,13 @@ OVERRIDES: dict[str, dict[str, object]] = {
         "sync": "manual",
         "source_confidence": "high",
     },
+    "75-brycewang-identification-strategy": {
+        "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills",
+        "license": "CC-BY-SA-4.0 (repository default)",
+        "origin": "first-party AERS skill",
+        "sync": "manual",
+        "source_confidence": "high",
+    },
     "12-pedrohcgs-claude-code-my-workflow": {
         "source_url": "https://github.com/pedrohcgs/claude-code-my-workflow",
         "source_confidence": "high",

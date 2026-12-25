@@ -2,17 +2,17 @@
   "generated_by": "scripts/build-catalog-enrich.py",
   "schema_version": 1,
   "summary": {
-    "skills": 1151,
+    "skills": 1152,
     "mean_quality_score": 99.4,
-    "with_frontmatter_description": 1151,
+    "with_frontmatter_description": 1152,
     "body_derived_description": 0,
     "no_description": 0,
-    "tagged": 583,
-    "with_eval_coverage": 22,
-    "with_eval_coverage_pct": 1.9,
-    "total_eval_scenarios": 42,
+    "tagged": 584,
+    "with_eval_coverage": 23,
+    "with_eval_coverage_pct": 2.0,
+    "total_eval_scenarios": 43,
     "tiers": {
-      "core": 23,
+      "core": 24,
       "extended": 919,
       "duplicate": 85,
       "out-of-domain": 124
@@ -27,27 +27,27 @@
       "r": 22
     },
     "method": {
-      "iv": 30,
-      "rdd": 28,
+      "iv": 31,
+      "rdd": 29,
       "panel-fe": 20,
       "staggered-did": 19,
       "bayesian": 13,
+      "event-study": 11,
+      "matching": 11,
+      "synthetic-control": 11,
       "did": 10,
-      "event-study": 10,
-      "matching": 10,
-      "synthetic-control": 10,
+      "dml": 9,
       "mediation": 9,
       "cate": 8,
-      "dml": 8,
       "structural": 6,
       "survival": 3,
       "quantile": 2,
+      "shift-share": 2,
       "bunching": 1,
-      "decomposition": 1,
-      "shift-share": 1
+      "decomposition": 1
     },
     "stage": {
-      "analysis": 144,
+      "analysis": 145,
       "writing": 89,
       "submission": 86,
       "literature": 66,
@@ -66,7 +66,7 @@
       "scientific-writing": 74,
       "reproducibility": 64,
       "proofreading": 35,
-      "causal-inference": 31
+      "causal-inference": 32
     }
   },
   "skills": [
@@ -25081,6 +25081,42 @@
       "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills",
       "sync": "manual",
       "eval_coverage": [],
+      "tier": "core"
+    },
+    {
+      "name": "identification-strategy",
+      "path": "skills/75-brycewang-identification-strategy/identification-strategy/SKILL.md",
+      "collection": "75-brycewang-identification-strategy",
+      "line_count": 253,
+      "description_effective": "Choose or vet the causal identification strategy of an empirical study, before estimation. Starts from how treatment was assigned and which units can be compared, screens 15 research designs (experiment, encouragement, RDD, geographic RD, diff-in-disc, kink, DiD / event study, triple difference, dose DiD, synthetic control, shift-share, IV, matching / DML, RD in time, interrupted time series), audits a planned design against the data file, checks controls against a causal graph, and returns a design card (estimand, counterfactual, assumption, variables, diagnostics, next skill) or says the effect is not identified. Use when the user asks which method fits their data, whether a planned regression or comparison group is credible (\"can I go ahead?\"), which controls to include (DAG, bad controls), how to date a policy or its pilot batches, or how to write the identification section of a proposal. Chinese triggers - 识别策略, 因果识别, 反事实, 对照组, 内生性, 准自然实验, 政策评估, 试点批次, 开题报告, 该用什么方法, 设计能不能用.",
+      "description_source": "frontmatter",
+      "has_references": true,
+      "tags": {
+        "method": [
+          "dml",
+          "event-study",
+          "iv",
+          "matching",
+          "rdd",
+          "shift-share",
+          "synthetic-control"
+        ],
+        "stage": [
+          "analysis"
+        ],
+        "topic": [
+          "causal-inference"
+        ]
+      },
+      "quality_score": 100,
+      "quality_flags": [],
+      "license": "CC-BY-SA-4.0 (repository default)",
+      "commercial_use": "share-alike",
+      "source_url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills",
+      "sync": "manual",
+      "eval_coverage": [
+        "identification-no-untreated-group"
+      ],
       "tier": "core"
     }
   ]
