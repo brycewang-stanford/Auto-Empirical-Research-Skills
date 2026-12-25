@@ -34,6 +34,7 @@ Each entry was checked against Crossref (arXiv entry: DataCite) on 2026-12-25. C
 - Frandsen, Lefgren, Leslie (2023). Judging Judge Fixed Effects. *American Economic Review*. https://doi.org/10.1257/aer.20201860
 - Gelman, Imbens (2019). Why High-Order Polynomials Should Not Be Used in Regression Discontinuity Designs. *Journal of Business & Economic Statistics*. https://doi.org/10.1080/07350015.2017.1366909
 - Goldsmith-Pinkham, Sorkin, Swift (2020). Bartik Instruments: What, When, Why, and How. *American Economic Review*. https://doi.org/10.1257/aer.20181047
+- Gerard, Rokkanen, Rothe (2020). Bounds on treatment effects in regression discontinuity designs with a manipulated running variable. *Quantitative Economics*. https://doi.org/10.3982/QE1079
 - Goodman-Bacon (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics*. https://doi.org/10.1016/j.jeconom.2021.03.014
 - Grembi, Nannicini, Troiano (2016). Do Fiscal Rules Matter?. *American Economic Journal: Applied Economics*. https://doi.org/10.1257/app.20150076
 - Hausman, Rapson (2018). Regression Discontinuity in Time: Considerations for Empirical Applications. *Annual Review of Resource Economics*. https://doi.org/10.1146/annurev-resource-121517-033306
@@ -42,6 +43,7 @@ Each entry was checked against Crossref (arXiv entry: DataCite) on 2026-12-25. C
 - Keele, Titiunik (2015). Geographic Boundaries as Regression Discontinuities. *Political Analysis*. https://doi.org/10.1093/pan/mpu014
 - Kleven (2016). Bunching. *Annual Review of Economics*. https://doi.org/10.1146/annurev-economics-080315-015234
 - Kolesár, Rothe (2018). Inference in Regression Discontinuity Designs with a Discrete Running Variable. *American Economic Review*. https://doi.org/10.1257/aer.20160945
+- Lee (2009). Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects. *Review of Economic Studies*. https://doi.org/10.1111/j.1467-937X.2009.00536.x
 - Lee, Lemieux (2010). Regression Discontinuity Designs in Economics. *Journal of Economic Literature*. https://doi.org/10.1257/jel.48.2.281
 - Lee, McCrary, Moreira, Porter (2022). Valid t-ratio Inference for IV. *American Economic Review*. https://doi.org/10.1257/aer.20211063
 - MacKinnon, Nielsen, Webb (2023). Cluster-robust inference: A guide to empirical practice. *Journal of Econometrics*. https://doi.org/10.1016/j.jeconom.2022.04.001

@@ -17,11 +17,18 @@ This is the project's narrative changelog. `README.md` keeps only a short
   units, treated clusters, jumps and heaping at a cutoff) without reading
   outcome values. `check_variables.py` checks the columns: it applies the
   back-door and instrument criteria to a graph the user writes down, names the
-  open path or bad control, and lists columns nobody decided on. All three are
-  stdlib-only. The result is a design card,
+  open path or bad control, and lists columns nobody decided on. `audit.py`
+  is the first command for any data file: it takes the design as the user
+  states it (DiD, triple difference, synthetic control, RD, IV, observables,
+  experiment, time series) and looks in every column for what contradicts it.
+  It does not use outcomes of treated observations, with one exception for
+  instruments (groups where the instrument does not move treatment).
+  `repairs.md` pairs each finding with what can rescue the study and the
+  popular fix that does not. All four scripts are stdlib-only. The result is
+  a design card,
   validated by script, that names the next skill. References cover each design
   family, threats and what their checks miss, policy dating and pilot batches,
-  Chinese proposal wording, and 58 sources checked against Crossref / DataCite.
+  Chinese proposal wording, and 60 sources checked against Crossref / DataCite.
 - Trialled on three trap requests (a cutoff design with no losers' scores, a
   "clean 2x2" that is staggered with six usable treated cities, a nationwide
   policy with no comparison group) against the same model without the skill.
@@ -37,13 +44,18 @@ This is the project's narrative changelog. `README.md` keeps only a short
   slightly better on the traps (31-32 of 32 against 29-30), but the whole
   specification gain is not significant (41 against 34) and column choice was
   worse (42 against 49 when the estimand label is ignored).
+- Four blind exams on vetting a plan against a data file (64 new cases, two
+  graders). The skill passed 56-57 of 64 and `everyday-causal-skills` 61, so
+  it did not beat that peer. Against no skill (48 cases) passes were level,
+  with fewer wrong statements (33-34 against 42-50). The shipped version has
+  later fixes that no unseen case has tested.
 - Boundary with `aer-identification` written down: this skill asks whether any
   design identifies the effect, that one whether a chosen design meets a
   top-journal referee. In `Paper-WorkFlow` the design card is taken at Stage
   2.5; the gate that enforces it ships with that repository, separately.
 - Router: a design-not-settled branch in the root `SKILL.md`, a method-table
   row, `core` tier, Chinese aliases in `scripts/find-skill.py` (识别策略 /
-  反事实 / 对照组 / 内生性 / 试点 …), and six routing cases (63 cases, tiered
+  反事实 / 对照组 / 内生性 / 试点 …), and eight routing cases (65 cases, tiered
   hit@3 100%). New `critical` eval scenario
   `identification-no-untreated-group` with a pass/fail fixture pair.
 

@@ -547,8 +547,8 @@
       "findings_untriaged": 0
     },
     "75-brycewang-identification-strategy": {
-      "files_scanned": 21,
-      "files_seen": 21,
+      "files_scanned": 23,
+      "files_seen": 23,
       "findings_total": 0,
       "findings_triaged_benign": 0,
       "findings_untriaged": 0

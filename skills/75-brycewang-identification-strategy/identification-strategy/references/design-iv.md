@@ -18,7 +18,7 @@
 | Situation | Use |
 |---|---|
 | Randomized offer, voluntary take-up | Report the ITT first; then IV |
-| Cases assigned to judges, examiners, caseworkers | Leave-out leniency. Show assignment is random within court-time cells; test exclusion and monotonicity jointly (Frandsen, Lefgren, Leslie 2023) |
+| Cases assigned to judges, examiners, caseworkers | Leave-out leniency. Show assignment is random within court-time cells; test exclusion and monotonicity jointly (Frandsen, Lefgren, Leslie 2023). A leave-one-out rate does not contain the person's own decision: that it is slightly lower for the treated within one judge is arithmetic, and works against the first stage. It is not a flaw. Look instead at whether judges rank the same way for each kind of case |
 | Covariates needed for independence | 2SLS with linear covariates need not be a proper average of complier effects; control flexibly (Blandhol, Bonney, Mogstad, Torgovitsky 2022) |
 | Several instruments | Monotonicity becomes much stronger (Mogstad, Torgovitsky, Walters 2021). Prefer one instrument, or show each alone |
 | Shocks times shares | Shift-share, below |

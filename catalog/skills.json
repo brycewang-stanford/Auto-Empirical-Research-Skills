@@ -1334,7 +1334,7 @@
       "license": "CC-BY-SA-4.0 (repository default)",
       "path": "skills/75-brycewang-identification-strategy",
       "primary_skill": {
-        "description": "Choose the causal identification strategy for an empirical study, before any estimation. Starts from how treatment was assigned and which units can be compared, screens 15 research designs (experiment, encouragement, RDD, geographic RD, diff-in-disc, kink, DiD / event study, triple difference, exposure (dose) DiD, synthetic control, shift-share, IV, matching / DML, RD in time, interrupted time series), checks the claimed design against the data and the controls against a causal graph, and returns a design card with the estimand, counterfactual, identifying assumption, variables, diagnostics and next skill, or says the effect is not identified. Use when the user asks which method or design fits their data, whether a comparison or control group is credible, what the counterfactual is, which variables to control for (DAG, bad controls), how to date a policy or its pilot batches, or how to write the identification section of a proposal. Chinese triggers - 识别策略, 因果识别, 反事实, 对照组, 处理组, 内生性, 准自然实验, 政策评估, 试点批次, 开题报告, 该用什么方法.",
+        "description": "Choose or vet the causal identification strategy of an empirical study, before estimation. Starts from how treatment was assigned and which units can be compared, screens 15 research designs (experiment, encouragement, RDD, geographic RD, diff-in-disc, kink, DiD / event study, triple difference, dose DiD, synthetic control, shift-share, IV, matching / DML, RD in time, interrupted time series), audits a planned design against the data file, checks controls against a causal graph, and returns a design card (estimand, counterfactual, assumption, variables, diagnostics, next skill) or says the effect is not identified. Use when the user asks which method fits their data, whether a planned regression or comparison group is credible (\"can I go ahead?\"), which controls to include (DAG, bad controls), how to date a policy or its pilot batches, or how to write the identification section of a proposal. Chinese triggers - 识别策略, 因果识别, 反事实, 对照组, 内生性, 准自然实验, 政策评估, 试点批次, 开题报告, 该用什么方法, 设计能不能用.",
         "name": "identification-strategy",
         "path": "skills/75-brycewang-identification-strategy/identification-strategy/SKILL.md"
       },
@@ -20087,7 +20087,7 @@
     },
     {
       "collection": "75-brycewang-identification-strategy",
-      "description": "Choose the causal identification strategy for an empirical study, before any estimation. Starts from how treatment was assigned and which units can be compared, screens 15 research designs (experiment, encouragement, RDD, geographic RD, diff-in-disc, kink, DiD / event study, triple difference, exposure (dose) DiD, synthetic control, shift-share, IV, matching / DML, RD in time, interrupted time series), checks the claimed design against the data and the controls against a causal graph, and returns a design card with the estimand, counterfactual, identifying assumption, variables, diagnostics and next skill, or says the effect is not identified. Use when the user asks which method or design fits their data, whether a comparison or control group is credible, what the counterfactual is, which variables to control for (DAG, bad controls), how to date a policy or its pilot batches, or how to write the identification section of a proposal. Chinese triggers - 识别策略, 因果识别, 反事实, 对照组, 处理组, 内生性, 准自然实验, 政策评估, 试点批次, 开题报告, 该用什么方法.",
+      "description": "Choose or vet the causal identification strategy of an empirical study, before estimation. Starts from how treatment was assigned and which units can be compared, screens 15 research designs (experiment, encouragement, RDD, geographic RD, diff-in-disc, kink, DiD / event study, triple difference, dose DiD, synthetic control, shift-share, IV, matching / DML, RD in time, interrupted time series), audits a planned design against the data file, checks controls against a causal graph, and returns a design card (estimand, counterfactual, assumption, variables, diagnostics, next skill) or says the effect is not identified. Use when the user asks which method fits their data, whether a planned regression or comparison group is credible (\"can I go ahead?\"), which controls to include (DAG, bad controls), how to date a policy or its pilot batches, or how to write the identification section of a proposal. Chinese triggers - 识别策略, 因果识别, 反事实, 对照组, 内生性, 准自然实验, 政策评估, 试点批次, 开题报告, 该用什么方法, 设计能不能用.",
       "frontmatter_fields": [
         "description",
         "name"
@@ -20095,7 +20095,7 @@
       "has_description": true,
       "has_frontmatter": true,
       "has_name": true,
-      "line_count": 193,
+      "line_count": 253,
       "name": "identification-strategy",
       "path": "skills/75-brycewang-identification-strategy/identification-strategy/SKILL.md",
       "qualified_name": "75-brycewang-identification-strategy::identification-strategy"

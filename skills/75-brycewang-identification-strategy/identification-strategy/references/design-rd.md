@@ -47,6 +47,9 @@ No global high-order polynomials (Gelman and Imbens 2019). Fix these before look
 
 **What the checks miss.** Sorting in both directions can leave the density smooth. Balance on measured covariates says nothing about unmeasured ones.
 
+The effect is for units **at** the cutoff. The bandwidth says which observations were used, not whom the effect is for: never write "firms scoring 52 to 68 gained".
+Reviewer panels, offices and score months do not assign treatment, so they are not clusters by default; use them to look for sorting inside one of them.
+
 **Do not** extrapolate to units far from the cutoff, or widen the bandwidth to reach significance.
 
 ## Borders

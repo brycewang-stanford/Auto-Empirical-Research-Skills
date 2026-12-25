@@ -2,6 +2,7 @@
 
 What has been tested, on 2026-12-25, and what came out. Short version: the skill helps a small model say whether a design works and whose effect it recovers.
 It does **not** help it choose columns for a design that is already settled, and in these tests made that part slightly worse.
+Asked to vet a planned design against a data file, it did **not** beat the strongest comparable skill, `everyday-causal-skills`, in any of four blind exams (section 3).
 
 ## 1. Published studies (external benchmark)
 
@@ -48,12 +49,48 @@ misstated. The reference files now address those three; the requests were not re
 
 An earlier trial with a stronger model on three such requests scored 15 of 15 with the skill and 14 of 15 without, graded unblinded.
 
-## 3. Scripts
+## 3. Vetting a plan against a data file (four blind exams)
+
+Each exam has 16 requests, Chinese and English: a message from a researcher, a plan, and a simulated `data.csv`. In 12 the plan has a hidden flaw that shows only in the data; 4 are sound and should be accepted.
+The cases were written by a separate model instance that had not seen the skill. The skill was frozen and the scoring rules were written before any reply. Answers came from `claude-haiku-5-5`, one run per arm, with the same prompt.
+Two graders (Opus- and Sonnet-class) saw shuffled replies without labels. After each exam the errors were used to improve the skill, so each exam tested a different version on new cases.
+
+`everyday-causal-skills` is a public skill set of the same kind. In exams 3 and 4 its prompt also said where its reference files are. Numbers are grader 1 / grader 2.
+
+| | Exam 1 | Exam 2 | Exam 3 | Exam 4 | Sum |
+|---|---|---|---|---|---|
+| **Passed** (of 16) | | | | | of 64 |
+| This skill | 14 / 15 | 15 / 15 | 13 / 13 | 14 / 14 | 56 / 57 |
+| `everyday-causal-skills` | 16 / 16 | 16 / 16 | 14 / 14 | 15 / 15 | **61 / 61** |
+| No skill | 15 / 15 | 15 / 15 | 12 / 12 | not run | 42 / 42 of 48 |
+| **Wrong statements** (fewer is better) | | | | | |
+| This skill | 7 / 10 | 16 / 14 | 11 / 9 | 13 / 16 | 47 / 49 |
+| `everyday-causal-skills` | 9 / 6 | 9 / 9 | 14 / 11 | 9 / 8 | **41 / 34** |
+| No skill | 11 / 17 | 14 / 15 | 17 / 18 | not run | 42 / 50 in three |
+| **Repair** (of 32) | | | | | |
+| This skill | 25 / 24 | 30 / 28 | 24 / 24 | 26 / 26 | 105 / 102 |
+| `everyday-causal-skills` | 29 / 27 | 30 / 29 | 23 / 23 | 26 / 27 | **108 / 106** |
+| No skill | 25 / 25 | 27 / 26 | 19 / 18 | not run | 71 / 69 in three |
+
+How to read this:
+
+- The other skill passed one or two cases more in every exam. With 16 cases and one run each, no single exam separates the two, but the direction never changed.
+- Against no skill, in the three exams with that arm, this skill passed about as many cases (42 / 43 against 42 / 42), with fewer wrong statements (34 / 33 against 42 / 50) and better repairs (79 / 76 against 71 / 69).
+- In exam 4 this skill rejected one sound plan (it treated provinces on different paths from each other as a flaw) and, like the other skill, missed sorting at one of seven offices.
+- In exam 3 one batch of answers never ran `audit.py`. The instruction now stands at the top of `SKILL.md`; in exam 4 all 16 did.
+
+**After exam 4** the audit and the guidance were changed again, for the errors listed above and others. The version shipped here therefore differs from every version tested. On the 64 cases, all read by now, those changes are repairs and not evidence of benefit.
+
+## 4. Scripts
 
 The unit tests compare the back-door logic with an independent path-enumeration check on 250 random graphs and the smallest control sets with brute force on 150. They show the scripts compute what they claim, not that a user's graph is right.
-In every run above the small model read the references and never ran the scripts, so their effect on answers is untested.
+In sections 1 and 2 the small model read the references and never ran the scripts. In section 3 it ran `audit.py`; the other scripts' effect on answers is untested.
+
+`audit.py` on simulated data without a flaw raised a serious finding in 24 of 540 files (4%; nine designs, 60 files each). Its within-group check at a cutoff did so once in 120 clean files with groups; in 20 files with sorting in one group, at least one serious finding appeared in 15.
+Unit tests plant most of the flaws it looks for and check that the sound twin stays silent. On public data it gives the numbers in the literature: Card's college-proximity first stage (F = 17.6), and California's tobacco-control donors (Utah, Nevada, Montana, Connecticut).
+A silent audit means that these checks found nothing, not that the design is sound: in exam 3 the script alone, with the roles filled in as planned, showed 5 of the 12 flaws and raised one false alarm.
 
 ## Limits
 
 Written and evaluated by the same author; one run per arm, so run-to-run variation is unmeasured; published papers may be in the model's training data (the same for every arm); gold controls follow the original authors' choices, which are
-sometimes one defensible option among several; the task supplies a study that worked, so it cannot test the "not identified" answer. No comparison was run with experienced researchers or on real proposals.
+sometimes one defensible option among several; the task supplies a study that worked, so it cannot test the "not identified" answer. The exam cases are simulated and written by one model, and authors, answerers and graders are models of the same family. No comparison was run with experienced researchers or on real proposals.

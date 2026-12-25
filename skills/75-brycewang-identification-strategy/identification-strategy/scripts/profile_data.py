@@ -28,6 +28,7 @@ import argparse
 import csv
 import json
 import math
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -71,10 +72,31 @@ def read_rows(path: str, columns: list[str]) -> list[dict[str, str]]:
     return rows
 
 
-def time_order(values: set[str]) -> dict[str, int]:
-    """Rank periods: numerically when all are numbers, otherwise as text (ISO dates sort correctly)."""
+MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+
+
+def period_key(value: str) -> tuple[float, ...]:
+    """Sortable key for the ways people write periods: 2011, 2011-03, 2011Q3, Q32011, 2011m3, Mar 2011, 3/2011, 2011年3月."""
+    v = value.strip().lower()
     try:
-        keyed = sorted(values, key=lambda v: float(v))
+        return (float(v),)
+    except ValueError:
+        pass
+    if m := re.fullmatch(r"(\d{4})\D{0,3}(\d{1,2})(?:\D{1,2}(\d{1,2}))?(?:\D.*)?", v):  # year first
+        return tuple(float(g) for g in m.groups() if g)
+    if m := re.fullmatch(r"(?:q|m)?(\d)\D{0,3}(\d{4})|(\d{1,2})\D{1,3}(\d{4})", v):  # quarter or month first
+        a, y = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+        return float(y), float(a)
+    if (m := re.search(r"[a-z]{3}", v)) and m.group() in MONTHS and (y := re.search(r"\d{4}", v)):
+        d = re.search(r"(?<!\d)\d{1,2}(?!\d)", v)
+        return (float(y.group()), float(MONTHS[m.group()]), *([float(d.group())] if d else []))
+    raise ValueError(value)
+
+
+def time_order(values: set[str]) -> dict[str, int]:
+    """Rank periods by date; text that is not a recognised period sorts alphabetically."""
+    try:
+        keyed = sorted(values, key=period_key)
     except ValueError:
         keyed = sorted(values)
     return {v: i for i, v in enumerate(keyed)}
