@@ -118,7 +118,7 @@
 | <a id="skill-72"></a>⭐ **72** | **[Kaggle Research](../skills/72-kaggle-research/)** 🧪 | 官方 Kaggle CLI 的安全封装：资源检索、限界公开数据下载、SHA-256 清单、凭据脱敏审计与显式远程写入授权 | 🛠️ | 1 | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | <a id="skill-73"></a>⭐ **73** | **[p-hacking-skills](../skills/73-brycewang-p-hacking-skills/)** 🔬 | 实证结果体检室：11 个 agent 技能驱动一台仪表化规格搜索引擎（OLS / DID / 交错 DID / 事件研究 / RDD / IV；Stata · R · Python · StatsPAI 四种 runner）。映射研究者自由度（岔路花园）、跑完整个规格宇宙并给出扣除搜索后的诚实 p 值、用 p 曲线检测已发表结果、审计稳健性表格的叙事洗白、用预注册设定卡免疫；内置真实效应精确为零的数据集。**仅用于教学、方法论研究与结果审计**，每次搜索都留下可 `phack verify` 核验的账本 | 📑 | 11 | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
 | <a id="skill-74"></a>⭐ **74** | **[spss-amos-sem](../skills/74-brycewang-spss-amos-sem/)** 📋 | 问卷数据结构方程全流程（SPSS + AMOS）：一张设定卡驱动 R/lavaan 引擎（按 AMOS 默认设置：ML、首载荷固定为 1、χ² = (N−1)F、偏差校正 bootstrap），完成数据清洗（反向计分、规律作答、缺失）、人口统计、Harman 共同方法偏差、Cronbach α / CITC、EFA、CFA 收敛效度（CR / AVE）、区分效度（Fornell-Larcker / HTMT）、模型拟合、路径与假设检验、具体间接效应、多群组测量不变性与 PROCESS 模型 1/4/6/7/8/14；同时生成可直接运行的 SPSS 语法、AMOS 画图清单（附预期数值）与 VB.NET 程序、自定义估计量、中文三线表 Word、结果章节初稿、路径图和逐步核对理由的模型修正记录 | 📑 | 1 | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| <a id="skill-75"></a>⭐ **75** | **[identification-strategy](../skills/75-brycewang-identification-strategy/)** 🧭 | 估计之前先选定因果识别策略：从处理的分配方式出发筛选 15 种研究设计（随机实验、随机鼓励、断点、地理断点、双重差分断点、拐点、DID / 事件研究、三重差分、强度 DID、合成控制、份额移动、IV、匹配 / DML、时间断点、中断时间序列），用脚本核对用户声称的设计与数据是否一致（不读取结果变量的取值），返回机器可读的设计卡：估计对象、反事实、识别假设、检验与失败预案、下一步 skill；没有设计成立时明确回答「不可识别」。另附政策文件与试点批次核查、坏控制判断、开题报告写法 | 🎯 | 1 | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| <a id="skill-75"></a>⭐ **75** | **[identification-strategy](../skills/75-brycewang-identification-strategy/)** 🧭 | 估计之前先选定因果识别策略：从处理的分配方式出发筛选 15 种研究设计（随机实验、随机鼓励、断点、地理断点、双重差分断点、拐点、DID / 事件研究、三重差分、强度 DID、合成控制、份额移动、IV、匹配 / DML、时间断点、中断时间序列），用 `audit.py` 逐列检查数据是否与计划的设计相矛盾（不使用受处理观测的结果值；工具变量设计有一处例外），并给出每个问题的补救办法，返回机器可读的设计卡：估计对象、反事实、识别假设、检验与失败预案、下一步 skill；没有设计成立时明确回答「不可识别」。另附政策文件与试点批次核查、坏控制判断、开题报告写法 | 🎯 | 1 | [⭐ 本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 
 > ⭐ **我们亲手打造的主干：** [StatsPAI](../skills/00-Full-empirical-analysis-skill_StatsPAI/)（因果引擎）· 显式的 [Python](../skills/00.1-Full-empirical-analysis-skill_Python/) / [Stata](../skills/00.2-Full-empirical-analysis-skill_Stata/) / [R](../skills/00.3-Full-empirical-analysis-skill_R/) 全流程移植 · [AER-skills](../skills/50-brycewang-aer-skills/)（Top-5 投稿套件）· [de-AIGC-skills](../skills/48-de-AIGC-skills/) · [Paper-WorkFlow](../skills/69-Paper-WorkFlow/)（元编排器）。它们是 AERS 的主干 —— 完整对比见 [旗舰流水线 skills ↓](#旗舰流水线-skills)。更想按用途浏览？见 [同样的 79 个，按用途分组 ↓](#79-个合集--按用途分组)。
 
@@ -203,7 +203,7 @@ AERS 同时是两样东西：(1) 一小撮**自研旗舰 skill**，能跑通完�
 | [`63` · scientific-agent-skills](../skills/63-tondevrel-scientific-agent-skills/) | DoWhy 识别–估计–反驳框架 | 2 |
 | [`64` · mcp-stata](../skills/64-tmonk-mcp-stata/) | 20 个 Stata 因果推断与复现 skill | 20 |
 | ⭐ **[`74` · spss-amos-sem](../skills/74-brycewang-spss-amos-sem/)** 📋 | 问卷结构方程（SPSS + AMOS）：信效度、CFA、中介、PROCESS | 1 |
-| ⭐ **[`75` · identification-strategy](../skills/75-brycewang-identification-strategy/)** 🧭 | 识别策略选择：分配机制、反事实、识别假设、数据核对、设计卡 | 1 |
+| ⭐ **[`75` · identification-strategy](../skills/75-brycewang-identification-strategy/)** 🧭 | 识别策略选择：分配机制、反事实、识别假设、数据审计与补救、设计卡 | 1 |
 
 **📚 文献、阅读与研究设计** —— *从问题到证据基础*
 

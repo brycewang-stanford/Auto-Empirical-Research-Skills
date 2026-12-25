@@ -151,7 +151,7 @@
 | ⭐ **72** | **[Kaggle Research](skills/72-kaggle-research/)** 🧪 | 透過官方 CLI 安全、可稽核地檢索 Kaggle 並限界下載公開資料 | 🛠️ | 1 | [⭐ 本倉庫](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | ⭐ **73** | **[p-hacking-skills](skills/73-brycewang-p-hacking-skills/)** 🔬 | 在真實效應為零的資料上做可稽核的規格搜索 —— 岔路花園地圖、扣除搜索後的「誠實 p 值」、p 曲線檢測、預註冊免疫（教學與稽核用） | 📑 | 11 | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
 | ⭐ **74** | **[spss-amos-sem](skills/74-brycewang-spss-amos-sem/)** 📋 | 問卷資料結構方程全流程（SPSS + AMOS）—— 清洗、信度、EFA、CFA（CR / AVE / HTMT）、結構模型、bootstrap 中介、多群組、PROCESS；自動產生 SPSS 語法、AMOS 程式與中文三線表 | 📑 | 1 | [⭐ 本倉庫](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| ⭐ **75** | **[identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 估計之前先選定因果識別策略：依處理的分配方式篩選 15 種研究設計，用資料核對使用者聲稱的設計，回傳設計卡；識別不了就直說 | 🎯 | 1 | [⭐ 本倉庫](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| ⭐ **75** | **[identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 估計之前先選定因果識別策略：依處理的分配方式篩選 15 種研究設計，逐欄檢查資料是否與計畫的設計相矛盾並給出補救辦法，回傳設計卡；識別不了就直說 | 🎯 | 1 | [⭐ 本倉庫](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 
 > ⭐ **我們親手打造的主幹：** [StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)（因果引擎） · 顯式的 [Python](skills/00.1-Full-empirical-analysis-skill_Python/) / [Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) / [R](skills/00.3-Full-empirical-analysis-skill_R/) 全流程移植 · [AER-skills](skills/50-brycewang-aer-skills/)（Top-5 投稿棧） · [de-AIGC-skills](skills/48-de-AIGC-skills/) · [Paper-WorkFlow](skills/69-Paper-WorkFlow/)（元調度器）。這些就是 AERS 的主幹 —— 完整對比見 [旗艦流水線 skills ↓](#旗艦流水線-skills)。想按用途瀏覽？參見 [同樣這 79 個、按用途分組 ↓](#79-個合集--按用途分組)。
 
@@ -235,7 +235,7 @@ AERS 同時是兩樣東西：(1) 一小撮**自研旗艦 skill**，能跑通完�
 | [`63` · scientific-agent-skills](skills/63-tondevrel-scientific-agent-skills/) | DoWhy 識別–估計–反駁框架 | 2 |
 | [`64` · mcp-stata](skills/64-tmonk-mcp-stata/) | 20 個 Stata 因果推斷與重現 skill | 20 |
 | ⭐ **[`74` · spss-amos-sem](skills/74-brycewang-spss-amos-sem/)** 📋 | 問卷結構方程（SPSS + AMOS）：信效度、CFA、中介、PROCESS | 1 |
-| ⭐ **[`75` · identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 識別策略選擇：分配機制、反事實、識別假設、資料核對、設計卡 | 1 |
+| ⭐ **[`75` · identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 識別策略選擇：分配機制、反事實、識別假設、資料審計與補救、設計卡 | 1 |
 
 **📚 文獻、閱讀與研究設計** —— *從問題到證據基礎*
 

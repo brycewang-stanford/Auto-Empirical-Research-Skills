@@ -151,7 +151,7 @@
 | ⭐ **72** | **[Kaggle Research](skills/72-kaggle-research/)** 🧪 | 공식 CLI 기반의 안전하고 감사 가능한 Kaggle 검색 및 제한된 공개 데이터 다운로드 | 🛠️ | 1 | [⭐ 이 저장소](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | ⭐ **73** | **[p-hacking-skills](skills/73-brycewang-p-hacking-skills/)** 🔬 | 실제 효과가 0인 데이터에서 계측된 사양 탐색 — 갈림길 지도, 탐색을 반영한 '정직한' p값, p-curve 탐지, 사전등록 면역화 (교육·감사용) | 📑 | 11 | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
 | ⭐ **74** | **[spss-amos-sem](skills/74-brycewang-spss-amos-sem/)** 📋 | 설문 데이터 구조방정식 전 과정(SPSS + AMOS) — 정제, 신뢰도, EFA, CFA(CR / AVE / HTMT), 구조모형, bootstrap 매개, 다집단, PROCESS; SPSS 신택스·AMOS 프로그램·중국어 삼선표 자동 생성 | 📑 | 1 | [⭐ 이 저장소](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| ⭐ **75** | **[identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 추정 전에 인과 식별 전략 선택 — 처치 배정 방식을 기준으로 15개 연구 설계를 선별하고, 주장된 설계를 데이터와 대조한 뒤 설계 카드를 반환(식별 불가능하면 그렇게 답함) | 🎯 | 1 | [⭐ 이 저장소](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| ⭐ **75** | **[identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 추정 전에 인과 식별 전략 선택 — 처치 배정 방식을 기준으로 15개 연구 설계를 선별하고, 계획한 설계와 모순되는 점을 데이터에서 찾아 보완 방법을 제시한 뒤 설계 카드를 반환(식별 불가능하면 그렇게 답함) | 🎯 | 1 | [⭐ 이 저장소](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 
 > ⭐ **우리가 직접 구축한 척추:** [StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/) (인과 엔진) · 명시적 [Python](skills/00.1-Full-empirical-analysis-skill_Python/) / [Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) / [R](skills/00.3-Full-empirical-analysis-skill_R/) 전체 파이프라인 포트 · [AER-skills](skills/50-brycewang-aer-skills/) (top-5 투고 스택) · [de-AIGC-skills](skills/48-de-AIGC-skills/) · [Paper-WorkFlow](skills/69-Paper-WorkFlow/) (메타 오케스트레이터). 이들이 AERS의 척추입니다 — 전체 비교는 [플래그십 파이프라인 스킬 ↓](#플래그십-파이프라인-스킬)에서 확인하세요. 용도별로 둘러보고 싶으신가요? [동일한 79개를 하는 일별로 정리 ↓](#79개-컬렉션--용도별-분류)를 참고하세요.
 
@@ -233,7 +233,7 @@ AERS는 두 가지를 동시에 제공합니다: (1) 완전한 실증 파이프�
 | [`63` · scientific-agent-skills](skills/63-tondevrel-scientific-agent-skills/) | DoWhy 식별–추정–반증 프레임워크 | 2 |
 | [`64` · mcp-stata](skills/64-tmonk-mcp-stata/) | 20개 Stata 인과추론 & 재현 스킬 | 20 |
 | ⭐ **[`74` · spss-amos-sem](skills/74-brycewang-spss-amos-sem/)** 📋 | 설문 SEM(SPSS + AMOS): 신뢰도·타당도, CFA, 매개, PROCESS | 1 |
-| ⭐ **[`75` · identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 식별 전략 선택: 배정 방식, 반사실, 가정, 데이터 대조, 설계 카드 | 1 |
+| ⭐ **[`75` · identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 식별 전략 선택: 배정 방식, 반사실, 가정, 데이터 감사와 보완, 설계 카드 | 1 |
 
 **📚 문헌, 읽기 & 연구 설계** — *질문에서 근거 기반까지*
 

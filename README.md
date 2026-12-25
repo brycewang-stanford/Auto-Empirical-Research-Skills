@@ -199,7 +199,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 
 ### 4.3 自研合集
 
-以下 7 个合集由 Stanford REAP × StatsPAI 团队开发，构成上述流程的主干：
+以下 8 个合集由 Stanford REAP × StatsPAI 团队开发，构成上述流程的主干：
 
 | 合集 | 在流程中的作用 |
 |:--|:--|
@@ -210,6 +210,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 | [48 de-AIGC-skills](skills/48-de-AIGC-skills/) | 中英双语学术写作去 AI 腔修订与文件溯源检查（隐藏字符、C2PA 与 docx 元数据），数字与引用一个不丢。用于改进写作，不用于隐瞒 AI 的使用，请按学校和期刊规定披露。2026 年 10 月参照 GitHub 星数前十的同类 skill 修订：英文 30 类、中文 28 类模式，提供仅诊断、编辑、作者重述三种模式，并以 `aigc_audit.py` 进行保真核对 |
 | [50 AER-skills](skills/50-brycewang-aer-skills/) | 经济学 Top-5 期刊投稿套件：识别、稳健性与审稿回复 |
 | [69 Paper-WorkFlow](skills/69-Paper-WorkFlow/) | 元编排器，将九个阶段串联为端到端流程 |
+| [75 identification-strategy](skills/75-brycewang-identification-strategy/) | 估计之前的识别策略关口：筛选 15 种研究设计，并用一条命令（`audit.py`）检查数据文件是否与计划的设计相矛盾，如前趋势、断点操纵、同期政策、样本流失；每个问题附可行与无效的补救办法。盲评成绩（含不及同类之处）见 [`EVALUATION.md`](skills/75-brycewang-identification-strategy/EVALUATION.md) |
 
 上述合集的行为已由已知答案约束，并经反复运行验证（19 项数值基准与 42 个行为评测场景，详见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md#你究竟得到什么精确数字)）。关于各 skill 的具体用法，参见该文档中「按用途分组」与「旗舰流水线」两节。
 
@@ -303,7 +304,7 @@ AERS 中的 skill 可以组合为覆盖一篇论文全过程的研究流程：�
 | [72](skills/72-kaggle-research/) † | **Kaggle Research** | 通过官方 CLI 安全检索 Kaggle 资源、限界下载公开数据并保留审计证据 | [→](docs/CONTENT_ZH.md#skill-72) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | [73](skills/73-brycewang-p-hacking-skills/) † | **p-hacking-skills** | 在真实效应为零的数据上记录规格搜索过程，给出搜索校正后的 p 值、p 曲线检验与预注册防护（用于教学与审计） | [→](docs/CONTENT_ZH.md#skill-73) | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
 | [74](skills/74-brycewang-spss-amos-sem/) † | **spss-amos-sem** | 问卷数据结构方程全流程（SPSS + AMOS）：清洗、信度、EFA、CFA（CR / AVE / HTMT）、结构模型、bootstrap 中介、多群组、PROCESS；自动生成 SPSS 语法、AMOS 程序与中文三线表 | [→](docs/CONTENT_ZH.md#skill-74) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| [75](skills/75-brycewang-identification-strategy/) † | **identification-strategy** | 估计之前先选定因果识别策略：从处理的分配方式出发筛选 15 种研究设计，用数据核对声称的设计，返回设计卡；没有设计成立时明确回答「不可识别」 | [→](docs/CONTENT_ZH.md#skill-75) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| [75](skills/75-brycewang-identification-strategy/) † | **identification-strategy** | 估计之前先选定因果识别策略：从处理的分配方式出发筛选 15 种研究设计，用 `audit.py` 逐列检查数据是否与计划的设计相矛盾并给出补救办法，返回设计卡；没有设计成立时明确回答「不可识别」 | [→](docs/CONTENT_ZH.md#skill-75) | [本仓库](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 
 > 包含主题分类与统计信息的同一张表见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) 中带 `#skill-NN` 锚点的部分。
 
@@ -368,6 +369,7 @@ gitGraph TB:
    checkout main
    merge phacking
    commit id: "2026-10 de-AIGC 对标前十 humanizer"
+   commit id: "2026-12 识别策略与数据审计（合集 75）"
 ```
 
 <div align="center">

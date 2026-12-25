@@ -151,7 +151,7 @@
 | ⭐ **72** | **[Kaggle Research](skills/72-kaggle-research/)** 🧪 | 公式 CLI による安全・監査可能な Kaggle 検索と公開データの制限付き取得 | 🛠️ | 1 | [⭐ 本リポジトリ](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 | ⭐ **73** | **[p-hacking-skills](skills/73-brycewang-p-hacking-skills/)** 🔬 | 真の効果がゼロのデータ上で計測付き仕様探索 —— 分岐路マップ、探索を差し引いた「誠実な」p 値、p-curve 検出、事前登録による免疫化（教育・監査用） | 📑 | 11 | [brycewang-stanford/p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) |
 | ⭐ **74** | **[spss-amos-sem](skills/74-brycewang-spss-amos-sem/)** 📋 | 質問紙データの構造方程式モデリング（SPSS + AMOS）—— クリーニング、信頼性、EFA、CFA（CR / AVE / HTMT）、構造モデル、bootstrap 媒介分析、多母集団、PROCESS；SPSS シンタックス・AMOS プログラム・中国語の三線表を自動生成 | 📑 | 1 | [⭐ 本リポジトリ](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
-| ⭐ **75** | **[identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 推定の前に因果識別戦略を選ぶ —— 処置の割当て方から 15 の研究デザインを絞り込み、主張された設計をデータと照合し、設計カードを返す（識別できない場合はそう述べる） | 🎯 | 1 | [⭐ 本リポジトリ](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
+| ⭐ **75** | **[identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 推定の前に因果識別戦略を選ぶ —— 処置の割当て方から 15 の研究デザインを絞り込み、計画した設計と矛盾する点をデータから洗い出して対処法を示し、設計カードを返す（識別できない場合はそう述べる） | 🎯 | 1 | [⭐ 本リポジトリ](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) |
 
 > ⭐ **私たち自身が構築した背骨:** [StatsPAI](skills/00-Full-empirical-analysis-skill_StatsPAI/)（因果エンジン）· 明示的な [Python](skills/00.1-Full-empirical-analysis-skill_Python/) / [Stata](skills/00.2-Full-empirical-analysis-skill_Stata/) / [R](skills/00.3-Full-empirical-analysis-skill_R/) の全パイプライン移植版 · [AER-skills](skills/50-brycewang-aer-skills/)（トップ 5 投稿スタック）· [de-AIGC-skills](skills/48-de-AIGC-skills/) · [Paper-WorkFlow](skills/69-Paper-WorkFlow/)（メタオーケストレーター）。これらが AERS の背骨です —— 完全な比較は [旗艦パイプライン skills ↓](#旗艦パイプライン-skills) を参照。用途別に閲覧したいですか? [同じ 79 を用途別に整理したもの ↓](#79-コレクションを用途別に) をご覧ください。
 
@@ -233,7 +233,7 @@ AERS は同時に二つの性格を持ちます。(1) 完全な実証パイプ�
 | [`63` · scientific-agent-skills](skills/63-tondevrel-scientific-agent-skills/) | DoWhy の identify–estimate–refute フレームワーク | 2 |
 | [`64` · mcp-stata](skills/64-tmonk-mcp-stata/) | 20 個の Stata 因果推論 & レプリケーションスキル | 20 |
 | ⭐ **[`74` · spss-amos-sem](skills/74-brycewang-spss-amos-sem/)** 📋 | 質問紙 SEM（SPSS + AMOS）：信頼性・妥当性、CFA、媒介、PROCESS | 1 |
-| ⭐ **[`75` · identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 識別戦略の選択：割当て、反事実、仮定、データ照合、設計カード | 1 |
+| ⭐ **[`75` · identification-strategy](skills/75-brycewang-identification-strategy/)** 🧭 | 識別戦略の選択：割当て、反事実、仮定、データ監査と対処法、設計カード | 1 |
 
 **📚 文献・読解 & 研究設計** — *課題からエビデンスベースへ*
 
