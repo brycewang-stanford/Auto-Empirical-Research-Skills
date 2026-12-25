@@ -505,8 +505,8 @@
       "findings_untriaged": 0
     },
     "69-Paper-WorkFlow": {
-      "files_scanned": 198,
-      "files_seen": 220,
+      "files_scanned": 202,
+      "files_seen": 226,
       "findings_total": 3,
       "findings_triaged_benign": 3,
       "findings_untriaged": 0

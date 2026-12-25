@@ -52,7 +52,8 @@ This is the project's narrative changelog. `README.md` keeps only a short
 - Boundary with `aer-identification` written down: this skill asks whether any
   design identifies the effect, that one whether a chosen design meets a
   top-journal referee. In `Paper-WorkFlow` the design card is taken at Stage
-  2.5; the gate that enforces it ships with that repository, separately.
+  2.5, and its `check_design_card.py` gate stops estimation while the design
+  is undecided or not identified (submodule advanced to `d2f6951`).
 - Router: a design-not-settled branch in the root `SKILL.md`, a method-table
   row, `core` tier, Chinese aliases in `scripts/find-skill.py` (识别策略 /
   反事实 / 对照组 / 内生性 / 试点 …), and eight routing cases (65 cases, tiered
