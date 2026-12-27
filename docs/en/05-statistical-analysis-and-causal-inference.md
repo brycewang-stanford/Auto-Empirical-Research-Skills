@@ -262,12 +262,14 @@ tags: [causal-inference, DID, panel-data]
 | [diff-diff](https://github.com/igerber/diff-diff) | Many staggered DID estimators | You only need DID, and speed matters |
 | [rdrobust](https://github.com/rdpackages/rdrobust) | Bias-corrected RD inference | You only need RD |
 
-Start with [choosing a Python econometrics library](https://brycewang-stanford.github.io/StatsPAI/tasks/python-econometrics-libraries/). Four pages then run the packages on the same data, check them against R, and say where each one is stronger and what goes wrong:
+Start with [choosing a Python econometrics library](https://brycewang-stanford.github.io/StatsPAI/tasks/python-econometrics-libraries/). Six pages then run the packages on the same data, check them against R, and say where each one is stronger and what goes wrong:
 
 - [Fixed effects: what is reghdfe in Python?](https://brycewang-stanford.github.io/StatsPAI/tasks/fixed-effects-python-packages/)
 - [Instrumental variables and weak-instrument diagnostics](https://brycewang-stanford.github.io/StatsPAI/tasks/iv-python-packages/)
 - [Regression discontinuity](https://brycewang-stanford.github.io/StatsPAI/tasks/rd-python-packages/)
 - [Staggered DID](https://brycewang-stanford.github.io/StatsPAI/tasks/staggered-did-python-packages/)
+- [Synthetic control](https://brycewang-stanford.github.io/StatsPAI/tasks/synthetic-control-python-packages/)
+- [Double machine learning](https://brycewang-stanford.github.io/StatsPAI/tasks/dml-python-packages/)
 
 ### R Packages
 
