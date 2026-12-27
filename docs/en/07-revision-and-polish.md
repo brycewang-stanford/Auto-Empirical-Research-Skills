@@ -30,6 +30,44 @@
 
 ---
 
+## Before You Polish: Check the Numbers and the Causal Verbs
+
+Polishing tools change sentences. They do not check results. A paragraph written from an old version of the data reads just as smoothly after polishing. So spend a few minutes on three things, before and after.
+
+**1. Every number appears in the output.** Compare each estimate, standard error, sample size and percentage with the regression output. Compare again after polishing, to confirm that the tool left the numbers alone. This small script needs no packages:
+
+```python
+# numcheck.py    usage: python numcheck.py before.md after.md
+import re, sys
+from collections import Counter
+
+NUM = re.compile(r"(?<![\w.])[-−]?\d[\d,]*(?:\.\d+)?%?")
+before, after = (Counter(x.replace("−", "-") for x in NUM.findall(open(p, encoding="utf-8").read())) for p in sys.argv[1:3])
+print("Numbers lost in polishing:", sorted((before - after).elements()))
+print("Numbers added in polishing:", sorted((after - before).elements()))
+```
+
+Two empty lists mean the numbers did not change. The script cannot catch a correct number attached to the wrong claim. You still have to read for that.
+
+**2. Every causal verb has a design behind it.** Words like "raises" or "leads to" need to say whose effect was estimated and under which assumption. A pre-trend test that does not reject has not "proved" parallel trends. De-AI rewriting often removes qualifiers such as "under this assumption" as filler, so check that they survived.
+
+**3. Let a fresh session review.** The session that wrote the draft remembers its own reasoning and tends to pass over problems. Give a new session this prompt:
+
+```text
+You are reviewing an empirical paper before submission. You may read code/, output/ and paper/draft.md.
+1. From code/ and output/ only, write three sentences: what was estimated, on which sample,
+   and what the main estimate is.
+2. Read the draft. List every claim those three sentences do not support: numbers that are not
+   in the output, specifications in the code that the draft omits, causal claims wider than the
+   design allows, tests described as proof.
+3. For each item give the file and line, and a command I can run. Leave out items without one.
+4. Do not suggest new analyses and do not edit any file.
+```
+
+The full code and worked examples are in Chapter 34 of our team's free online book, *Causal Inference with AI Agents*: [every number against the output](https://brycewang-stanford.github.io/statspai-book/chapters/34-crews-evaluation.html#every-number-against-the-output) and [every causal verb against the design](https://brycewang-stanford.github.io/statspai-book/chapters/34-crews-evaluation.html#every-causal-verb-against-the-design). If an agent also ran your robustness tables, [Chapter 31](https://brycewang-stanford.github.io/statspai-book/chapters/31-forking-paths.html) shows how to count the specifications it tried.
+
+---
+
 ## Skills List
 
 ### academic-writing-refiner (Academic-Paper Polishing)

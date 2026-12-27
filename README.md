@@ -92,6 +92,20 @@ AERS 是一个面向实证社会科学研究的 AI 智能体技能（agent skill
 - **面向智能体的接口设计。** 估计结果以结构化对象返回，并内置 MCP Server，便于 Claude、Codex 等智能体直接调用、诊断、审计并生成表格。
 - **无需 Stata / R 运行环境。** 不依赖商业软件许可证，可在纯 Python 流程中端到端运行。
 
+安装后可以直接运行下面的例子（美国 50 个州 2000—2010 年的真实数据，交错 DID）：
+
+```python
+import statspai as sp
+
+df = sp.datasets.castle_doctrine(event_time=True)
+cs = sp.callaway_santanna(df, y="l_homicide", g="gvar", t="year", i="sid",
+                          control_group="nevertreated", base_period="varying")
+att = sp.aggte(cs, type="simple")
+print(f"ATT {att.estimate:.4f}  SE {att.se:.4f}")     # ATT 0.1104  SE 0.0387，与 R 的 did 包相同
+```
+
+其他任务（IV、断点回归、固定效应、合成控制、导出回归表、从 Stata 迁移）各有一页可运行的例子，见[中文任务页](https://brycewang-stanford.github.io/StatsPAI/zh/tasks/)。
+
 ---
 
 ## 3. 安装与使用

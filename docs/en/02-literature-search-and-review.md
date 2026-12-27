@@ -210,6 +210,8 @@ Output: structured review framework + reference list
 1. **A real case**: a first-year economics master's student was equipped with literature skills. He fed 30 required-reading papers from his adviser to the AI to produce structured abstracts, then asked the AI to draft a review framework. What used to take a week took **three hours**. But he did something smarter — he didn't use the AI's framework directly; he rewrote it himself and used the AI's framework only as a "checklist".
 2. **Zotero is your friend**: combining a literature-search skill with the Zotero MCP lets you import found papers straight into your Zotero library.
 3. **Use Perplexity to surface hot topics, then Elicit for systematic search, then an Agent for structured review** — a three-tier funnel.
+4. **Find the DOI of every reference**: language models invent references whose authors, title and journal all look real. Before you finish, open each DOI or journal page and check authors, year and title. Delete what you cannot find. For econometric methods, [`sp.bibtex`](https://brycewang-stanford.github.io/statspai-book/chapters/32-tables-replication.html#citing-the-methods-you-used-sp.bibtex) returns checked entries, and raises an error for a key it does not have instead of making one up.
+5. **After the review, settle the identification strategy**: turn "how earlier papers identify the effect" into a table of design, data and key assumption. Then use [`75` identification-strategy](../../skills/75-brycewang-identification-strategy/) to check whether your data can support the design you want.
 
 ---
 

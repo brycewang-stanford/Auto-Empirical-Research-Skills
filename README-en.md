@@ -7,6 +7,20 @@
 > - **Coverage of common Stata / R commands.** A single `import statspai as sp` provides Python implementations of the common uses of `reghdfe`, `csdid`, `rdrobust`, `synth`, `fixest` and `did`, spanning DID, RD, IV, SCM, DML and matching.
 > - **Agent-oriented interface.** Estimates are returned as structured result objects, and a built-in MCP server lets agents such as Claude and Codex call, diagnose, audit and tabulate them directly.
 > - **No Stata or R installation required.** The pipeline runs end to end in Python without a commercial license.
+>
+> Once installed, this runs as it is (staggered DID on real data, 50 U.S. states, 2000–2010):
+>
+> ```python
+> import statspai as sp
+>
+> df = sp.datasets.castle_doctrine(event_time=True)
+> cs = sp.callaway_santanna(df, y="l_homicide", g="gvar", t="year", i="sid",
+>                           control_group="nevertreated", base_period="varying")
+> att = sp.aggte(cs, type="simple")
+> print(f"ATT {att.estimate:.4f}  SE {att.se:.4f}")     # ATT 0.1104  SE 0.0387, the same as R's did package
+> ```
+>
+> IV, RD, fixed effects, synthetic control, regression tables and moving from Stata each have a page with runnable code: [task pages](https://brycewang-stanford.github.io/StatsPAI/tasks/).
 
 <div align="center">
 
