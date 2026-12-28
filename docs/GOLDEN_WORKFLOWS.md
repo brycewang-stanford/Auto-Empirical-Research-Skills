@@ -8,7 +8,7 @@ Use when: policy evaluation, staggered adoption, event-study plots, or applied m
 
 Primary skills:
 
-- [`StatsPAI_skill`](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)
+- [`statspai-analysis`](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)
 - [`Full-empirical-analysis-skill`](../skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md)
 - [`Full-empirical-analysis-skill-Stata`](../skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md)
 - [`Full-empirical-analysis-skill-R`](../skills/00.3-Full-empirical-analysis-skill_R/SKILL.md)
@@ -25,7 +25,7 @@ Use when: endogenous treatment, excluded instrument, first-stage concerns, or re
 
 Primary skills:
 
-- [`StatsPAI_skill`](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)
+- [`statspai-analysis`](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)
 - [`aer-identification`](../skills/50-brycewang-aer-skills/skills/aer-identification/SKILL.md)
 
 Prompt:
@@ -87,7 +87,7 @@ Use when: you want one run to go from a dataset to a finished manuscript you can
 Primary skills:
 
 - [`paper-workflow`](../skills/69-Paper-WorkFlow/SKILL.md) — the orchestrator; Stage 9 assembles and gates the `.docx`
-- [`StatsPAI_skill`](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md) / [`Python`](../skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md) / [`Stata`](../skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md) / [`R`](../skills/00.3-Full-empirical-analysis-skill_R/SKILL.md) — the Stage 3–4 analysis backend
+- [`statspai-analysis`](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md) / [`Python`](../skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md) / [`Stata`](../skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md) / [`R`](../skills/00.3-Full-empirical-analysis-skill_R/SKILL.md) — the Stage 3–4 analysis backend
 
 Prompt:
 

@@ -1,14 +1,33 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "auto-empirical-research-skills",
-  "version": "1.1.0",
-  "description": "First-party, install-ready Claude Code plugins from the Auto-Empirical-Research-Skills collection (Stanford REAP x CoPaper.AI). Add this marketplace to one-command-install the empirical-research skill stacks (AER manuscript pipeline + explicit Python / Stata / R analysis pipelines); the wider catalog of 50+ third-party skills is browsable in the repo and consumed via copy-into-.claude/skills or --plugin-dir.",
+  "version": "1.2.0",
+  "description": "First-party, install-ready Claude Code plugins from the Auto-Empirical-Research-Skills collection (Stanford REAP x CoPaper.AI). Add this marketplace to one-command-install the empirical-research skill stacks (StatsPAI engine + AER manuscript pipeline + explicit Python / Stata / R analysis pipelines); the wider catalog of 50+ third-party skills is browsable in the repo and consumed via copy-into-.claude/skills or --plugin-dir.",
   "owner": {
     "name": "Bryce Wang",
     "email": "brycew6m@stanford.edu",
     "url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills"
   },
   "plugins": [
+    {
+      "name": "statspai",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/brycewang-stanford/statspai-plugin.git",
+        "path": "plugins/statspai"
+      },
+      "description": "Causal inference and econometrics in Python with StatsPAI (DiD, IV, RD, synthetic control, fixed effects, DML, matching). Checks each estimator call against your data before the fit and audits the result after it, and bundles the statspai-analysis skill and the StatsPAI MCP server. Needs `pip install -U statspai`; the MCP server also needs uv. Follows the latest StatsPAI release.",
+      "author": { "name": "Bryce Wang", "email": "brycew6m@stanford.edu" },
+      "license": "MIT",
+      "homepage": "https://github.com/brycewang-stanford/StatsPAI",
+      "repository": "https://github.com/brycewang-stanford/statspai-plugin",
+      "category": "academic",
+      "keywords": [
+        "econometrics", "causal-inference", "python", "statspai", "mcp",
+        "difference-in-differences", "instrumental-variables",
+        "regression-discontinuity", "synthetic-control", "fixed-effects"
+      ]
+    },
     {
       "name": "aer-skills",
       "source": "./skills/50-brycewang-aer-skills",

@@ -2,7 +2,7 @@
 """Validate that every entry in `.claude-plugin/marketplace.json` points to
 the right side of the repo.
 
-Two-source convention (enforced by this script):
+Three-source convention (enforced by this script):
 
   1. `aer-skills`           -- lives under  `./skills/<dir>`   (mirrored weekly
                                 from upstream; a vendored repo, not a
@@ -10,6 +10,12 @@ Two-source convention (enforced by this script):
   2. `empirical-analysis-*` -- lives under  `./plugins/<dir>`  (projected by
                                 `plugins/build_plugins.py` from `skills/00.x`
                                 into install-ready plugin shape).
+  3. `statspai`             -- fetched from `plugins/statspai` in the
+                                statspai-plugin repository, which follows each
+                                StatsPAI release. Not copied here, so it cannot
+                                go stale. The `git-subdir` source needs a recent
+                                Claude Code: 2.1.68 rejects the whole
+                                marketplace file, 2.1.74 accepts it.
 
 Anything else needs an explicit addition to the rules below. The point is
 not to forbid new conventions but to keep them on file: silent drift here
@@ -37,6 +43,15 @@ ALLOWED_RULES: dict[str, str] = {
     "empirical-analysis-stata": r"^\./plugins/empirical-analysis-stata$",
 }
 
+# Plugins fetched from another repository: the source must equal this object.
+REMOTE_RULES: dict[str, dict[str, str]] = {
+    "statspai": {
+        "source": "git-subdir",
+        "url": "https://github.com/brycewang-stanford/statspai-plugin.git",
+        "path": "plugins/statspai",
+    },
+}
+
 
 def main() -> int:
     if not MARKETPLACE.exists():
@@ -58,6 +73,12 @@ def main() -> int:
     for plugin in plugins:
         name = plugin.get("name", "<unnamed>")
         source = plugin.get("source", "")
+        if name in REMOTE_RULES:
+            if source != REMOTE_RULES[name]:
+                failures.append(
+                    f"{name}: source {source!r} does not match {REMOTE_RULES[name]!r}"
+                )
+            continue
         rule = ALLOWED_RULES.get(name)
         if rule is None:
             failures.append(
@@ -65,7 +86,7 @@ def main() -> int:
                 "either add one or document the new convention."
             )
             continue
-        if not re.match(rule, source):
+        if not isinstance(source, str) or not re.match(rule, source):
             failures.append(
                 f"{name}: source {source!r} does not match rule {rule!r}"
             )
@@ -84,7 +105,7 @@ def main() -> int:
         return 1
     print(
         f"[check-plugin-source-location] OK — {len(plugins)} plugins match the "
-        f"convention table ({len(ALLOWED_RULES)} rules)."
+        f"convention table ({len(ALLOWED_RULES) + len(REMOTE_RULES)} rules)."
     )
     return 0
 

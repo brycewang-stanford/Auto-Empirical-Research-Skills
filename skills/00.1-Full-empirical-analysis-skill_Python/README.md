@@ -34,10 +34,10 @@ paper structure.
 
 ## Philosophy
 
-This skill is the *companion opposite* of the `00-StatsPAI_skill` in the same
+This skill is the *companion opposite* of the `statspai-analysis` in the same
 repository:
 
-| | `00-StatsPAI_skill` | `00.1-Full-empirical-analysis-skill` |
+| | `statspai-analysis` | `00.1-Full-empirical-analysis-skill` |
 |-|---------------------|--------------------------------------|
 | Import style | `import statspai as sp` (one package) | explicit, per-library imports |
 | Abstraction | agent-native high-level DSL | raw, inspectable classical calls |
@@ -105,7 +105,7 @@ Step 8  Tables & figures           stargazer / coefplot / event study / forest p
 
 **Out of scope** — paper drafting (LaTeX prose), DSGE / HANK numerical macro
 (see `20-wenddymacro-python-econ-skill`), and opinionated agent-native DSLs
-(see `00-StatsPAI_skill`). This skill hands you the polished tables and
+(see `statspai-analysis`). This skill hands you the polished tables and
 figures, not the written manuscript.
 
 ## Files
@@ -169,9 +169,9 @@ numpy + scipy + statsmodels + linearmodels + pyfixest + rdrobust + econml
 
 ## 哲学
 
-本 skill 与同仓库中的 `00-StatsPAI_skill` 互为补位：
+本 skill 与同仓库中的 `statspai-analysis` 互为补位：
 
-| | `00-StatsPAI_skill` | `00.1-Full-empirical-analysis-skill` |
+| | `statspai-analysis` | `00.1-Full-empirical-analysis-skill` |
 |-|---------------------|--------------------------------------|
 | 引入风格 | `import statspai as sp` | 各库显式引入 |
 | 抽象层次 | 面向 agent 的高层 DSL | 原始、可审计的经典调用 |
@@ -224,7 +224,7 @@ Step 8  表与图              stargazer / 系数图 / 事件研究图 / 森林�
 
 **不覆盖** —— 正文撰写（LaTeX 文字）、DSGE / HANK 数值宏观
 （见 `20-wenddymacro-python-econ-skill`）、以及 agent-native DSL
-（见 `00-StatsPAI_skill`）。本 skill 交付的是**打磨好的表和图**，不包括正文。
+（见 `statspai-analysis`）。本 skill 交付的是**打磨好的表和图**，不包括正文。
 
 ## 文件
 

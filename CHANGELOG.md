@@ -5,6 +5,22 @@ This is the project's narrative changelog. `README.md` keeps only a short
 
 ## Unreleased
 
+### StatsPAI: maintained skill, and a plugin in the marketplace
+
+- **Skill 00 is now `statspai-analysis`**, mirrored from the released
+  [statspai-plugin](https://github.com/brycewang-stanford/statspai-plugin). It
+  replaces `StatsPAI_skill`, a frozen archive written for StatsPAI 1.19.0 whose
+  advice had gone stale. For example, it said `sp.feols` needs pyfixest, and it
+  passed a regression coefficient to `sp.evalue` as if it were a risk ratio.
+  `SKILL.md` goes from 147 KB to under 7 KB, with the detail in `references/`.
+  The folder path is unchanged. If you installed the old skill, delete it.
+- **`statspai@auto-empirical-research-skills`** installs the StatsPAI plugin. It
+  is fetched from its own repository, so it cannot go stale here. This raises the
+  minimum Claude Code for this marketplace to 2.1.74 (March 2026). Versions up
+  to 2.1.68 reject the file with `Invalid schema`; run `claude update`.
+- `scripts/sync-statspai-skill.sh` mirrors the whole skill directory and refuses
+  a source without a `SKILL.md`.
+
 ### New collection: identification-strategy (skill 75)
 
 - **[`skills/75-brycewang-identification-strategy/`](skills/75-brycewang-identification-strategy/) — first-party, 1 skill.**

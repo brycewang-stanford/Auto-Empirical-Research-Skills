@@ -5,8 +5,7 @@ it" to "zero install". Pick the one that matches how you work. **If you are not 
 use method 0.**
 
 > **Requirements for the plugin path:** [Claude Code](https://code.claude.com/docs)
-> **v2.1+** (the `/plugin` marketplace commands). Run `claude --version` to check, and
-> `claude` itself to upgrade if `/plugin` is missing.
+> **v2.1.74 or later**. Run `claude --version` to check and `claude update` to upgrade.
 
 > **Cloning the repo?** `skills/69-Paper-WorkFlow/` is a **git submodule**. Clone with
 > `git clone --recurse-submodules`, or run `git submodule update --init` inside an
@@ -82,6 +81,7 @@ install-ready skill stacks. Add the marketplace once, then install any plugin fr
 claude plugin marketplace add brycewang-stanford/Auto-Empirical-Research-Skills
 
 # Install whichever stacks you want
+claude plugin install statspai@auto-empirical-research-skills                   # StatsPAI engine: checks data before, audits after
 claude plugin install aer-skills@auto-empirical-research-skills                 # AER manuscript lifecycle (9 skills)
 claude plugin install empirical-analysis-python@auto-empirical-research-skills  # explicit Python pipeline
 claude plugin install empirical-analysis-stata@auto-empirical-research-skills   # explicit Stata pipeline
@@ -105,6 +105,7 @@ claude plugin details aer-skills    # shows the skills + token cost of any insta
 
 | Plugin | Skills | What it does |
 |--------|--------|--------------|
+| `statspai` | 1 | **StatsPAI**, the causal-inference and econometrics engine behind this library (DiD, IV, RD, synthetic control, fixed effects, DML, matching). A guard checks each estimator call against your data before the fit and audits the result after it; the plugin also bundles the `statspai-analysis` skill and the StatsPAI MCP server. Run `pip install -U statspai` in your project's Python environment first; the MCP server also needs [uv](https://docs.astral.sh/uv/). |
 | `aer-skills` | 9 | Full top-5 economics manuscript lifecycle for **AER / AER: Insights / AEJ** — topic selection, modern causal identification (DiD / IV / RDD / SCM / Bartik), referee-anticipating robustness, Keith-Head-style introductions, AER booktabs tables, AEA Data & Code Availability deposits (openICPSR-ready), submission preflight, and R&R rebuttal letters. Ships Stata / R / Python templates. |
 | `empirical-analysis-python` | 1 | Explicit 8-step empirical-analysis pipeline in the traditional **Python** econometrics stack (pandas + statsmodels + linearmodels + pyfixest + rdrobust + econml + causalml). Cleaning → variables → Table 1 → diagnostics → estimation (OLS/IV/DID/RDD/PSM/SCM/DML/Causal Forest) → robustness → mechanism/heterogeneity/mediation → publication-ready tables & figures. Includes epidemiology & ML-causal modes. |
 | `empirical-analysis-stata` | 1 | The same 8-step pipeline in the traditional **Stata** ecosystem (reghdfe + ivreg2 + csdid + did_imputation + sdid + rdrobust + synth + psmatch2 + teffects + esttab). From `use`/`import` to `.tex`/`.rtf` tables and `.pdf` figures, with the full modern DID toolkit. The first choice for referee-level Stata replication packs. |
@@ -114,10 +115,11 @@ claude plugin details aer-skills    # shows the skills + token cost of any insta
 > `skills/00.1` / `skills/00.2` / `skills/00.3` by [`plugins/build_plugins.py`](plugins/build_plugins.py)
 > — edit the source skill and re-run the generator to update them.
 >
-> **StatsPAI** (`skills/00`) is intentionally *not* packaged as a plugin here because it is
-> mirrored weekly from its upstream repo (a committed copy would drift). Install it from
-> [its own repo](https://github.com/brycewang-stanford/StatsPAI) (`pip install StatsPAI`) or
-> use method 3 below.
+> The `statspai` plugin is fetched from
+> [statspai-plugin](https://github.com/brycewang-stanford/statspai-plugin), which follows each
+> StatsPAI release, so nothing is copied here. To use the skill without the plugin (Codex and
+> other agents too), run `pip install -U statspai && statspai skill install`, or copy `skills/00`
+> as in method 3 below.
 
 ---
 
@@ -288,6 +290,9 @@ board itself: [`docs/EXTERNAL_SCOREBOARD.md`](docs/EXTERNAL_SCOREBOARD.md).
 - **Marketplace add failed** — confirm the repo slug is exact:
   `brycewang-stanford/Auto-Empirical-Research-Skills`. You can also add from a local clone:
   `claude plugin marketplace add /path/to/Auto-Empirical-Research-Skills`.
+- **`Invalid schema` when adding or updating the marketplace** — your Claude Code is
+  too old to read a plugin that lives in another repository. Run `claude update`
+  (2.1.74 works, 2.1.68 does not).
 - **`skills/69-Paper-WorkFlow/` is empty / `make validate` fails on it** — the
   clone skipped submodules. Run `git submodule update --init` from the repo root,
   or `make setup` to bootstrap submodules and the scientific stack in one go.

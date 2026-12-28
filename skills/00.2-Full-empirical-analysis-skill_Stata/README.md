@@ -46,7 +46,7 @@ This is the **Stata counterpart** to the Python-side siblings in this repo:
 
 | Skill | Language / Stack |
 |-------|-------------------|
-| [`00-StatsPAI_skill`](../00-StatsPAI_skill/) | Python — agent-native one-import DSL (`import statspai as sp`) |
+| [`statspai-analysis`](../00-Full-empirical-analysis-skill_StatsPAI/) | Python — agent-native one-import DSL (`import statspai as sp`) |
 | [`00.1-Full-empirical-analysis-skill`](../00.1-Full-empirical-analysis-skill/) | Python — explicit traditional stack (pandas + statsmodels + linearmodels + pyfixest + …) |
 | **`00.2-Full-empirical-analysis-skill_Stata`** *(this skill)* | **Stata — explicit do-file pipeline (reghdfe + ivreg2 + csdid + …)** |
 
@@ -218,7 +218,7 @@ ready to drop into a manuscript.
 
 | Skill | 语言 / 生态 |
 |-------|-------------|
-| [`00-StatsPAI_skill`](../00-StatsPAI_skill/) | Python — agent-native 一键 DSL（`import statspai as sp`） |
+| [`statspai-analysis`](../00-Full-empirical-analysis-skill_StatsPAI/) | Python — agent-native 一键 DSL（`import statspai as sp`） |
 | [`00.1-Full-empirical-analysis-skill`](../00.1-Full-empirical-analysis-skill/) | Python — 显式传统生态（pandas + statsmodels + linearmodels + pyfixest + …） |
 | **`00.2-Full-empirical-analysis-skill_Stata`**（本 skill） | **Stata — 显式 do-file pipeline（reghdfe + ivreg2 + csdid + …）** |
 

@@ -83,7 +83,7 @@ triggers:
 
 This skill is the *canonical* 8-step pipeline an applied economist runs on every empirical paper, written in the **traditional Python ecosystem** — no opinionated one-stop wrapper. Every step calls libraries directly (`pandas`, `numpy`, `scipy`, `statsmodels`, `linearmodels`, `pyfixest`, `rdrobust`, `econml`, `causalml`, `matplotlib`, `seaborn`), so the agent — or the user reading the agent's code — has full visibility and can swap any component.
 
-**Companion skill**: if the user prefers a single-import agent-native DSL (`import statspai as sp`), route to `00-StatsPAI_skill` instead. **This skill is the opposite philosophy**: everything explicit, everything inspectable, every diagnostic run by hand, every plot shaped by the user.
+**Companion skill**: if the user prefers a single-import agent-native DSL (`import statspai as sp`), route to `statspai-analysis` instead. **This skill is the opposite philosophy**: everything explicit, everything inspectable, every diagnostic run by hand, every plot shaped by the user.
 
 ## Philosophy
 
@@ -2043,7 +2043,7 @@ zepid.sensitivity_analyses.e_value(...)                                         
 
 ## When to hand off to other skills
 
-- **Agent-native single-import workflow** (`import statspai as sp`) → `00-StatsPAI_skill`.
+- **Agent-native single-import workflow** (`import statspai as sp`) → `statspai-analysis`.
 - **Causal Inference: The Mixtape style code templates** (Python/R/Stata side-by-side) → `10-Jill0099-causal-inference-mixtape`.
 - **DSGE / HANK numerical macro** → `20-wenddymacro-python-econ-skill`.
 - **Pure pyfixest reference** (every `feols` kwarg) → `40-py-econometrics-pyfixest`.

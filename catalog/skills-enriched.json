@@ -30,8 +30,8 @@
       "iv": 31,
       "rdd": 29,
       "panel-fe": 20,
-      "staggered-did": 19,
-      "bayesian": 13,
+      "staggered-did": 18,
+      "bayesian": 14,
       "event-study": 11,
       "matching": 11,
       "synthetic-control": 11,
@@ -43,8 +43,7 @@
       "survival": 3,
       "quantile": 2,
       "shift-share": 2,
-      "bunching": 1,
-      "decomposition": 1
+      "bunching": 1
     },
     "stage": {
       "analysis": 145,
@@ -56,28 +55,28 @@
       "tables-figures": 42,
       "presentation": 38,
       "ideation": 32,
-      "robustness": 29,
+      "robustness": 28,
       "peer-review": 27,
       "de-aigc": 17,
       "data": 13
     },
     "topic": {
-      "econometrics": 82,
+      "econometrics": 81,
       "scientific-writing": 74,
       "reproducibility": 64,
       "proofreading": 35,
-      "causal-inference": 32
+      "causal-inference": 31
     }
   },
   "skills": [
     {
-      "name": "StatsPAI_skill",
+      "name": "statspai-analysis",
       "path": "skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md",
       "collection": "00-Full-empirical-analysis-skill_StatsPAI",
-      "line_count": 2263,
-      "description_effective": "Use when the user asks to run a full empirical / causal analysis in Python — by default in the style of an applied economics paper (AER / QJE / JPE / ReStud / AEJ) with DID / RD / IV / SCM / DML / matching, written-out estimating equation + identifying assumption, Table 1 / Table 2 / event-study figure / robustness gauntlet — OR in epidemiology / public health style (target-trial emulation, IPTW + g-formula + TMLE triplet, Mendelian randomization, KM/AFT survival, E-value sensitivity, STROBE/TRIPOD reporting) — OR in ML causal inference style (DML, S/T/X/R/DR meta-learners, causal forest, Dragonnet/TARNet/CEVAE, BCF, CATE distribution, policy learning, conformal causal, fairness audit, causal discovery) — OR in distributional / gap-decomposition style (Oaxaca–Blinder `sp.oaxaca`, Kitagawa `sp.kitagawa_decompose`, DiNardo–Fortin–Lemieux `sp.dfl_decompose`, Gelbach `sp.gelbach`, Fairlie `sp.fairlie`, RIF / FFL `sp.rif_decomposition`, all reachable through the `sp.decompose` dispatcher). Also covers exporting multi-column regression tables to Word / Excel / LaTeX (Stata outreg2 / esttab / R modelsummary equivalent) and bundling an entire replication appendix into one .docx / .xlsx / .tex file. Triggers on keywords \"StatsPAI\", \"statspai\", \"AER empirical analysis\", \"applied micro pipeline\", \"Table 1 balance\", \"event study\", \"first-stage F\", \"Oster bound\", \"honest_did\", \"spec_curve\", \"callaway_santanna\", \"dragonnet\", \"text as treatment\", \"outreg2 in Python\", \"regression table to Word/Excel\", \"sp.regtable\", \"sp.collect\", \"sp.paper_tables\", \"sp.feols\", \"summary_col\", \"modelsummary\", \"AER style table\", \"QJE style table\", \"epidemiology pipeline\", \"target trial emulation\", \"g-formula\", \"IPTW\", \"TMLE\", \"Mendelian randomization\", \"STROBE\", \"TRIPOD\", \"公共健康\", \"流行病学\", \"DML\", \"double machine learning\", \"causal forest\", \"meta-learner\", \"CATE\", \"conformal causal\", \"policy learning\", \"因果机器学习\", \"ML causal\", \"decomposition\", \"Oaxaca-Blinder\", \"Kitagawa\", \"DiNardo-Fortin-Lemieux\", \"DFL\", \"Gelbach\", \"RIF decomposition\", \"wage gap decomposition\", \"sp.decompose\", \"sp.oaxaca\".",
+      "line_count": 106,
+      "description_effective": "Empirical and causal analysis in Python with StatsPAI (import statspai as sp). Covers DID / event study / honest DID, IV, RD, synthetic control, matching, DML, causal forest, meta-learners, policy learning; epidemiology (target trial, IPTW, g-formula, TMLE, Mendelian randomization, survival); decomposition, time series, experiments, survey, Bayesian; Stata / R translation; regression tables to Word / Excel / LaTeX (outreg2 / esttab / modelsummary equivalent) and replication bundles; study protocols (protocol.yaml, statspai protocol) that declare, record and verify an agent-run study. Use when the user names StatsPAI / statspai; asks for an AER / QJE-style pipeline, a pre-specified or checkable analysis, a causal estimate, a spec curve, journal tables or a do-file ported to Python; or asks in Chinese (实证分析 / 因果推断 / 双重差分 / 事件研究 / 工具变量 / 断点回归 / 回归表导出 / 预先声明 / 可复核).",
       "description_source": "frontmatter",
-      "has_references": false,
+      "has_references": true,
       "tags": {
         "language": [
           "latex",
@@ -86,32 +85,26 @@
           "stata"
         ],
         "method": [
+          "bayesian",
           "cate",
-          "decomposition",
           "dml",
           "event-study",
           "iv",
           "matching",
           "rdd",
-          "staggered-did",
           "synthetic-control"
         ],
         "stage": [
           "analysis",
           "reproduction",
-          "robustness",
           "tables-figures"
         ],
         "topic": [
-          "causal-inference",
-          "econometrics",
           "reproducibility"
         ]
       },
-      "quality_score": 85,
-      "quality_flags": [
-        "very-long-no-references"
-      ],
+      "quality_score": 100,
+      "quality_flags": [],
       "license": "MIT",
       "commercial_use": "allowed",
       "source_url": "https://github.com/brycewang-stanford/StatsPAI",

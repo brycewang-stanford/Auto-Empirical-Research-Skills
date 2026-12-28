@@ -139,15 +139,18 @@ print(f"ATT {att.estimate:.4f}  SE {att.se:.4f}")     # ATT 0.1104  SE 0.0387，
 
 ### 3.2 手动安装
 
-**方法 A：插件市场（Claude Code v2.1 及以上，推荐，支持升级）**
+**方法 A：插件市场（Claude Code v2.1.74 及以上，推荐，支持升级）**
 
 ```bash
 claude plugin marketplace add brycewang-stanford/Auto-Empirical-Research-Skills
+claude plugin install statspai@auto-empirical-research-skills                   # StatsPAI 计算引擎：估计前检查数据，估计后审计结果
 claude plugin install aer-skills@auto-empirical-research-skills                 # 顶刊投稿全流程（9 skills）
 claude plugin install empirical-analysis-python@auto-empirical-research-skills  # Python 计量流水线
 claude plugin install empirical-analysis-stata@auto-empirical-research-skills   # Stata 计量流水线
 claude plugin install empirical-analysis-r@auto-empirical-research-skills       # R + Quarto 流水线
 ```
+
+`statspai` 插件需要先在项目的 Python 环境里 `pip install -U statspai`，其中的 MCP 服务器还需要 [uv](https://docs.astral.sh/uv/)。添加市场时若提示 `Invalid schema`，请先运行 `claude update`（2.1.74 及以上可用）。
 
 **方法 B：仅复制单个 skill 文件夹**
 

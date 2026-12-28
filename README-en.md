@@ -20,6 +20,13 @@
 > print(f"ATT {att.estimate:.4f}  SE {att.se:.4f}")     # ATT 0.1104  SE 0.0387, the same as R's did package
 > ```
 >
+> In Claude Code, the plugin checks each estimate against your data before the fit and audits it afterwards (Claude Code 2.1.74 or later, after `pip install -U statspai`):
+>
+> ```bash
+> claude plugin marketplace add brycewang-stanford/Auto-Empirical-Research-Skills
+> claude plugin install statspai@auto-empirical-research-skills
+> ```
+>
 > IV, RD, fixed effects, synthetic control, regression tables and moving from Stata each have a page with runnable code: [task pages](https://brycewang-stanford.github.io/StatsPAI/tasks/).
 
 <div align="center">

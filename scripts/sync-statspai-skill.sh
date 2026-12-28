@@ -1,29 +1,33 @@
 #!/usr/bin/env bash
 # sync-statspai-skill.sh
 #
-# Pull SKILL.md and README.md from the upstream StatsPAI repository
-# (brycewang-stanford/StatsPAI:StatsPAI_full_data_analysis_skill/) into the
-# local mirror at skills/00-Full-empirical-analysis-skill_StatsPAI/, then
-# report whether anything changed.
+# Mirror the maintained StatsPAI skill (`statspai-analysis`) into
+# skills/00-Full-empirical-analysis-skill_StatsPAI/, then report whether
+# anything changed.
 #
-# Why a script instead of a git submodule:
-#   git submodule operates at whole-repo granularity and cannot mount a
-#   subdirectory. A sparse-checkout submodule would also nest SKILL.md one
-#   level deeper, breaking the skill auto-discovery path. This script mirrors
-#   the upstream subtree byte-for-byte and is invoked weekly by
-#   .github/workflows/sync-statspai-skill.yml.
+# Source: brycewang-stanford/statspai-plugin, plugins/statspai/skills/statspai-analysis/.
+# That repository copies the directory from the tag of the latest StatsPAI
+# release every day, so this mirror describes the version `pip install statspai`
+# gives, not the development branch.
+#
+# Until 2026-12-28 the source was StatsPAI:StatsPAI_full_data_analysis_skill/.
+# That directory is a frozen archive written against 1.19.0; do not go back to it.
+#
+# Everything in the directory is mirrored (SKILL.md, references/,
+# validate_api_claims.py) except README.md, which is written in this repository.
+#
+# STATSPAI_SKILL_SOURCE=<dir> mirrors a local checkout instead (tests, offline use).
 #
 # Exit codes:
 #   0 — no drift (local already matches upstream)
 #   1 — drift applied (local was updated; caller should commit/PR)
-#   2 — fetch error (network / API failure)
+#   2 — fetch error (network failure, or the source has no SKILL.md)
 
 set -euo pipefail
 
-UPSTREAM_REPO="brycewang-stanford/StatsPAI"
-UPSTREAM_PATH="StatsPAI_full_data_analysis_skill"
+UPSTREAM_URL="https://github.com/brycewang-stanford/statspai-plugin.git"
+UPSTREAM_PATH="plugins/statspai/skills/statspai-analysis"
 LOCAL_DIR="skills/00-Full-empirical-analysis-skill_StatsPAI"
-FILES=("SKILL.md" "README.md")
 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
@@ -33,31 +37,38 @@ if [[ ! -d "$LOCAL_DIR" ]]; then
   exit 2
 fi
 
-if ! command -v gh >/dev/null 2>&1; then
-  echo "ERROR: gh CLI required (https://cli.github.com)" >&2
+SOURCE="${STATSPAI_SKILL_SOURCE:-}"
+if [[ -z "$SOURCE" ]]; then
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' EXIT
+  git clone --quiet --depth 1 "$UPSTREAM_URL" "$tmp/plugin" || {
+    echo "ERROR: failed to clone $UPSTREAM_URL" >&2
+    exit 2
+  }
+  SOURCE="$tmp/plugin/$UPSTREAM_PATH"
+fi
+
+# An empty or moved source must never empty the mirror.
+if [[ ! -s "$SOURCE/SKILL.md" ]]; then
+  echo "ERROR: $SOURCE/SKILL.md is missing or empty" >&2
   exit 2
 fi
 
-drift=0
-for f in "${FILES[@]}"; do
-  remote_sha=$(gh api "repos/${UPSTREAM_REPO}/contents/${UPSTREAM_PATH}/${f}" --jq .sha 2>/dev/null) || {
-    echo "ERROR: failed to fetch ${UPSTREAM_REPO}:${UPSTREAM_PATH}/${f}" >&2
-    exit 2
-  }
-  local_path="${LOCAL_DIR}/${f}"
-  local_sha=""
-  [[ -f "$local_path" ]] && local_sha=$(git hash-object "$local_path")
+compare() {
+  diff -rq --exclude README.md --exclude __pycache__ --exclude .DS_Store "$SOURCE" "$LOCAL_DIR"
+}
 
-  if [[ "$local_sha" == "$remote_sha" ]]; then
-    echo "[ok ] ${f}  in sync ($remote_sha)"
-    continue
-  fi
+if compare; then
+  echo "[ok ] $LOCAL_DIR in sync"
+  exit 0
+fi
 
-  url=$(gh api "repos/${UPSTREAM_REPO}/contents/${UPSTREAM_PATH}/${f}" --jq .download_url)
-  curl -sfL "$url" -o "${local_path}.new"
-  mv "${local_path}.new" "$local_path"
-  echo "[upd] ${f}  ${local_sha:-<absent>} -> ${remote_sha}"
-  drift=1
+find "$LOCAL_DIR" -mindepth 1 -maxdepth 1 ! -name README.md -exec rm -rf {} +
+for entry in "$SOURCE"/*; do
+  name="$(basename "$entry")"
+  [[ "$name" == README.md || "$name" == __pycache__ ]] && continue
+  cp -R "$entry" "$LOCAL_DIR/"
 done
-
-exit $drift
+find "$LOCAL_DIR" -name __pycache__ -type d -prune -exec rm -rf {} +
+echo "[upd] $LOCAL_DIR mirrored from upstream"
+exit 1

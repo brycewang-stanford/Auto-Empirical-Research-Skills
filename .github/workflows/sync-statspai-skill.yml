@@ -1,6 +1,7 @@
 name: Sync StatsPAI skill from upstream
 
-# Weekly mirror of brycewang-stanford/StatsPAI:StatsPAI_full_data_analysis_skill/
+# Weekly mirror of the released statspai-analysis skill
+# (brycewang-stanford/statspai-plugin:plugins/statspai/skills/statspai-analysis/)
 # into skills/00-Full-empirical-analysis-skill_StatsPAI/. Opens a PR on drift;
 # does nothing on parity. No untrusted user input (issue/PR/commit fields) is
 # interpolated into any run step, so command-injection attack surface is zero.
@@ -69,10 +70,10 @@ jobs:
         with:
           branch: chore/sync-statspai-skill
           commit-message: "chore(skills/statspai): sync from upstream"
-          title: "chore(skills/statspai): sync from upstream StatsPAI_skill/"
+          title: "chore(skills/statspai): sync the released statspai-analysis skill"
           body: |
             Automated sync from
-            [`brycewang-stanford/StatsPAI:StatsPAI_skill/`](https://github.com/brycewang-stanford/StatsPAI/tree/main/StatsPAI_skill).
+            [`brycewang-stanford/statspai-plugin:plugins/statspai/skills/statspai-analysis/`](https://github.com/brycewang-stanford/statspai-plugin/tree/main/plugins/statspai/skills/statspai-analysis).
 
             **Local full gate (`make catalog && make check`):** ${{ steps.gate.outputs.status == '0' && '✅ passed — review the diff and merge if intended' || '❌ FAILED — do NOT merge until fixed; see the run log (PR labelled needs-fix)' }}
 

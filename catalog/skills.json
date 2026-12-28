@@ -8,8 +8,8 @@
       "license": "MIT",
       "path": "skills/00-Full-empirical-analysis-skill_StatsPAI",
       "primary_skill": {
-        "description": "Use when the user asks to run a full empirical / causal analysis in Python — by default in the style of an applied economics paper (AER / QJE / JPE / ReStud / AEJ) with DID / RD / IV / SCM / DML / matching, written-out estimating equation + identifying assumption, Table 1 / Table 2 / event-study figure / robustness gauntlet — OR in epidemiology / public health style (target-trial emulation, IPTW + g-formula + TMLE triplet, Mendelian randomization, KM/AFT survival, E-value sensitivity, STROBE/TRIPOD reporting) — OR in ML causal inference style (DML, S/T/X/R/DR meta-learners, causal forest, Dragonnet/TARNet/CEVAE, BCF, CATE distribution, policy learning, conformal causal, fairness audit, causal discovery) — OR in distributional / gap-decomposition style (Oaxaca–Blinder `sp.oaxaca`, Kitagawa `sp.kitagawa_decompose`, DiNardo–Fortin–Lemieux `sp.dfl_decompose`, Gelbach `sp.gelbach`, Fairlie `sp.fairlie`, RIF / FFL `sp.rif_decomposition`, all reachable through the `sp.decompose` dispatcher). Also covers exporting multi-column regression tables to Word / Excel / LaTeX (Stata outreg2 / esttab / R modelsummary equivalent) and bundling an entire replication appendix into one .docx / .xlsx / .tex file. Triggers on keywords \"StatsPAI\", \"statspai\", \"AER empirical analysis\", \"applied micro pipeline\", \"Table 1 balance\", \"event study\", \"first-stage F\", \"Oster bound\", \"honest_did\", \"spec_curve\", \"callaway_santanna\", \"dragonnet\", \"text as treatment\", \"outreg2 in Python\", \"regression table to Word/Excel\", \"sp.regtable\", \"sp.collect\", \"sp.paper_tables\", \"sp.feols\", \"summary_col\", \"modelsummary\", \"AER style table\", \"QJE style table\", \"epidemiology pipeline\", \"target trial emulation\", \"g-formula\", \"IPTW\", \"TMLE\", \"Mendelian randomization\", \"STROBE\", \"TRIPOD\", \"公共健康\", \"流行病学\", \"DML\", \"double machine learning\", \"causal forest\", \"meta-learner\", \"CATE\", \"conformal causal\", \"policy learning\", \"因果机器学习\", \"ML causal\", \"decomposition\", \"Oaxaca-Blinder\", \"Kitagawa\", \"DiNardo-Fortin-Lemieux\", \"DFL\", \"Gelbach\", \"RIF decomposition\", \"wage gap decomposition\", \"sp.decompose\", \"sp.oaxaca\".",
-        "name": "StatsPAI_skill",
+        "description": "Empirical and causal analysis in Python with StatsPAI (import statspai as sp). Covers DID / event study / honest DID, IV, RD, synthetic control, matching, DML, causal forest, meta-learners, policy learning; epidemiology (target trial, IPTW, g-formula, TMLE, Mendelian randomization, survival); decomposition, time series, experiments, survey, Bayesian; Stata / R translation; regression tables to Word / Excel / LaTeX (outreg2 / esttab / modelsummary equivalent) and replication bundles; study protocols (protocol.yaml, statspai protocol) that declare, record and verify an agent-run study. Use when the user names StatsPAI / statspai; asks for an AER / QJE-style pipeline, a pre-specified or checkable analysis, a causal estimate, a spec curve, journal tables or a do-file ported to Python; or asks in Chinese (实证分析 / 因果推断 / 双重差分 / 事件研究 / 工具变量 / 断点回归 / 回归表导出 / 预先声明 / 可复核).",
+        "name": "statspai-analysis",
         "path": "skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md"
       },
       "skill_count": 1,
@@ -1349,19 +1349,18 @@
   "skills": [
     {
       "collection": "00-Full-empirical-analysis-skill_StatsPAI",
-      "description": "Use when the user asks to run a full empirical / causal analysis in Python — by default in the style of an applied economics paper (AER / QJE / JPE / ReStud / AEJ) with DID / RD / IV / SCM / DML / matching, written-out estimating equation + identifying assumption, Table 1 / Table 2 / event-study figure / robustness gauntlet — OR in epidemiology / public health style (target-trial emulation, IPTW + g-formula + TMLE triplet, Mendelian randomization, KM/AFT survival, E-value sensitivity, STROBE/TRIPOD reporting) — OR in ML causal inference style (DML, S/T/X/R/DR meta-learners, causal forest, Dragonnet/TARNet/CEVAE, BCF, CATE distribution, policy learning, conformal causal, fairness audit, causal discovery) — OR in distributional / gap-decomposition style (Oaxaca–Blinder `sp.oaxaca`, Kitagawa `sp.kitagawa_decompose`, DiNardo–Fortin–Lemieux `sp.dfl_decompose`, Gelbach `sp.gelbach`, Fairlie `sp.fairlie`, RIF / FFL `sp.rif_decomposition`, all reachable through the `sp.decompose` dispatcher). Also covers exporting multi-column regression tables to Word / Excel / LaTeX (Stata outreg2 / esttab / R modelsummary equivalent) and bundling an entire replication appendix into one .docx / .xlsx / .tex file. Triggers on keywords \"StatsPAI\", \"statspai\", \"AER empirical analysis\", \"applied micro pipeline\", \"Table 1 balance\", \"event study\", \"first-stage F\", \"Oster bound\", \"honest_did\", \"spec_curve\", \"callaway_santanna\", \"dragonnet\", \"text as treatment\", \"outreg2 in Python\", \"regression table to Word/Excel\", \"sp.regtable\", \"sp.collect\", \"sp.paper_tables\", \"sp.feols\", \"summary_col\", \"modelsummary\", \"AER style table\", \"QJE style table\", \"epidemiology pipeline\", \"target trial emulation\", \"g-formula\", \"IPTW\", \"TMLE\", \"Mendelian randomization\", \"STROBE\", \"TRIPOD\", \"公共健康\", \"流行病学\", \"DML\", \"double machine learning\", \"causal forest\", \"meta-learner\", \"CATE\", \"conformal causal\", \"policy learning\", \"因果机器学习\", \"ML causal\", \"decomposition\", \"Oaxaca-Blinder\", \"Kitagawa\", \"DiNardo-Fortin-Lemieux\", \"DFL\", \"Gelbach\", \"RIF decomposition\", \"wage gap decomposition\", \"sp.decompose\", \"sp.oaxaca\".",
+      "description": "Empirical and causal analysis in Python with StatsPAI (import statspai as sp). Covers DID / event study / honest DID, IV, RD, synthetic control, matching, DML, causal forest, meta-learners, policy learning; epidemiology (target trial, IPTW, g-formula, TMLE, Mendelian randomization, survival); decomposition, time series, experiments, survey, Bayesian; Stata / R translation; regression tables to Word / Excel / LaTeX (outreg2 / esttab / modelsummary equivalent) and replication bundles; study protocols (protocol.yaml, statspai protocol) that declare, record and verify an agent-run study. Use when the user names StatsPAI / statspai; asks for an AER / QJE-style pipeline, a pre-specified or checkable analysis, a causal estimate, a spec curve, journal tables or a do-file ported to Python; or asks in Chinese (实证分析 / 因果推断 / 双重差分 / 事件研究 / 工具变量 / 断点回归 / 回归表导出 / 预先声明 / 可复核).",
       "frontmatter_fields": [
         "description",
-        "name",
-        "triggers"
+        "name"
       ],
       "has_description": true,
       "has_frontmatter": true,
       "has_name": true,
-      "line_count": 2263,
-      "name": "StatsPAI_skill",
+      "line_count": 106,
+      "name": "statspai-analysis",
       "path": "skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md",
-      "qualified_name": "00-Full-empirical-analysis-skill_StatsPAI::StatsPAI_skill"
+      "qualified_name": "00-Full-empirical-analysis-skill_StatsPAI::statspai-analysis"
     },
     {
       "collection": "00.1-Full-empirical-analysis-skill_Python",
@@ -20106,7 +20105,7 @@
     "missing_description": 0,
     "missing_frontmatter": 0,
     "missing_name": 0,
-    "oversized_skill_files_over_500_lines": 94,
+    "oversized_skill_files_over_500_lines": 93,
     "skill_files": 1152,
     "top_level_collections": 79
   }

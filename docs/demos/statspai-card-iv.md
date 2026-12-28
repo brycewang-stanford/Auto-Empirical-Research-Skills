@@ -4,7 +4,7 @@ This demo shows the flagship StatsPAI empirical-analysis skill applied to Card (
 
 ## Route
 
-- Skill: [`StatsPAI_skill`](../../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)
+- Skill: [`statspai-analysis`](../../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md)
 - Demo folder: [`demo-StatsPAI-skill/`](../../demo-StatsPAI-skill/)
 - Script: [`card_returns_to_schooling_pipeline.py`](../../demo-StatsPAI-skill/card_returns_to_schooling_pipeline.py)
 - Notebook: [`card_returns_to_schooling_pipeline.ipynb`](../../demo-StatsPAI-skill/card_returns_to_schooling_pipeline.ipynb)

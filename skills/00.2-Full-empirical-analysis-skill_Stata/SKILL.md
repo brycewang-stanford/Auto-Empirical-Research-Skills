@@ -81,7 +81,7 @@ triggers:
 
 This skill is the *canonical* 8-step pipeline an applied economist runs on every empirical paper, written in the **traditional Stata ecosystem** — native Stata + the 20+ community commands that have become de-facto standards (`reghdfe`, `ivreg2`, `csdid`, `did_imputation`, `eventstudyinteract`, `sdid`, `rdrobust`, `rddensity`, `synth`, `synth_runner`, `psmatch2`, `teffects`, `ebalance`, `coefplot`, `esttab`, `outreg2`, `boottest`, `ritest`, `rwolf`, `bacondecomp`, `honestdid`, `binscatter`).
 
-**Companion skills**: if the user wants the same pipeline in Python, route to `00-StatsPAI_skill` (agent-native DSL) or `00.1-Full-empirical-analysis-skill` (explicit Python stack). **This skill is the Stata counterpart** — every step produces a `.do` file you can hand to a journal's replication office or a co-author who refuses to leave Stata.
+**Companion skills**: if the user wants the same pipeline in Python, route to `statspai-analysis` (agent-native DSL) or `00.1-Full-empirical-analysis-skill` (explicit Python stack). **This skill is the Stata counterpart** — every step produces a `.do` file you can hand to a journal's replication office or a co-author who refuses to leave Stata.
 
 ## Philosophy
 
@@ -2358,7 +2358,7 @@ mregger by bx [aw=1/byse^2], gxse(bxse)                                         
 
 ## When to hand off to other skills
 
-- **Agent-native single-import Python workflow** (`import statspai as sp`) → `00-StatsPAI_skill`.
+- **Agent-native single-import Python workflow** (`import statspai as sp`) → `statspai-analysis`.
 - **Explicit Python traditional stack** → `00.1-Full-empirical-analysis-skill`.
 - **Mixtape-style cross-language code templates** (Python/R/Stata side-by-side) → `10-Jill0099-causal-inference-mixtape`.
 - **Stata syntax reference** (complete command catalog, Mata, etc.) → `32-dylantmoore-stata-skill`.

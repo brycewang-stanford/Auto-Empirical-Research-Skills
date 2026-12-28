@@ -88,7 +88,7 @@ This is the safest first trial because it does not modify any runtime configurat
 
 | Need | Start with |
 |---|---|
-| End-to-end automated empirical analysis | [`StatsPAI_skill`](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md) |
+| End-to-end automated empirical analysis | [`statspai-analysis`](../skills/00-Full-empirical-analysis-skill_StatsPAI/SKILL.md) |
 | Explicit line-by-line Python econometrics | [`Full-empirical-analysis-skill`](../skills/00.1-Full-empirical-analysis-skill_Python/SKILL.md) |
 | Referee-grade Stata replication | [`Full-empirical-analysis-skill-Stata`](../skills/00.2-Full-empirical-analysis-skill_Stata/SKILL.md) |
 | R + Quarto replication report | [`Full-empirical-analysis-skill-R`](../skills/00.3-Full-empirical-analysis-skill_R/SKILL.md) |

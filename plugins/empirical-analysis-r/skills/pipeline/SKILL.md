@@ -82,7 +82,7 @@ triggers:
 
 This skill is the *canonical* 8-step pipeline an applied economist runs on every empirical paper, written in the **modern tidyverse + econometrics R ecosystem** — `dplyr`/`tidyr`/`haven` for data, `fixest` as the panel/IV/DID workhorse, `did`/`bacondecomp`/`HonestDiD` for modern DID, `rdrobust`/`rddensity` for RD, `Synth`/`gsynth`/`synthdid` for synthetic control, `MatchIt`/`WeightIt`/`cobalt`/`ebal` for matching, `grf`/`DoubleML` for ML causal, `mediation` for causal mediation, `marginaleffects` for post-estimation, `modelsummary`/`kableExtra`/`gt` for publication tables, `ggplot2`/`iplot`/`binsreg` for figures.
 
-**Companion skills**: this is the R sibling of `00-StatsPAI_skill` (Python DSL), `00.1-Full-empirical-analysis-skill` (explicit Python), and `00.2-Full-empirical-analysis-skill_Stata` (Stata `.do`). All four implement the same 8 steps, in their respective ecosystems.
+**Companion skills**: this is the R sibling of `statspai-analysis` (Python DSL), `00.1-Full-empirical-analysis-skill` (explicit Python), and `00.2-Full-empirical-analysis-skill_Stata` (Stata `.do`). All four implement the same 8 steps, in their respective ecosystems.
 
 ## Philosophy
 
@@ -2456,7 +2456,7 @@ TwoSampleMR::mr(...)                                                        # Me
 
 ## When to hand off to other skills
 
-- **Agent-native single-import Python workflow** (`import statspai as sp`) → `00-StatsPAI_skill`.
+- **Agent-native single-import Python workflow** (`import statspai as sp`) → `statspai-analysis`.
 - **Explicit Python traditional stack** → `00.1-Full-empirical-analysis-skill`.
 - **Stata `.do` pipeline** → `00.2-Full-empirical-analysis-skill_Stata`.
 - **Cross-language Mixtape templates** (Python/R/Stata side-by-side) → `10-Jill0099-causal-inference-mixtape`.

@@ -23,8 +23,8 @@ Paste this snapshot into the GitHub release body and add a hand-written
 - `iv`: 31
 - `rdd`: 29
 - `panel-fe`: 20
-- `staggered-did`: 19
-- `bayesian`: 13
+- `staggered-did`: 18
+- `bayesian`: 14
 - `event-study`: 11
 - `matching`: 11
 - `synthetic-control`: 11
@@ -37,7 +37,6 @@ Paste this snapshot into the GitHub release body and add a hand-written
 - `quantile`: 2
 - `shift-share`: 2
 - `bunching`: 1
-- `decomposition`: 1
 
 ### Eval scenarios by category
 

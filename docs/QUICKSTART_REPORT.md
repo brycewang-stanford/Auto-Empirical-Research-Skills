@@ -9,7 +9,7 @@ Run `python3 scripts/quickstart.py --markdown` to refresh after `make catalog`.
 ## What is in this repo
 
 - **79** collections · **1152** skills
-- **18** distinct method tags
+- **17** distinct method tags
 
 ### Top research stages
 
@@ -31,8 +31,8 @@ Run `python3 scripts/quickstart.py --markdown` to refresh after `make catalog`.
 - iv: 31
 - rdd: 29
 - panel-fe: 20
-- staggered-did: 19
-- bayesian: 13
+- staggered-did: 18
+- bayesian: 14
 
 ## Rigor coverage
 

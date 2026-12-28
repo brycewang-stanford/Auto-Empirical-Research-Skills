@@ -18,7 +18,7 @@ A family is **covered** when it has both an eval scenario and a benchmark task, 
 | Instrumental variables (IV / 2SLS) | 31 | `statspai-weak-iv` (critical) | `card-iv-recovery` | covered |
 | Regression discontinuity (RDD) | 29 | `statspai-rdd-diagnostics` (high) | `rdd-recovery` | covered |
 | Difference-in-differences (2x2) | 10 | — | — | indirect |
-| Staggered DiD / TWFE | 19 | `aer-identification-staggered` (critical)<br>`causal-inference-twfe-trap` (high)<br>`statspai-staggered-did` (critical) | `did-staggered-recovery` | covered |
+| Staggered DiD / TWFE | 18 | `aer-identification-staggered` (critical)<br>`causal-inference-twfe-trap` (high)<br>`statspai-staggered-did` (critical) | `did-staggered-recovery` | covered |
 | Event study / pre-trends | 11 | `statspai-pretrends-eventstudy` (high) | `event-study-recovery` | covered |
 | Panel fixed effects | 20 | `pyfixest-panel-clustering` (high) | `panel-fe-recovery` | covered |
 | Synthetic control | 11 | `causalpy-placebo-inference` (high)<br>`statspai-synthetic-control` (high) | `synthetic-control-recovery` | covered |
@@ -28,11 +28,11 @@ A family is **covered** when it has both an eval scenario and a benchmark task, 
 | Quantile / distributional effects | 2 | `statspai-quantile-effects` (high) | `qte-recovery` | covered |
 | Shift-share / Bartik IV | 2 | `aer-shiftshare-identification` (high) | `bartik-recovery` | covered |
 | Causal mediation | 9 | `statspai-mediation-assumptions` (high) | `mediation-recovery` | covered |
-| Decomposition (Oaxaca-Blinder) | 1 | `statspai-decomposition` (high) | `decomposition-recovery` | covered |
+| Decomposition (Oaxaca-Blinder) | 0 | `statspai-decomposition` (high) | `decomposition-recovery` | covered |
 | Bunching | 1 | `statspai-bunching` (high) | `bunching-recovery` | covered |
 | Structural estimation (demand / IO) | 6 | `statspai-structural-demand` (high) | `structural-demand-recovery` | covered |
 | Interference / spillovers (SUTVA) | 0 | `statspai-spillovers-sutva` (high) | `spillover-recovery` | covered |
-| Bayesian methods | 13 | `baygent-bayesian-diagnostics` (high) | `bayesian-recovery` | covered |
+| Bayesian methods | 14 | `baygent-bayesian-diagnostics` (high) | `bayesian-recovery` | covered |
 | Survival / duration | 3 | `statspai-survival-assumptions` (high) | `survival-recovery` | covered |
 
 Notes:
