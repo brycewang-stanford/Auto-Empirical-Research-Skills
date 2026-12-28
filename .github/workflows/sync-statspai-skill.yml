@@ -60,6 +60,10 @@ jobs:
         id: gate
         if: steps.sync.outputs.drift == 'true'
         run: |
+          # The security scan counts tracked files, so stage the mirror first:
+          # otherwise a file added upstream passes here and fails on main.
+          git add -A -- skills/00-Full-empirical-analysis-skill_StatsPAI
+          python3 scripts/scan-collections.py
           set +e
           make catalog && make check
           echo "status=$?" >> "$GITHUB_OUTPUT"

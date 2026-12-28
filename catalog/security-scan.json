@@ -1,8 +1,8 @@
 {
   "collections": {
     "00-Full-empirical-analysis-skill_StatsPAI": {
-      "files_scanned": 2,
-      "files_seen": 2,
+      "files_scanned": 17,
+      "files_seen": 17,
       "findings_total": 0,
       "findings_triaged_benign": 0,
       "findings_untriaged": 0
