@@ -34,6 +34,11 @@
     .card h2 { margin: 0 0 6px; font-size: 17px; }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
     .card .go { color: var(--accent); font-size: 13px; margin-top: 10px; display: inline-block; }
+    .engine { margin-top: 30px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--panel); padding: 18px; }
+    .engine h2 { margin: 0 0 6px; font-size: 17px; }
+    .engine p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .engine pre { margin: 0 0 10px; padding: 12px; border-radius: 6px; background: var(--chip); overflow-x: auto; font-size: 13px; line-height: 1.5; }
+    .engine .links { margin: 0; }
     footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
     a { color: var(--accent); }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
@@ -92,6 +97,28 @@
       <span class="go">discussions →</span>
     </a>
   </div>
+
+  <section class="engine" aria-labelledby="engine-title">
+    <h2 id="engine-title">📐 Run the estimate · 直接跑估计</h2>
+    <p>
+      StatsPAI 是本库的计算引擎，由同一团队开发（Python，MIT 许可）。装好后可以直接运行下面的例子：真实数据上的交错 DID。<br>
+      StatsPAI is the engine behind this library, built by the same team (Python, MIT). Once installed, this runs as it is: staggered DiD on real data.
+    </p>
+    <pre><code># pip install statspai
+import statspai as sp
+
+df = sp.datasets.castle_doctrine(event_time=True)
+cs = sp.callaway_santanna(df, y="l_homicide", g="gvar", t="year", i="sid",
+                          control_group="nevertreated", base_period="varying")
+att = sp.aggte(cs, type="simple")
+print(f"ATT {att.estimate:.4f}  SE {att.se:.4f}")   # ATT 0.1104  SE 0.0387</code></pre>
+    <p class="links">
+      <a href="https://github.com/brycewang-stanford/StatsPAI">GitHub</a> ·
+      <a href="https://brycewang-stanford.github.io/StatsPAI/zh/tasks/">中文任务页</a> ·
+      <a href="https://brycewang-stanford.github.io/StatsPAI/tasks/">Task pages</a> ·
+      <a href="https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/blob/main/INSTALL.md">Claude Code plugin</a>
+    </p>
+  </section>
 
   <footer>
     Stanford REAP × <a href="https://copaper.ai">CoPaper.AI</a> ·
