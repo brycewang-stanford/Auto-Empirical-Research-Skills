@@ -5,6 +5,7 @@
 > **Computational engine.** The causal-inference and econometric workflows in AERS run primarily on [StatsPAI](https://github.com/brycewang-stanford/StatsPAI), an open-source Python library (MIT; `pip install statspai`) developed and maintained by the same team at Stanford REAP, so the two evolve together.
 >
 > - **Coverage of common Stata / R commands.** A single `import statspai as sp` provides Python implementations of the common uses of `reghdfe`, `csdid`, `rdrobust`, `synth`, `fixest` and `did`, spanning DID, RD, IV, SCM, DML and matching.
+> - **Checked against Stata and R.** In StatsPAI 2.0, 1,212 of the 1,355 estimators have been compared with a run of R or Stata, every difference above one part in a million is explained, and each of the other 143 has a recorded reason. See [the evidence](https://brycewang-stanford.github.io/StatsPAI/claims-and-evidence/).
 > - **Agent-oriented interface.** Estimates are returned as structured result objects, and a built-in MCP server lets agents such as Claude and Codex call, diagnose, audit and tabulate them directly.
 > - **No Stata or R installation required.** The pipeline runs end to end in Python without a commercial license.
 >

@@ -89,6 +89,7 @@ AERS 是一个面向实证社会科学研究的 AI 智能体技能（agent skill
 本库的因果推断与计量分析以 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 为主要计算后端。StatsPAI 是由同一团队（Stanford REAP）开发与维护的开源 Python 库（MIT 许可，`pip install statspai`），两者同步迭代。其主要特点如下：
 
 - **覆盖常用 Stata / R 命令的功能。** `reghdfe`、`csdid`、`rdrobust`、`synth`、`fixest`、`did` 等命令的常见用法可通过 `import statspai as sp` 在 Python 中实现，涵盖 DID、RD、IV、SCM、DML 与匹配等方法。
+- **与 Stata / R 对照过。** StatsPAI 2.0 的 1,355 个估计量中，1,212 个与 R 或 Stata 实跑对照过，每一处超过百万分之一的差异都有解释，其余 143 个逐个写明原因。见[证据说明](https://brycewang-stanford.github.io/StatsPAI/claims-and-evidence/)。
 - **面向智能体的接口设计。** 估计结果以结构化对象返回，并内置 MCP Server，便于 Claude、Codex 等智能体直接调用、诊断、审计并生成表格。
 - **无需 Stata / R 运行环境。** 不依赖商业软件许可证，可在纯 Python 流程中端到端运行。
 
